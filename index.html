@@ -949,6 +949,14 @@
         const camGoalPos = new THREE.Vector3(11.8, 13.5, 15.2);
         const camGoalTarget = new THREE.Vector3(0.3, 0.5, 0.7);
         let currentViewOffsetShift = 0;
+
+        function box(w, h, d, color, x = 0, y = 0, z = 0, opts = {}) {
+            const geo = new THREE.BoxGeometry(w, h, d);
+            const mat = opts.basic
+                ? new THREE.MeshBasicMaterial({
+                    color,
+                    map: opts.map || null,
+                    transparent: !!opts.transparent,
                     opacity: opts.opacity ?? 1
                 })
                 : new THREE.MeshStandardMaterial({
@@ -988,6 +996,10 @@
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.08;
+            controls.target.set(0.3, 0.5, 0.7);
             controls.minDistance = 4.5;
             controls.maxDistance = 30;
             controls.maxPolarAngle = Math.PI / 2.08;
@@ -1686,6 +1698,7 @@
             if (tabId) switchGuideTab(tabId);
 
             guideOpen = true;
+            document.getElementById('hover-tooltip').classList.add('hidden');
             document.getElementById('field-guide-panel').classList.add('panel-open');
             document.getElementById('btn-guide-label').textContent = 'HIDE FIELD GUIDE';
             renderRoomSpecBento(selectedRoomId);
@@ -1697,22 +1710,6 @@
             document.getElementById('btn-guide-label').textContent = 'PQU FIELD GUIDE';
             if (zoomOut) flyToView('overview');
             renderRoomSpecBento(selectedRoomId);
-        }
-
-        function openFieldGuide(roomId = null, tabId = 'tab-rooms') {
-            if (roomId) renderRoomSpecBento(roomId);
-            switchGuideTab(tabId);
-            guideOpen = true;
-            hoveredRoomId = null;
-            document.getElementById('hover-tooltip').classList.add('hidden');
-            document.getElementById('bottom-status-pill').classList.add('hidden');
-            document.getElementById('guide-backdrop').classList.remove('hidden');
-        }
-
-        function closeFieldGuide() {
-            guideOpen = false;
-            document.getElementById('guide-backdrop').classList.add('hidden');
-            document.getElementById('bottom-status-pill').classList.remove('hidden');
         }
 
         // ============================================================================
