@@ -56,6 +56,27 @@
             border-radius: 8px;
         }
 
+        /* Right-Docked Solid-Opaque Sliding Field Guide Panel */
+        #field-guide-panel {
+            position: fixed;
+            top: 84px;
+            right: 0;
+            bottom: 0;
+            width: min(620px, 50vw);
+            background-color: #0f172a;
+            border-left: 2px solid #1e293b;
+            transform: translateX(100%);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #field-guide-panel.panel-open {
+            transform: translateX(0);
+        }
+        @media (max-width: 900px) {
+            #field-guide-panel {
+                width: 100vw;
+            }
+        }
+
         /* Subtle Safety Scrollbar Only for Very Small Screens (<560px height) */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
@@ -77,15 +98,16 @@
         <div id="tt-specs" class="text-[11.5px] text-slate-200 space-y-0.5 leading-snug"></div>
         <div class="mt-1.5 pt-1 border-t border-slate-800 text-[11px] font-semibold text-amber-300 flex items-center gap-1">
             <i class="ph-fill ph-cursor-click"></i>
-            <span id="tt-cta-text">Click to inspect PQU spec</span>
+            <span id="tt-cta-text">Click to zoom &amp; inspect PQU spec</span>
         </div>
     </div>
 
-    <!-- ==================== SLIM SOLID-OPAQUE TOP HEADER BAR (50px) ==================== -->
-    <header class="fixed top-0 left-0 right-0 h-[50px] z-30 bg-[#0b1120] border-b border-[#1e293b] px-3 flex items-center justify-between gap-2 shadow-lg">
+    <!-- ==================== SOLID-OPAQUE DUAL TOP HEADER BAR (84px TOTAL) ==================== -->
+    <header class="fixed top-0 left-0 right-0 h-[84px] z-30 bg-[#0b1120] border-b border-[#1e293b] flex flex-col shadow-lg">
         
-        <!-- Left: Gamuda Land PQU Badge + Compact Trade Roadmap -->
-        <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Row 1 (48px): Gamuda Land PQU Brand + Room Zoom Pills + Tent & Guide Actions -->
+        <div class="h-[48px] px-3 flex items-center justify-between gap-2 border-b border-[#172135]">
+            <!-- Left: Gamuda Land PQU Badge -->
             <div class="flex items-center gap-2 shrink-0">
                 <div class="w-7 h-7 rounded bg-teal-950 border border-teal-400 flex items-center justify-center text-teal-300">
                     <i class="ph-fill ph-buildings text-base"></i>
@@ -93,651 +115,454 @@
                 <div class="leading-tight">
                     <div class="flex items-center gap-1.5">
                         <span class="font-pixel-accent text-[9px] text-teal-300 tracking-tight">GAMUDA LAND PQU</span>
-                        <span class="text-[10px] font-mono-code font-bold px-1.5 py-0.2 rounded bg-teal-950 text-teal-200 border border-teal-500/60">MOD 01: TILING</span>
-                    </div>
-                    <div class="hidden 2xl:flex items-center gap-1 text-[10px] text-slate-400 mt-0.5">
-                        <span class="text-teal-300 font-semibold">01 Tiling [Active]</span>
-                        <span>•</span><span>02 Brickwall</span>
-                        <span>•</span><span>03 Plastering</span>
-                        <span>•</span><span>04 Ceiling</span>
-                        <span>•</span><span>05 Roof Truss</span>
+                        <span id="header-active-mod-badge" class="text-[10px] font-mono-code font-bold px-1.5 py-0.2 rounded bg-teal-950 text-teal-200 border border-teal-500/60">MOD 01: TILING</span>
                     </div>
                 </div>
             </div>
+
+            <!-- Center: Quick Room Zoom Pills + Reset View -->
+            <nav class="hidden lg:flex items-center gap-1 bg-[#111827] border border-slate-800 rounded-lg p-1">
+                <button data-room-pill="living" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
+                    Living &amp; Dining
+                </button>
+                <button data-room-pill="kitchen" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
+                    Kitchen
+                </button>
+                <button data-room-pill="toilet" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
+                    Toilet (Wet)
+                </button>
+                <button data-room-pill="porch" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
+                    Car Porch
+                </button>
+                <button data-room-pill="bedroom" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-amber-200/90 hover:bg-amber-950/60 hover:text-amber-200 border border-transparent hover:border-amber-500/50 transition-colors">
+                    Bedroom (Ref)
+                </button>
+                <span class="w-[1px] h-4 bg-slate-700 mx-0.5"></span>
+                <button id="btn-reset-view" class="px-2 py-1 rounded text-[11px] font-bold text-sky-300 bg-[#162033] hover:bg-sky-950 border border-slate-700 hover:border-sky-400 flex items-center gap-1 transition-colors" title="Zoom back out to full 1-storey house overview">
+                    <i class="ph-bold ph-arrows-out-simple"></i>
+                    <span>Reset View</span>
+                </button>
+            </nav>
+
+            <!-- Right: Porch Shade Tent Toggle + Primary Field Guide Button -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-toggle-tent" class="px-2.5 py-1 rounded-lg bg-[#162033] hover:bg-[#1e2d47] border border-slate-700 hover:border-sky-400 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition-colors" title="Toggle Exterior Temporary Shade Tentage (Sec 5.4)">
+                    <i class="ph-fill ph-tent text-sky-400 text-sm"></i>
+                    <span class="hidden sm:inline">Porch Shade Tent</span>
+                </button>
+
+                <button id="btn-open-guide" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow transition-colors">
+                    <i class="ph-bold ph-sidebar text-sm"></i>
+                    <span id="btn-guide-label">PQU FIELD GUIDE</span>
+                    <span id="top-qc-badge" class="px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 font-mono-code text-[10px]">0/12</span>
+                </button>
+            </div>
         </div>
 
-        <!-- Center: Quick Room Pills (Hover highlights 3D floor; Click opens Field Guide to Room) -->
-        <nav class="hidden lg:flex items-center gap-1 bg-[#111827] border border-slate-800 rounded-lg p-1">
-            <button data-room-pill="living" class="room-nav-pill px-2.5 py-1 rounded text-xs font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
-                Living &amp; Dining
-            </button>
-            <button data-room-pill="kitchen" class="room-nav-pill px-2.5 py-1 rounded text-xs font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
-                Kitchen
-            </button>
-            <button data-room-pill="toilet" class="room-nav-pill px-2.5 py-1 rounded text-xs font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
-                Toilet (Wet)
-            </button>
-            <button data-room-pill="porch" class="room-nav-pill px-2.5 py-1 rounded text-xs font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
-                Car Porch
-            </button>
-            <button data-room-pill="bedroom" class="room-nav-pill px-2.5 py-1 rounded text-xs font-semibold text-amber-200/90 hover:bg-amber-950/60 hover:text-amber-200 border border-transparent hover:border-amber-500/50 transition-colors">
-                Bedroom (Ref)
-            </button>
-        </nav>
-
-        <!-- Right: Porch Shade Tent Toggle + Primary Field Guide Button -->
-        <div class="flex items-center gap-2 shrink-0">
-            <button id="btn-toggle-tent" class="px-2.5 py-1.5 rounded-lg bg-[#162033] hover:bg-[#1e2d47] border border-slate-700 hover:border-sky-400 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition-colors" title="Toggle Exterior Temporary Shade Tentage (Sec 5.4)">
-                <i class="ph-fill ph-tent text-sky-400 text-sm"></i>
-                <span class="hidden sm:inline">Porch Shade Tent</span>
-            </button>
-
-            <button id="btn-open-guide" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow transition-colors">
-                <i class="ph-bold ph-book-open-text text-sm"></i>
-                <span>OPEN PQU FIELD GUIDE</span>
-                <span id="top-qc-badge" class="px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 font-mono-code text-[10px]">0/12</span>
-            </button>
+        <!-- Row 2 (36px): Building Structure / Trade Module Switcher Bar -->
+        <div class="h-[36px] px-3 bg-[#090e1a] flex items-center justify-between gap-2 overflow-x-auto">
+            <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[10px] font-mono-code uppercase tracking-wider text-slate-400 mr-1 hidden sm:inline">INSPECTION STRUCTURE:</span>
+                <button data-structure="tiling" class="structure-tab px-2.5 py-1 rounded bg-teal-600 text-white border border-teal-400 font-bold text-[11px] flex items-center gap-1.5 transition-colors">
+                    <i class="ph-fill ph-grid-four"></i>
+                    <span>01 Tiling</span>
+                    <span class="px-1 rounded bg-teal-950 text-teal-200 font-mono-code text-[9px]">ACTIVE</span>
+                </button>
+                <button data-structure="brickwall" class="structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-[#1c2942] text-slate-300 border border-slate-800 font-semibold text-[11px] flex items-center gap-1 transition-colors">
+                    <i class="ph-fill ph-wall"></i>
+                    <span>02 Brickwall</span>
+                </button>
+                <button data-structure="plastering" class="structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-[#1c2942] text-slate-300 border border-slate-800 font-semibold text-[11px] flex items-center gap-1 transition-colors">
+                    <i class="ph-fill ph-paint-roller"></i>
+                    <span>03 Plastering</span>
+                </button>
+                <button data-structure="wallskim" class="structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-[#1c2942] text-slate-300 border border-slate-800 font-semibold text-[11px] flex items-center gap-1 transition-colors">
+                    <i class="ph-fill ph-Selection-background ph-bounding-box"></i>
+                    <span>04 Wall &amp; Skim</span>
+                </button>
+                <button data-structure="ceiling" class="structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-[#1c2942] text-slate-300 border border-slate-800 font-semibold text-[11px] flex items-center gap-1 transition-colors">
+                    <i class="ph-fill ph-Exclude ph-rows"></i>
+                    <span>05 Ceiling</span>
+                </button>
+                <button data-structure="rooftruss" class="structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-[#1c2942] text-slate-300 border border-slate-800 font-semibold text-[11px] flex items-center gap-1 transition-colors">
+                    <i class="ph-fill ph-house-line"></i>
+                    <span>06 Roof Truss</span>
+                </button>
+            </div>
+            <span class="hidden xl:inline text-[10.5px] font-mono-code text-slate-400 shrink-0">Click any room to zoom in &amp; open side spec</span>
         </div>
     </header>
 
     <!-- ==================== MINIMAL BOTTOM STATUS PILL ==================== -->
-    <div id="bottom-status-pill" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 pointer-events-none px-3.5 py-1.5 rounded-full bg-[#0b1120] border border-slate-700 text-[11.5px] text-slate-300 shadow-lg flex items-center gap-2 whitespace-nowrap">
+    <div id="bottom-status-pill" class="fixed bottom-3 left-4 z-20 pointer-events-none px-3.5 py-1.5 rounded-full bg-[#0b1120] border border-slate-700 text-[11.5px] text-slate-300 shadow-lg flex items-center gap-2 whitespace-nowrap">
         <span class="w-2 h-2 rounded-full bg-teal-400"></span>
-        <span>Hover &amp; click any tiled floor to inspect &bull; Drag to orbit &bull; Scroll to zoom</span>
+        <span>Click any floor to zoom in &amp; inspect &bull; Drag to orbit &bull; Scroll to zoom</span>
     </div>
 
-    <!-- ==================== 100% SOLID-OPAQUE ZERO-SCROLL FIELD GUIDE BENTO WORKSPACE ==================== -->
-    <div id="guide-backdrop" class="fixed inset-0 top-[50px] z-40 hidden bg-[#070b14]">
-        <section id="field-guide-panel" class="fixed top-[60px] left-4 right-4 bottom-4 max-w-[1320px] mx-auto bg-[#0f172a] border-2 border-[#334155] rounded-xl shadow-2xl flex flex-col overflow-hidden select-text">
-            
-            <!-- Solid Panel Top Bar: All 5 Tabs Side-by-Side (Zero Horizontal Scroll) + Close [ESC] -->
-            <div class="h-12 bg-[#0b1120] border-b border-[#26344d] px-3 flex items-center justify-between gap-2 shrink-0">
-                <div class="flex items-center gap-1.5 overflow-hidden">
-                    <button data-tab="tab-rooms" class="guide-tab px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold text-xs flex items-center gap-1.5 border border-teal-400 transition-colors">
-                        <i class="ph-fill ph-map-trifold"></i>
-                        <span>1. Room Specs</span>
-                    </button>
-                    <button data-tab="tab-types" class="guide-tab px-3 py-1.5 rounded-lg bg-[#162033] text-slate-300 hover:text-white font-semibold text-xs flex items-center gap-1.5 border border-slate-700 transition-colors">
-                        <i class="ph-fill ph-layers"></i>
-                        <span>2. Types &amp; ISO</span>
-                    </button>
-                    <button data-tab="tab-adhesive" class="guide-tab px-3 py-1.5 rounded-lg bg-[#162033] text-slate-300 hover:text-white font-semibold text-xs flex items-center gap-1.5 border border-slate-700 transition-colors">
-                        <i class="ph-fill ph-trowel"></i>
-                        <span>3. Adhesive &amp; Trowel</span>
-                    </button>
-                    <button data-tab="tab-grout" class="guide-tab px-3 py-1.5 rounded-lg bg-[#162033] text-slate-300 hover:text-white font-semibold text-xs flex items-center gap-1.5 border border-slate-700 transition-colors">
-                        <i class="ph-fill ph-grid-four"></i>
-                        <span>4. Grout &amp; Joints</span>
-                    </button>
-                    <button data-tab="tab-qc" class="guide-tab px-3 py-1.5 rounded-lg bg-[#162033] text-slate-300 hover:text-white font-semibold text-xs flex items-center gap-1.5 border border-slate-700 transition-colors">
-                        <i class="ph-fill ph-check-square-offset"></i>
-                        <span>5. QC Checklist</span>
-                        <span id="tab-qc-count" class="px-1.5 py-0.2 rounded bg-slate-900 text-amber-300 font-mono-code text-[10px]">0/12</span>
-                    </button>
-                </div>
+    <!-- ==================== RIGHT-DOCKED 100% SOLID-OPAQUE SLIDING FIELD GUIDE PANEL ==================== -->
+    <aside id="field-guide-panel" class="z-40 shadow-2xl flex flex-col overflow-hidden select-text">
+        
+        <!-- Panel Header Bar: Active Room / Module Title + Zoom Out + Close -->
+        <div class="h-10 bg-[#080d19] border-b border-[#1e293b] px-3 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-teal-400 shrink-0"></span>
+                <span id="panel-header-title" class="font-bold text-xs text-teal-300 uppercase tracking-wider truncate">MODULE 01: TILING BASE SPEC (REV 1)</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btn-panel-zoom-out" class="px-2 py-1 rounded bg-[#162033] hover:bg-sky-950 border border-slate-700 hover:border-sky-400 text-sky-300 font-bold text-[10.5px] flex items-center gap-1 transition-colors" title="Zoom camera out to full house">
+                    <i class="ph-bold ph-arrows-out-simple"></i>
+                    <span>Zoom Out</span>
+                </button>
+                <button id="btn-close-guide" class="px-2.5 py-1 rounded bg-[#1e293b] hover:bg-rose-600 border border-slate-600 hover:border-rose-400 text-slate-100 font-bold text-[10.5px] flex items-center gap-1 transition-colors">
+                    <span>Close</span>
+                    <span class="font-mono-code text-[9.5px] px-1 rounded bg-slate-900 text-slate-300">ESC</span>
+                </button>
+            </div>
+        </div>
 
-                <div class="flex items-center gap-2 shrink-0">
-                    <span class="hidden xl:inline text-[11px] text-slate-400 font-mono-code">PQU REV 1 &bull; NOV 2026</span>
-                    <button id="btn-close-guide" class="px-3 py-1.5 rounded-lg bg-[#1e293b] hover:bg-rose-600 border border-slate-600 hover:border-rose-400 text-slate-100 font-bold text-xs flex items-center gap-1.5 transition-colors">
-                        <i class="ph-bold ph-cube"></i>
-                        <span>Back to 3D House</span>
-                        <span class="font-mono-code text-[10px] px-1 rounded bg-slate-900 text-slate-300">ESC</span>
-                    </button>
-                </div>
+        <!-- TILING WORKSPACE (Shown when 01 Tiling is Active) -->
+        <div id="tiling-module-view" class="flex-1 min-h-0 flex flex-col overflow-hidden">
+            <!-- All 5 Tabs Side-by-Side (grid-cols-5, Zero Horizontal Scroll) -->
+            <div class="grid grid-cols-5 gap-1 p-1.5 bg-[#0b1120] border-b border-[#26344d] shrink-0">
+                <button data-tab="tab-rooms" class="guide-tab px-1.5 py-1.5 rounded bg-teal-600 text-white font-bold text-[11px] flex items-center justify-center gap-1 border border-teal-400 transition-colors truncate">
+                    <span>1. Room Specs</span>
+                </button>
+                <button data-tab="tab-types" class="guide-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center gap-1 border border-slate-700 transition-colors truncate">
+                    <span>2. Types &amp; ISO</span>
+                </button>
+                <button data-tab="tab-adhesive" class="guide-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center gap-1 border border-slate-700 transition-colors truncate">
+                    <span>3. Adhesive</span>
+                </button>
+                <button data-tab="tab-grout" class="guide-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center gap-1 border border-slate-700 transition-colors truncate">
+                    <span>4. Grout/Joint</span>
+                </button>
+                <button data-tab="tab-qc" class="guide-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center gap-1 border border-slate-700 transition-colors truncate">
+                    <span>5. QC</span>
+                    <span id="tab-qc-count" class="px-1 rounded bg-slate-900 text-amber-300 font-mono-code text-[9.5px]">0/12</span>
+                </button>
             </div>
 
-            <!-- Panel Workspace Content Area (100% Fit-To-Screen Bento Grids) -->
-            <div class="flex-1 min-h-0 p-3 overflow-y-auto bg-[#0f172a]">
+            <!-- Compact Side-Panel Bento Workspace (Fits cleanly without vertical scroll on desktop) -->
+            <div class="flex-1 min-h-0 p-2.5 overflow-y-auto bg-[#0f172a]">
 
                 <!-- ==================== TAB 1: 1. ROOM SPECS ==================== -->
-                <div id="tab-rooms" class="guide-pane h-full min-h-[480px] flex flex-col gap-2.5">
-                    <!-- Top Row: 5 Interactive Room Selector Buttons -->
-                    <div class="grid grid-cols-5 gap-2 shrink-0">
-                        <button data-zone-btn="living" class="zone-select-btn px-3 py-2 rounded-lg border-2 border-teal-400 bg-[#162a3a] text-left transition-colors">
-                            <div class="flex items-center justify-between">
-                                <span class="font-bold text-xs text-white">🛋️ Living &amp; Dining</span>
-                                <span class="font-mono-code text-[10px] px-1.5 rounded bg-teal-950 text-teal-300 border border-teal-500/50">P2 DRY</span>
-                            </div>
-                            <div class="text-[11px] text-teal-200/80 truncate mt-0.5">600×600 BIa &bull; C2E &bull; 3mm Non-Sanded</div>
+                <div id="tab-rooms" class="guide-pane h-full flex flex-col gap-2">
+                    <!-- 5 Compact Room Selector Buttons (Clicking also zooms 3D camera into that room!) -->
+                    <div class="grid grid-cols-5 gap-1.5 shrink-0">
+                        <button data-zone-btn="living" class="zone-select-btn px-2 py-1.5 rounded-lg border-2 border-teal-400 bg-[#162a3a] text-left transition-colors">
+                            <div class="font-bold text-[11px] text-white truncate">🛋️ Living</div>
+                            <div class="font-mono-code text-[9.5px] text-teal-300">P2 DRY</div>
                         </button>
-                        <button data-zone-btn="kitchen" class="zone-select-btn px-3 py-2 rounded-lg border border-slate-700 bg-[#162033] hover:border-teal-400 text-left transition-colors">
-                            <div class="flex items-center justify-between">
-                                <span class="font-bold text-xs text-white">🍳 Kitchen</span>
-                                <span class="font-mono-code text-[10px] px-1.5 rounded bg-teal-950 text-teal-300 border border-teal-500/50">P2/P3</span>
-                            </div>
-                            <div class="text-[11px] text-slate-400 truncate mt-0.5">600×600 Matt BIa &bull; C2E &bull; PEI ≥ 3</div>
+                        <button data-zone-btn="kitchen" class="zone-select-btn px-2 py-1.5 rounded-lg border border-slate-700 bg-[#162033] hover:border-teal-400 text-left transition-colors">
+                            <div class="font-bold text-[11px] text-white truncate">🍳 Kitchen</div>
+                            <div class="font-mono-code text-[9.5px] text-teal-300">P2/P3</div>
                         </button>
-                        <button data-zone-btn="toilet" class="zone-select-btn px-3 py-2 rounded-lg border border-slate-700 bg-[#162033] hover:border-teal-400 text-left transition-colors">
-                            <div class="flex items-center justify-between">
-                                <span class="font-bold text-xs text-white">🚿 Bathroom / Toilet</span>
-                                <span class="font-mono-code text-[10px] px-1.5 rounded bg-sky-950 text-sky-300 border border-sky-500/50">P3 WET</span>
-                            </div>
-                            <div class="text-[11px] text-slate-400 truncate mt-0.5">Anti-Slip &bull; C2TE High on Waterproof</div>
+                        <button data-zone-btn="toilet" class="zone-select-btn px-2 py-1.5 rounded-lg border border-slate-700 bg-[#162033] hover:border-teal-400 text-left transition-colors">
+                            <div class="font-bold text-[11px] text-white truncate">🚿 Toilet</div>
+                            <div class="font-mono-code text-[9.5px] text-sky-300">P3 WET</div>
                         </button>
-                        <button data-zone-btn="porch" class="zone-select-btn px-3 py-2 rounded-lg border border-slate-700 bg-[#162033] hover:border-teal-400 text-left transition-colors">
-                            <div class="flex items-center justify-between">
-                                <span class="font-bold text-xs text-white">🚗 Car Porch</span>
-                                <span class="font-mono-code text-[10px] px-1.5 rounded bg-amber-950 text-amber-300 border border-amber-500/50">EXT SHOE</span>
-                            </div>
-                            <div class="text-[11px] text-slate-400 truncate mt-0.5">C2TE S1 / High &bull; 5mm Sanded Grout</div>
+                        <button data-zone-btn="porch" class="zone-select-btn px-2 py-1.5 rounded-lg border border-slate-700 bg-[#162033] hover:border-teal-400 text-left transition-colors">
+                            <div class="font-bold text-[11px] text-white truncate">🚗 Porch</div>
+                            <div class="font-mono-code text-[9.5px] text-amber-300">EXT 5mm</div>
                         </button>
-                        <button data-zone-btn="bedroom" class="zone-select-btn px-3 py-2 rounded-lg border border-slate-700 bg-[#162033] hover:border-amber-400 text-left transition-colors">
-                            <div class="flex items-center justify-between">
-                                <span class="font-bold text-xs text-amber-200">🛏️ Bedroom (Ref)</span>
-                                <span class="font-mono-code text-[10px] px-1.5 rounded bg-stone-900 text-amber-300 border border-amber-600/50">TIMBER</span>
-                            </div>
-                            <div class="text-[11px] text-slate-400 truncate mt-0.5">Laminate Plank Contrast Zone</div>
+                        <button data-zone-btn="bedroom" class="zone-select-btn px-2 py-1.5 rounded-lg border border-slate-700 bg-[#162033] hover:border-amber-400 text-left transition-colors">
+                            <div class="font-bold text-[11px] text-amber-200 truncate">🛏️ Bed Ref</div>
+                            <div class="font-mono-code text-[9.5px] text-amber-300">TIMBER</div>
                         </button>
                     </div>
 
-                    <!-- Dynamic 3-Column Bento Grid for Selected Room -->
-                    <div id="room-bento-grid" class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-3 gap-2.5">
+                    <!-- Dynamic Compact 2-Column Bento Grid for Selected Room -->
+                    <div id="room-bento-grid" class="flex-1 min-h-0 flex flex-col gap-2">
                         <!-- Populated dynamically by renderRoomSpecBento() -->
                     </div>
                 </div>
 
-                <!-- ==================== TAB 2: 2. TYPES & ISO ==================== -->
-                <div id="tab-types" class="guide-pane hidden h-full min-h-[480px] grid grid-cols-1 lg:grid-cols-3 gap-2.5">
+                <!-- ==================== TAB 2: 2. TYPES & ISO (WITH INTERACTIVE 7 SURFACES SELECTOR) ==================== -->
+                <div id="tab-types" class="guide-pane hidden h-full flex flex-col justify-between gap-2">
                     
-                    <!-- Col 1: MS ISO 13006 Group B & Porcelain Tolerances -->
-                    <div class="bento-card p-3 flex flex-col justify-between gap-2">
-                        <div>
-                            <div class="flex items-center justify-between border-b border-slate-700 pb-1.5 mb-2">
-                                <h3 class="font-bold text-xs uppercase tracking-wider text-teal-300">MS ISO 13006 Group B (Dry-Pressed)</h3>
-                                <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/50">Min Ceramic: BIIb</span>
-                            </div>
-                            <table class="w-full text-left text-[11.5px] border-collapse">
-                                <thead>
-                                    <tr class="text-slate-400 border-b border-slate-700 text-[10.5px]">
-                                        <th class="py-1">Group</th>
-                                        <th class="py-1">Water Abs (E)</th>
-                                        <th class="py-1">Min Break</th>
-                                        <th class="py-1">Common Usage</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-800">
-                                    <tr class="bg-teal-950/50 text-teal-200 font-semibold">
-                                        <td class="py-1.5 px-1">BIa</td>
-                                        <td class="py-1.5">&le; 0.5%</td>
-                                        <td class="py-1.5">1300 N</td>
-                                        <td class="py-1.5">Porcelain / Homogeneous</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="py-1 px-1 font-semibold">BIb</td>
-                                        <td class="py-1">0.5% – 3.0%</td>
-                                        <td class="py-1">1100 N</td>
-                                        <td class="py-1 text-slate-300">Gres Ceramic</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="py-1 px-1 font-semibold">BIIa</td>
-                                        <td class="py-1">3.0% – 6.0%</td>
-                                        <td class="py-1">1000 N</td>
-                                        <td class="py-1 text-slate-300">Semi-Gres Floor</td>
-                                    </tr>
-                                    <tr class="bg-amber-950/60 text-amber-200 font-bold border-y border-amber-500/60">
-                                        <td class="py-1.5 px-1">BIIb ★</td>
-                                        <td class="py-1.5">6.0% – 10.0%</td>
-                                        <td class="py-1.5">800 N</td>
-                                        <td class="py-1.5">GL Ceramic Minimum</td>
-                                    </tr>
-                                    <tr class="text-rose-300/90">
-                                        <td class="py-1 px-1 font-semibold">BIII</td>
-                                        <td class="py-1">&gt; 10.0%</td>
-                                        <td class="py-1">600 N</td>
-                                        <td class="py-1">Porous Wall Only (Reject)</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                    <!-- Card 1: Interactive 7 Tile Surfaces Selector & Live Micro-Profile Inspector (FIXED!) -->
+                    <div class="bento-card p-2.5 flex flex-col gap-1.5">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                            <h3 class="font-bold text-[11px] uppercase tracking-wider text-teal-300">7 Tile Surfaces Inspector (Click Any Surface)</h3>
+                            <span class="font-mono-code text-[9.5px] text-slate-400">HB197: P2 Dry | P3 Wet</span>
                         </div>
-
-                        <!-- Ceramic vs Porcelain + BIa Tolerances -->
-                        <div class="space-y-1.5">
-                            <div class="bento-sub p-2 text-[11px] space-y-1">
-                                <div class="font-bold text-slate-200">Ceramic vs Porcelain Microstructure</div>
-                                <div class="text-slate-300"><b class="text-teal-300">Porcelain (BIa):</b> Kaolin + quartz + feldspar fired 1200–1400°C; bending &ge;35–45 N/mm²; outdoor/frost safe. <b class="text-amber-300">Homogeneous</b> = same colour through entire body.</div>
-                                <div class="text-slate-400"><b>Ceramic:</b> Red/white clay fired 980–1100°C; bending 15–22 N/mm²; indoor only (Glaze + Engobe + Porous Body).</div>
-                            </div>
-                            <div class="bento-sub p-2 text-[11px]">
-                                <div class="font-bold text-teal-300 mb-0.5">ISO 13006 Porcelain (BIa) Spec Limits (Pg 20)</div>
-                                <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-slate-300">
-                                    <span>&bull; Length/Width: <b>&plusmn;0.5% (Max 2mm)</b></span>
-                                    <span>&bull; Thickness: <b>&plusmn;5.0%</b></span>
-                                    <span>&bull; Rectangularity: <b>&plusmn;0.6% (Max 2mm)</b></span>
-                                    <span>&bull; Flatness/Warpage: <b>&plusmn;0.5%</b></span>
-                                    <span>&bull; Chemical Res: <b>Min Class B</b></span>
-                                    <span>&bull; Stain / Abrasion: <b>Class 3 / PEI 3</b></span>
-                                </div>
-                            </div>
+                        <!-- 7 Genuinely Clickable Surface Buttons -->
+                        <div id="surface-btn-group" class="grid grid-cols-4 sm:grid-cols-7 gap-1">
+                            <button type="button" data-surface="POL" class="surface-pill px-1.5 py-1 rounded bg-teal-600 border border-teal-300 text-white font-bold text-[10px] transition-colors">1. Polished</button>
+                            <button type="button" data-surface="GLS" class="surface-pill px-1.5 py-1 rounded bg-[#0f172a] border border-slate-700 hover:border-teal-400 text-slate-300 font-semibold text-[10px] transition-colors">2. Glossy</button>
+                            <button type="button" data-surface="MAT" class="surface-pill px-1.5 py-1 rounded bg-[#0f172a] border border-slate-700 hover:border-teal-400 text-slate-300 font-semibold text-[10px] transition-colors">3. Matt</button>
+                            <button type="button" data-surface="LRP" class="surface-pill px-1.5 py-1 rounded bg-[#0f172a] border border-slate-700 hover:border-teal-400 text-slate-300 font-semibold text-[10px] transition-colors">4. Lappato</button>
+                            <button type="button" data-surface="HON" class="surface-pill px-1.5 py-1 rounded bg-[#0f172a] border border-slate-700 hover:border-teal-400 text-slate-300 font-semibold text-[10px] transition-colors">5. Honed</button>
+                            <button type="button" data-surface="STR" class="surface-pill px-1.5 py-1 rounded bg-[#0f172a] border border-slate-700 hover:border-teal-400 text-slate-300 font-semibold text-[10px] transition-colors">6. Struct.</button>
+                            <button type="button" data-surface="SLP" class="surface-pill px-1.5 py-1 rounded bg-[#0f172a] border border-slate-700 hover:border-teal-400 text-slate-300 font-semibold text-[10px] transition-colors">7. Slip-Stop</button>
+                        </div>
+                        <!-- Live Surface Inspector Output -->
+                        <div id="surface-inspector-card" class="bento-sub p-2 flex items-center gap-2.5">
+                            <!-- Populated dynamically by renderSurfaceInspector() -->
                         </div>
                     </div>
 
-                    <!-- Col 2: 7 Tile Surfaces, HB197 Slip Resistance & PEI Wear Table -->
-                    <div class="bento-card p-3 flex flex-col justify-between gap-2">
-                        <div>
-                            <div class="flex items-center justify-between border-b border-slate-700 pb-1.5 mb-2">
-                                <h3 class="font-bold text-xs uppercase tracking-wider text-teal-300">7 Surfaces, Slip (HB197) &amp; PEI Wear</h3>
-                                <span class="font-mono-code text-[10px] text-slate-400">COF &ge; 0.4 | R9–R13</span>
-                            </div>
-                            <!-- 7 Surfaces Pills -->
-                            <div class="flex flex-wrap gap-1 mb-2 text-[10.5px]">
-                                <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200">1. Polished (POL)</span>
-                                <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200">2. Glossy</span>
-                                <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200">3. Matt (MAT)</span>
-                                <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200">4. Lappato (LRP)</span>
-                                <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200">5. Matt-Satin/Honed</span>
-                                <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200">6. Structured (STR)</span>
-                                <span class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/60 text-emerald-200 font-semibold">7. Slip-Stop (P5)</span>
-                            </div>
-
-                            <!-- HB197 Wet Pendulum P0-P5 Scale -->
-                            <div class="bento-sub p-2 mb-2">
-                                <div class="flex justify-between text-[10.5px] font-bold text-slate-300 mb-1">
-                                    <span>HB197 Wet Pendulum (PTV)</span>
-                                    <span class="text-teal-300">GL Req: P2 Dry | P3 Wet</span>
+                    <!-- Row 2: 2-Column Split — MS ISO 13006 Group B Table + Type C Waviness & V1-V4 Shade -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1 min-h-0">
+                        <!-- Left: MS ISO 13006 Group B & Porcelain Tolerances -->
+                        <div class="bento-card p-2.5 flex flex-col justify-between gap-1.5">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-slate-700 pb-1 mb-1">
+                                    <span class="font-bold text-[11px] uppercase text-teal-300">MS ISO 13006 Group B</span>
+                                    <span class="font-mono-code text-[9.5px] px-1.5 rounded bg-amber-950 text-amber-300 border border-amber-500/50">Min: BIIb</span>
                                 </div>
-                                <div class="grid grid-cols-6 gap-1 text-center text-[10px]">
-                                    <div class="p-1 rounded bg-slate-900 border border-slate-800"><b>P0</b><br>&lt;12<br><span class="text-slate-400">Wall</span></div>
-                                    <div class="p-1 rounded bg-slate-900 border border-slate-800"><b>P1</b><br>12-24<br><span class="text-slate-400">Dry</span></div>
-                                    <div class="p-1 rounded bg-teal-950 border border-teal-400 text-teal-200"><b>P2★</b><br>25-34<br>GL Dry</div>
-                                    <div class="p-1 rounded bg-sky-950 border border-sky-400 text-sky-200"><b>P3★</b><br>35-44<br>Toilet</div>
-                                    <div class="p-1 rounded bg-amber-950 border border-amber-500/60 text-amber-200"><b>P4</b><br>45-54<br>Rough</div>
-                                    <div class="p-1 rounded bg-emerald-950 border border-emerald-500/60 text-emerald-200"><b>P5</b><br>&gt;54<br>Smooth</div>
-                                </div>
-                                <div class="text-[10.5px] text-slate-300 mt-1.5 leading-snug">
-                                    &bull; <b>Anti-Slip (P4):</b> Rough surface, needs brushing, limited designs.<br>
-                                    &bull; <b>Slip-Stop (P5):</b> Smooth dry feel, easy mop, turns high-grip when wet!
-                                </div>
+                                <table class="w-full text-left text-[10.5px] border-collapse">
+                                    <thead>
+                                        <tr class="text-slate-400 border-b border-slate-700 text-[9.5px]">
+                                            <th class="py-0.5">Grp</th>
+                                            <th class="py-0.5">Water (E)</th>
+                                            <th class="py-0.5">Break</th>
+                                            <th class="py-0.5">Type</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800">
+                                        <tr class="bg-teal-950/50 text-teal-200 font-semibold">
+                                            <td class="py-1 px-1">BIa</td><td>&le;0.5%</td><td>1300N</td><td>Porcelain</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-0.5 px-1 font-semibold">BIb</td><td>0.5–3%</td><td>1100N</td><td>Gres</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-0.5 px-1 font-semibold">BIIa</td><td>3–6%</td><td>1000N</td><td>Semi-Gres</td>
+                                        </tr>
+                                        <tr class="bg-amber-950/60 text-amber-200 font-bold border-y border-amber-500/60">
+                                            <td class="py-1 px-1">BIIb★</td><td>6–10%</td><td>800N</td><td>GL Min</td>
+                                        </tr>
+                                        <tr class="text-rose-300/90">
+                                            <td class="py-0.5 px-1 font-semibold">BIII</td><td>&gt;10%</td><td>600N</td><td>Reject</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
-                        </div>
-
-                        <!-- PEI 0-5 Compact Table -->
-                        <div class="bento-sub p-2 text-[11px]">
-                            <div class="font-bold text-amber-300 mb-1">Surface Abrasion Resistance (PEI 0 – 5)</div>
-                            <div class="grid grid-cols-2 gap-1 text-[10.5px] text-slate-300">
-                                <div><b>PEI 0:</b> Wall only (No floor)</div>
-                                <div><b>PEI 1:</b> Barefoot bath / bed</div>
-                                <div><b>PEI 2:</b> Living (soft footwear)</div>
-                                <div class="text-teal-300 font-semibold"><b>PEI 3 ★:</b> Min GL Spec (Kitchen/Hall/Balc)</div>
-                                <div><b>PEI 4:</b> Entrances / Comm. kitchen</div>
-                                <div><b>PEI 5:</b> Heavy public / Mall / Airport</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Col 3: Polished Waviness Red Flag SVG + V1-V4 Shade Variation -->
-                    <div class="bento-card p-3 flex flex-col justify-between gap-2">
-                        <!-- Polished Porcelain Waviness SVG Comparison -->
-                        <div>
-                            <div class="flex items-center justify-between border-b border-slate-700 pb-1.5 mb-2">
-                                <h3 class="font-bold text-xs uppercase tracking-wider text-rose-300">Polished Waviness Red Flag (Pg 15–19)</h3>
-                                <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-500">TYPE C BANNED</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2 text-[10.5px]">
-                                <div class="bento-sub p-2 border-emerald-500/50">
-                                    <div class="font-bold text-emerald-300 mb-1">✅ Type A/B: Unglazed / Dbl-Load</div>
-                                    <svg viewBox="0 0 140 52" class="w-full h-12 rounded bg-[#090e1a] mb-1">
-                                        <line x1="8" y1="14" x2="132" y2="14" stroke="#34d399" stroke-width="2" stroke-dasharray="3,2"/>
-                                        <rect x="8" y="16" width="124" height="22" fill="#94a3b8"/>
-                                        <text x="70" y="10" fill="#6ee7b7" font-size="7.5" text-anchor="middle">Scraped 0.1–0.3mm Flat (180→2400 grit)</text>
-                                        <text x="70" y="30" fill="#0f172a" font-weight="bold" font-size="8" text-anchor="middle">HOMOGENEOUS BODY (E ≤ 0.1%)</text>
-                                        <circle cx="20" cy="44" r="4" fill="#475569"/><circle cx="45" cy="44" r="4" fill="#475569"/><circle cx="70" cy="44" r="4" fill="#475569"/><circle cx="95" cy="44" r="4" fill="#475569"/><circle cx="120" cy="44" r="4" fill="#475569"/>
-                                    </svg>
-                                    <div class="text-slate-300 leading-tight">Scraping removes 1200°C roller ripples without losing colour. Mirror flat (dry areas only).</div>
-                                </div>
-                                <div class="bento-sub p-2 border-rose-500/70">
-                                    <div class="font-bold text-rose-300 mb-1">❌ Type C: Glazed Polished</div>
-                                    <svg viewBox="0 0 140 52" class="w-full h-12 rounded bg-[#090e1a] mb-1">
-                                        <path d="M8 14 Q 25 9, 42 14 T 76 14 T 110 14 T 132 14" fill="none" stroke="#fb7185" stroke-width="2.5"/>
-                                        <rect x="8" y="15" width="124" height="5" fill="#fbbf24"/>
-                                        <rect x="8" y="20" width="124" height="18" fill="#64748b"/>
-                                        <text x="70" y="9" fill="#fda4af" font-size="7.5" text-anchor="middle">Thin Glaze + Print (NO Scraping!)</text>
-                                        <text x="70" y="32" fill="#f8fafc" font-weight="bold" font-size="7.5" text-anchor="middle">WATER-RIPPLE DISTORTION</text>
-                                        <circle cx="20" cy="44" r="4" fill="#475569"/><circle cx="45" cy="44" r="4" fill="#475569"/><circle cx="70" cy="44" r="4" fill="#475569"/><circle cx="95" cy="44" r="4" fill="#475569"/><circle cx="120" cy="44" r="4" fill="#475569"/>
-                                    </svg>
-                                    <div class="text-rose-200/90 leading-tight">Scraping destroys digital print; kiln roller waves remain. <b>PQU NOT RECOMMENDED!</b></div>
-                                </div>
+                            <div class="bento-sub p-1.5 text-[10px] text-slate-300 leading-tight">
+                                <b class="text-teal-300">BIa Limits:</b> L/W &plusmn;0.5% (max 2mm), Flatness &plusmn;0.5%, Min <b>PEI 3</b> (Kitchen/Hall), Chem B, Stain 3. <b>COF &ge; 0.4</b>.
                             </div>
                         </div>
 
-                        <!-- V1 - V4 Shade Variation -->
-                        <div class="bento-sub p-2.5">
-                            <div class="flex items-center justify-between mb-1.5">
-                                <span class="font-bold text-xs text-teal-300">Shade Variation (V1–V4)</span>
-                                <span class="text-[10px] font-bold text-amber-300">V3/V4 = &ge;10-pc Dry-Lay!</span>
+                        <!-- Right: Type C Waviness Alert + V1-V4 Shade Variation -->
+                        <div class="bento-card p-2.5 flex flex-col justify-between gap-1.5">
+                            <div class="bento-sub p-2 border-rose-500/70">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-[10.5px] text-rose-300">❌ Type C Glazed Polished Ban</span>
+                                    <span class="font-mono-code text-[9px] px-1 rounded bg-rose-950 text-rose-300 border border-rose-500">PG 19</span>
+                                </div>
+                                <svg viewBox="0 0 220 34" class="w-full h-7 rounded bg-[#090e1a] mb-1">
+                                    <line x1="8" y1="12" x2="98" y2="12" stroke="#34d399" stroke-width="2"/>
+                                    <rect x="8" y="14" width="90" height="14" fill="#64748b"/>
+                                    <text x="53" y="9" fill="#6ee7b7" font-size="7" text-anchor="middle">Type A/B Scraped Flat</text>
+                                    <path d="M118 12 Q 130 7, 142 12 T 166 12 T 190 12 T 212 12" fill="none" stroke="#fb7185" stroke-width="2"/>
+                                    <rect x="118" y="14" width="94" height="14" fill="#78350f"/>
+                                    <text x="165" y="9" fill="#fda4af" font-size="7" text-anchor="middle">Type C Roller Ripples</text>
+                                </svg>
+                                <div class="text-[10px] text-slate-300 leading-tight">Type C thin print cannot be scraped post-1200°C kiln &rarr; permanent water-ripple distortion.</div>
                             </div>
-                            <div class="grid grid-cols-4 gap-1.5 text-center text-[10px]">
-                                <div class="p-1.5 rounded bg-[#162033] border border-slate-700">
-                                    <div class="grid grid-cols-3 gap-0.5 w-9 h-9 mx-auto mb-1">
-                                        <span class="bg-slate-300"></span><span class="bg-slate-300"></span><span class="bg-slate-300"></span>
-                                        <span class="bg-slate-300"></span><span class="bg-slate-300"></span><span class="bg-slate-300"></span>
-                                        <span class="bg-slate-300"></span><span class="bg-slate-300"></span><span class="bg-slate-300"></span>
-                                    </div>
-                                    <b>V1</b> Uniform
+
+                            <div class="bento-sub p-2">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-[10.5px] text-teal-300">Shade Variation (V1–V4)</span>
+                                    <span class="text-[9.5px] font-bold text-amber-300">&ge;10-pc Dry-Lay</span>
                                 </div>
-                                <div class="p-1.5 rounded bg-[#162033] border border-slate-700">
-                                    <div class="grid grid-cols-3 gap-0.5 w-9 h-9 mx-auto mb-1">
-                                        <span class="bg-slate-300"></span><span class="bg-slate-400"></span><span class="bg-slate-300"></span>
-                                        <span class="bg-slate-400"></span><span class="bg-slate-300"></span><span class="bg-slate-400"></span>
-                                        <span class="bg-slate-300"></span><span class="bg-slate-400"></span><span class="bg-slate-300"></span>
-                                    </div>
-                                    <b>V2</b> Slight
+                                <div class="grid grid-cols-4 gap-1 text-center text-[9.5px] mb-1">
+                                    <div class="py-1 rounded bg-[#162033] border border-slate-700"><b>V1</b> Unif.</div>
+                                    <div class="py-1 rounded bg-[#162033] border border-slate-700"><b>V2</b> Slight</div>
+                                    <div class="py-1 rounded bg-amber-950/60 border border-amber-500/60 text-amber-200"><b>V3</b> Mod</div>
+                                    <div class="py-1 rounded bg-amber-950/60 border border-amber-500/60 text-amber-200"><b>V4</b> Subst.</div>
                                 </div>
-                                <div class="p-1.5 rounded bg-amber-950/50 border border-amber-500/60">
-                                    <div class="grid grid-cols-3 gap-0.5 w-9 h-9 mx-auto mb-1">
-                                        <span class="bg-slate-200"></span><span class="bg-slate-400"></span><span class="bg-slate-500"></span>
-                                        <span class="bg-slate-500"></span><span class="bg-slate-300"></span><span class="bg-slate-200"></span>
-                                        <span class="bg-slate-400"></span><span class="bg-slate-600"></span><span class="bg-slate-300"></span>
-                                    </div>
-                                    <b class="text-amber-300">V3</b> Mod
-                                </div>
-                                <div class="p-1.5 rounded bg-amber-950/50 border border-amber-500/60">
-                                    <div class="grid grid-cols-3 gap-0.5 w-9 h-9 mx-auto mb-1">
-                                        <span class="bg-white"></span><span class="bg-slate-700"></span><span class="bg-slate-400"></span>
-                                        <span class="bg-slate-500"></span><span class="bg-slate-200"></span><span class="bg-slate-800"></span>
-                                        <span class="bg-slate-800"></span><span class="bg-slate-400"></span><span class="bg-slate-100"></span>
-                                    </div>
-                                    <b class="text-amber-300">V4</b> Random
-                                </div>
-                            </div>
-                            <div class="text-[10.5px] text-slate-300 mt-1.5 leading-snug">
-                                For <b>V3 or V4</b> tiles, dry-lay <b>at least 10 pieces</b> on site for sign-off by <b>Architect, Project &amp; Marketing</b> prior to installation.
+                                <div class="text-[10px] text-slate-300 leading-tight"><b>V3 / V4</b> requires &ge;10 pcs dry-laid for <b>Arch + Proj + Mktg</b> sign-off.</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ==================== TAB 3: 3. ADHESIVE & TROWEL ==================== -->
-                <div id="tab-adhesive" class="guide-pane hidden h-full min-h-[480px] grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+                <div id="tab-adhesive" class="guide-pane hidden h-full flex flex-col justify-between gap-2">
                     
-                    <!-- Col 1: Approved Brands, C2TE Normal Ban & Floor/Wall Selection Matrix -->
-                    <div class="bento-card p-3 flex flex-col justify-between gap-2">
-                        <div>
-                            <div class="flex items-center justify-between border-b border-slate-700 pb-1.5 mb-2">
-                                <h3 class="font-bold text-xs uppercase tracking-wider text-teal-300">Approved Brands &amp; Floor/Wall Adhesive Matrix</h3>
-                                <div class="flex gap-1 font-mono-code text-[10px]">
-                                    <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-teal-300">MAPEI</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-teal-300">LATICRETE</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-teal-300">S3</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-teal-300">DAVCO</span>
-                                </div>
+                    <!-- Card 1: Approved Brands, C2TE Normal Ban & Floor/Wall Selection Matrix -->
+                    <div class="bento-card p-2.5 flex flex-col gap-1.5">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                            <h3 class="font-bold text-[11px] uppercase tracking-wider text-teal-300">Approved Brands &amp; Adhesive Matrix</h3>
+                            <div class="flex gap-1 font-mono-code text-[9.5px]">
+                                <span class="px-1 rounded bg-slate-900 border border-slate-700 text-teal-300">MAPEI</span>
+                                <span class="px-1 rounded bg-slate-900 border border-slate-700 text-teal-300">LATICRETE</span>
+                                <span class="px-1 rounded bg-slate-900 border border-slate-700 text-teal-300">S3</span>
+                                <span class="px-1 rounded bg-slate-900 border border-slate-700 text-teal-300">DAVCO</span>
                             </div>
-
-                            <!-- Critical Red Ban Box -->
-                            <div class="p-2.5 rounded-lg bg-rose-950/70 border border-rose-500 text-[11px] mb-2 space-y-0.5">
-                                <div class="font-bold text-rose-200 flex items-center gap-1.5">
-                                    <i class="ph-fill ph-prohibit text-rose-400 text-sm"></i>
-                                    <span>PQU BAN: C2TE NORMAL STRENGTH NOT RECOMMENDED (PG 38)</span>
-                                </div>
-                                <div class="text-rose-100/90 leading-snug">
-                                    Reject <b>Mapei Adesilex P9</b> / <b>Laticrete 323</b>! Always verify <b>C2TE High Strength</b> or <b>C2TE S1</b>.
-                                    For <b>Wall Tiles &gt;1000×1000mm</b>: Do NOT use cement adhesive — use <b>mechanical bracket or mastic</b> &amp; strengthen plastered brickwall (RC wall accepts C2TE S1).
-                                </div>
-                            </div>
-
-                            <!-- Matrix Table -->
-                            <table class="w-full text-left text-[11px] border-collapse">
-                                <thead>
-                                    <tr class="text-slate-400 border-b border-slate-700 text-[10px]">
-                                        <th class="py-1">Class / Code</th>
-                                        <th class="py-1">Approved Products (Mapei / Lat / S3)</th>
-                                        <th class="py-1">Floor &amp; Wall Application (Pg 34–40)</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-800 text-slate-200">
-                                    <tr>
-                                        <td class="py-1.5 font-bold text-teal-300">C1 / C1T<br><span class="text-[9.5px] font-normal text-slate-400">&ge;0.5 N/mm²</span></td>
-                                        <td class="py-1.5">Kerabond T / Lat 316 / Smart Grip 511</td>
-                                        <td class="py-1.5">Internal Ceramic &le;300×300mm (No direct waterproofing)</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="py-1.5 font-bold text-teal-300">C2E<br><span class="text-[9.5px] font-normal text-slate-400">&ge;1.0 | 30m Open</span></td>
-                                        <td class="py-1.5">Kerabond Plus / Lat 317 / SG 518</td>
-                                        <td class="py-1.5">Internal Floor/Wall Porcelain or Ceramic &le;600×600 (No WP)</td>
-                                    </tr>
-                                    <tr class="bg-amber-950/30">
-                                        <td class="py-1.5 font-bold text-amber-300">C2TE (High)<br><span class="text-[9.5px] font-normal text-amber-200/70">Slip T &le;0.5mm</span></td>
-                                        <td class="py-1.5 font-semibold">Keraflex / Lat 325 / Smart Grip 522</td>
-                                        <td class="py-1.5"><b>Direct on Waterproofing</b> (&le;600×600) &amp; Semi-Exposed/Ext Shoe</td>
-                                    </tr>
-                                    <tr class="bg-emerald-950/30">
-                                        <td class="py-1.5 font-bold text-emerald-300">C2TE S1<br><span class="text-[9.5px] font-normal text-emerald-200/70">Deformable</span></td>
-                                        <td class="py-1.5 font-semibold">Keraflex Maxi S1 / Lat 328, 335 / SG 532</td>
-                                        <td class="py-1.5"><b>Large Format &ge;800×800mm</b>, Suspended Slabs &amp; Exterior Thermal</td>
-                                    </tr>
-                                </tbody>
-                            </table>
                         </div>
 
-                        <!-- Code Legend Footer -->
-                        <div class="bento-sub p-2 text-[10.5px] text-slate-300 flex flex-wrap justify-between gap-1">
-                            <span><b>E:</b> Extended Open Time (&ge;30m)</span>
-                            <span><b>T:</b> Vertical Slip &le;0.5mm</span>
-                            <span><b>F:</b> Fast-Set (&le;24h, &ge;10m open)</span>
-                            <span><b>S1/S2:</b> Deformable / Highly Deformable Slab</span>
+                        <div class="p-2 rounded bg-rose-950/70 border border-rose-500 text-[10.5px] leading-tight">
+                            <b class="text-rose-200">🚫 PQU BAN: C2TE NORMAL STRENGTH NOT RECOMMENDED (PG 38)</b> &mdash;
+                            <span class="text-rose-100/90">Reject <b>Adesilex P9 / Lat 323</b>! Wall tiles <b>&gt;1000×1000mm</b>: NO cement adhesive (use bracket/mastic &amp; strengthen plastered brickwall).</span>
                         </div>
+
+                        <table class="w-full text-left text-[10.5px] border-collapse">
+                            <thead>
+                                <tr class="text-slate-400 border-b border-slate-700 text-[9.5px]">
+                                    <th class="py-0.5">Class</th>
+                                    <th class="py-0.5">Mapei / Laticrete / S3</th>
+                                    <th class="py-0.5">Gamuda Land Usage</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 text-slate-200">
+                                <tr>
+                                    <td class="py-1 font-bold text-teal-300">C1 / C1T</td>
+                                    <td class="py-1">Kerabond T / 316 / SG 511</td>
+                                    <td class="py-1">Int Ceramic &le;300×300 (No WP)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1 font-bold text-teal-300">C2E</td>
+                                    <td class="py-1">Kerabond Plus / 317 / SG 518</td>
+                                    <td class="py-1">Int Porcelain/Cer &le;600×600 (No WP)</td>
+                                </tr>
+                                <tr class="bg-amber-950/30">
+                                    <td class="py-1 font-bold text-amber-300">C2TE High</td>
+                                    <td class="py-1 font-semibold">Keraflex / 325 / SG 522</td>
+                                    <td class="py-1"><b>Direct Waterproofing</b> &amp; Ext Shoe</td>
+                                </tr>
+                                <tr class="bg-emerald-950/30">
+                                    <td class="py-1 font-bold text-emerald-300">C2TE S1</td>
+                                    <td class="py-1 font-semibold">Keraflex Maxi S1 / 335 / SG 532</td>
+                                    <td class="py-1"><b>&ge;800×800mm</b>, Susp. Slab &amp; Ext</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
 
-                    <!-- Col 2: Interactive Trowel & 3-Coat Selector + Anti-Hollowness Combing SVG -->
-                    <div class="bento-card p-3 flex flex-col justify-between gap-2">
-                        <div>
-                            <div class="flex items-center justify-between border-b border-slate-700 pb-1.5 mb-2">
-                                <h3 class="font-bold text-xs uppercase tracking-wider text-teal-300">Interactive Trowel &amp; 3-Coat Guide (Pg 41–46)</h3>
-                                <span class="font-mono-code text-[10px] text-amber-300">AS3958: &ge;400×400 = 12mm + Back-Butter</span>
-                            </div>
-
-                            <!-- Size Pill Selector -->
-                            <div class="grid grid-cols-4 sm:grid-cols-7 gap-1 mb-2">
-                                <button data-trowel="50" class="trowel-pill px-1.5 py-1 rounded bg-[#0f172a] border border-slate-700 text-[10.5px] font-semibold text-slate-300">50×50</button>
-                                <button data-trowel="100" class="trowel-pill px-1.5 py-1 rounded bg-[#0f172a] border border-slate-700 text-[10.5px] font-semibold text-slate-300">100×100</button>
-                                <button data-trowel="200" class="trowel-pill px-1.5 py-1 rounded bg-[#0f172a] border border-slate-700 text-[10.5px] font-semibold text-slate-300">200×200</button>
-                                <button data-trowel="300" class="trowel-pill px-1.5 py-1 rounded bg-[#0f172a] border border-slate-700 text-[10.5px] font-semibold text-slate-300">300×300</button>
-                                <button data-trowel="300x600" class="trowel-pill px-1.5 py-1 rounded bg-teal-700 border border-teal-400 text-[10.5px] font-bold text-white">300×600</button>
-                                <button data-trowel="600" class="trowel-pill px-1.5 py-1 rounded bg-[#0f172a] border border-slate-700 text-[10.5px] font-semibold text-slate-300">600/800</button>
-                                <button data-trowel="1200" class="trowel-pill px-1.5 py-1 rounded bg-[#0f172a] border border-slate-700 text-[10.5px] font-semibold text-slate-300">600×1200+</button>
-                            </div>
-
-                            <!-- Dynamic 4-Metric Readout -->
-                            <div id="trowel-readout" class="grid grid-cols-4 gap-1.5 text-center mb-2"></div>
-
-                            <!-- Visual 3-Coat Cross Section Bar -->
-                            <div class="bento-sub p-2 space-y-1 text-[10.5px] font-semibold">
-                                <div class="h-5 rounded bg-slate-300 text-slate-950 px-2.5 flex items-center justify-between">
-                                    <span>TILE BODY (Clean dust-free back)</span>
-                                    <span id="tr-tile-lbl" class="font-mono-code">300×600mm</span>
-                                </div>
-                                <div class="h-4 rounded bg-amber-400 text-slate-950 px-2.5 flex items-center justify-between">
-                                    <span>COAT 3: Tile Back-Butter (Fills pores)</span>
-                                    <span id="tr-bb-lbl" class="font-mono-code">1 – 2 mm</span>
-                                </div>
-                                <div class="h-5 rounded bg-teal-400 text-slate-950 px-2.5 flex items-center justify-between">
-                                    <span>COAT 2: Notched Trowel Bed</span>
-                                    <span id="tr-notch-lbl" class="font-mono-code">4 – 5 mm</span>
-                                </div>
-                                <div class="h-4 rounded bg-cyan-200 text-slate-950 px-2.5 flex items-center justify-between">
-                                    <span>COAT 1: Substrate Scratch Coat (~1mm) on Clean Screed</span>
-                                    <span class="font-mono-code">1 mm</span>
-                                </div>
-                            </div>
+                    <!-- Card 2: Interactive Trowel & 3-Coat Selector + Anti-Hollowness Combing -->
+                    <div class="bento-card p-2.5 flex flex-col gap-1.5">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                            <h3 class="font-bold text-[11px] uppercase tracking-wider text-teal-300">Trowel &amp; 3-Coat Calculator (Pg 41–46)</h3>
+                            <span class="font-mono-code text-[9.5px] text-amber-300">&ge;400mm = 12mm + Back-Butter</span>
                         </div>
 
-                        <!-- Bottom Row: Notch Contact % + Anti-Hollowness Shortest-Side SVG -->
-                        <div class="grid grid-cols-2 gap-2">
-                            <div class="bento-sub p-2 text-[10.5px] space-y-1">
-                                <div class="font-bold text-amber-300">Trowel Shape Contact (Before Pressing)</div>
-                                <div><span class="text-emerald-300 font-bold">Square-Notch ▭▭:</span> <b>50% contact</b> (Best)</div>
-                                <div><span class="text-amber-200 font-bold">U-Notch UUUU:</span> <b>&lt;50% contact</b></div>
-                                <div><span class="text-rose-300 font-bold">V-Notch VVVV:</span> <b>10% contact</b> (Mosaics)</div>
-                                <div class="text-slate-400 text-[10px]">Mix slow-speed electric paddle; pot life &le;1 hr.</div>
+                        <div class="grid grid-cols-7 gap-1">
+                            <button data-trowel="50" class="trowel-pill px-1 py-1 rounded bg-[#0f172a] border border-slate-700 text-[10px] font-semibold text-slate-300">50×50</button>
+                            <button data-trowel="100" class="trowel-pill px-1 py-1 rounded bg-[#0f172a] border border-slate-700 text-[10px] font-semibold text-slate-300">100</button>
+                            <button data-trowel="200" class="trowel-pill px-1 py-1 rounded bg-[#0f172a] border border-slate-700 text-[10px] font-semibold text-slate-300">200</button>
+                            <button data-trowel="300" class="trowel-pill px-1 py-1 rounded bg-[#0f172a] border border-slate-700 text-[10px] font-semibold text-slate-300">300</button>
+                            <button data-trowel="300x600" class="trowel-pill px-1 py-1 rounded bg-teal-600 border border-teal-300 text-[10px] font-bold text-white">300×600</button>
+                            <button data-trowel="600" class="trowel-pill px-1 py-1 rounded bg-[#0f172a] border border-slate-700 text-[10px] font-semibold text-slate-300">600/800</button>
+                            <button data-trowel="1200" class="trowel-pill px-1 py-1 rounded bg-[#0f172a] border border-slate-700 text-[10px] font-semibold text-slate-300">1200+</button>
+                        </div>
+
+                        <div id="trowel-readout" class="grid grid-cols-4 gap-1.5 text-center"></div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 items-center">
+                            <div class="bento-sub p-1.5 space-y-0.5 text-[9.5px] font-semibold">
+                                <div class="px-2 py-0.5 rounded bg-slate-300 text-slate-950 flex justify-between"><span>TILE</span><span id="tr-tile-lbl" class="font-mono-code">300×600</span></div>
+                                <div class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 flex justify-between"><span>3. Back-Butter</span><span id="tr-bb-lbl" class="font-mono-code">1–2 mm</span></div>
+                                <div class="px-2 py-0.5 rounded bg-teal-400 text-slate-950 flex justify-between"><span>2. Notch Bed</span><span id="tr-notch-lbl" class="font-mono-code">4–5 mm</span></div>
+                                <div class="px-2 py-0.5 rounded bg-cyan-200 text-slate-950 flex justify-between"><span>1. Scratch Key</span><span class="font-mono-code">1 mm</span></div>
                             </div>
-                            <div class="bento-sub p-2 text-[10.5px] flex items-center gap-2">
-                                <svg viewBox="0 0 90 74" class="w-20 h-16 shrink-0 rounded bg-[#090e1a] border border-slate-800">
-                                    <rect x="18" y="8" width="54" height="58" fill="#1e293b" stroke="#2dd4bf" stroke-width="2"/>
-                                    <line x1="22" y1="18" x2="68" y2="18" stroke="#38bdf8" stroke-width="2"/>
-                                    <line x1="22" y1="28" x2="68" y2="28" stroke="#38bdf8" stroke-width="2"/>
-                                    <line x1="22" y1="38" x2="68" y2="38" stroke="#38bdf8" stroke-width="2"/>
-                                    <line x1="22" y1="48" x2="68" y2="48" stroke="#38bdf8" stroke-width="2"/>
-                                    <line x1="22" y1="58" x2="68" y2="58" stroke="#38bdf8" stroke-width="2"/>
-                                    <path d="M10 37 L16 37 M74 37 L80 37" stroke="#fbbf24" stroke-width="2.5"/>
-                                    <text x="45" y="41" fill="#fde68a" font-size="8" font-weight="bold" text-anchor="middle">SLIDE ↔</text>
-                                </svg>
-                                <div class="leading-snug text-slate-200">
-                                    <b class="text-teal-300">Zero-Hollowness Rule:</b> Comb ridges <b>parallel to SHORTEST side</b> so air escapes fast; slide tile left/right across ridges.
-                                </div>
+                            <div class="bento-sub p-2 text-[10px] text-slate-200 leading-snug space-y-1">
+                                <div><b class="text-emerald-300">Sq-Notch:</b> 50% pre-press contact (U &lt;50%, V 10%).</div>
+                                <div><b class="text-teal-300">Zero-Hollowness:</b> Comb ridges <b>&parallel; SHORTEST side</b> &amp; slide left/right across ridges!</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ==================== TAB 4: 4. GROUT & JOINTS ==================== -->
-                <div id="tab-grout" class="guide-pane hidden h-full min-h-[480px] grid grid-cols-1 lg:grid-cols-3 gap-2.5">
+                <div id="tab-grout" class="guide-pane hidden h-full flex flex-col justify-between gap-2">
                     
-                    <!-- Col 1: Skirting Skim-Coat Cutoff & 8mm Isolation Joint SVG -->
-                    <div class="bento-card p-3 flex flex-col justify-between gap-2">
-                        <div>
-                            <div class="border-b border-slate-700 pb-1.5 mb-2 flex items-center justify-between">
-                                <h3 class="font-bold text-xs uppercase tracking-wider text-amber-300">Skirting &amp; Perimeter Isolation (Pg 34, 53)</h3>
-                                <span class="font-mono-code text-[10px] text-pink-300">8mm Foam</span>
-                            </div>
-
-                            <!-- Crisp Architectural Detail SVG -->
-                            <svg viewBox="0 0 260 135" class="w-full h-36 rounded-lg bg-[#090e1a] border border-slate-800 mb-2">
-                                <!-- Brick/Plaster Wall -->
-                                <rect x="18" y="10" width="38" height="112" fill="#475569"/>
-                                <text x="37" y="65" fill="#cbd5e1" font-size="8" text-anchor="middle" transform="rotate(-90 37 65)">PLASTER WALL</text>
-                                <!-- White Skim Coat STOPPING at top of skirting -->
-                                <rect x="56" y="10" width="6" height="52" fill="#f8fafc"/>
-                                <line x1="65" y1="62" x2="155" y2="62" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,2"/>
-                                <text x="70" y="58" fill="#fde68a" font-size="8.5" font-weight="bold">← Skim Coat STOPS here!</text>
-                                <!-- Skirting Tile + Adhesive -->
-                                <rect x="56" y="63" width="5" height="39" fill="#f59e0b"/>
-                                <rect x="61" y="63" width="8" height="39" fill="#2dd4bf"/>
-                                <text x="75" y="84" fill="#99f6e4" font-size="8">Tile Skirting covers 8mm gap</text>
-                                <!-- Pink 8mm Polystyrene Foam Isolation Joint -->
-                                <rect x="56" y="103" width="11" height="19" fill="#ec4899"/>
-                                <text x="74" y="100" fill="#f472b6" font-size="8.5" font-weight="bold">↙ 8mm Polystyrene Foam</text>
-                                <!-- Floor Tile + Adhesive + Screed -->
-                                <rect x="68" y="103" width="175" height="8" fill="#e2e8f0"/>
-                                <rect x="68" y="111" width="175" height="11" fill="#0d9488"/>
-                                <rect x="18" y="122" width="225" height="10" fill="#334155"/>
-                                <text x="155" y="119" fill="#042f2e" font-size="7.5" font-weight="bold" text-anchor="middle">ADHESIVE + CURED SCREED</text>
-                            </svg>
-
-                            <div class="space-y-1.5 text-[11px] text-slate-200 leading-snug">
-                                <div>&bull; <b class="text-amber-300">Skim Coat Rule:</b> Adhesive <b>cannot bond onto skim coat</b> — stop skim coat cleanly at top of skirting!</div>
-                                <div>&bull; <b class="text-pink-300">8mm Polystyrene Foam:</b> Place around perimeter walls of dry areas (Living, Dining, Bed, Corridor, Lift Lobby with 600×600 porcelain) <b>before screed</b>. Trim flush only <b>after tiling</b> so skirting hides it.</div>
-                            </div>
-                        </div>
-
-                        <div class="bento-sub p-2 text-[11px] flex justify-between items-center">
-                            <span class="font-bold text-teal-300">Movement Joint Spacing:</span>
-                            <span class="font-mono-code text-white">Int &le; 25.0 m² &bull; Ext &le; 9.0 m²</span>
+                    <!-- Top Row: Skirting Skim-Coat Cutoff SVG + 8mm Isolation Joint -->
+                    <div class="bento-card p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+                        <svg viewBox="0 0 250 120" class="w-full h-28 rounded bg-[#090e1a] border border-slate-800">
+                            <rect x="14" y="8" width="34" height="100" fill="#475569"/>
+                            <text x="31" y="58" fill="#cbd5e1" font-size="7.5" text-anchor="middle" transform="rotate(-90 31 58)">WALL</text>
+                            <rect x="48" y="8" width="6" height="46" fill="#f8fafc"/>
+                            <line x1="56" y1="54" x2="150" y2="54" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,2"/>
+                            <text x="62" y="50" fill="#fde68a" font-size="8" font-weight="bold">&larr; Skim Coat STOPS!</text>
+                            <rect x="48" y="55" width="5" height="36" fill="#f59e0b"/>
+                            <rect x="53" y="55" width="8" height="36" fill="#2dd4bf"/>
+                            <text x="66" y="75" fill="#99f6e4" font-size="7.5">Skirting hides 8mm foam</text>
+                            <rect x="48" y="92" width="11" height="16" fill="#ec4899"/>
+                            <text x="66" y="89" fill="#f472b6" font-size="8" font-weight="bold">&swarr; 8mm Pink Foam</text>
+                            <rect x="60" y="92" width="175" height="7" fill="#e2e8f0"/>
+                            <rect x="60" y="99" width="175" height="9" fill="#0d9488"/>
+                            <rect x="14" y="108" width="221" height="8" fill="#334155"/>
+                        </svg>
+                        <div class="text-[10.5px] text-slate-200 space-y-1 leading-snug">
+                            <div class="font-bold text-amber-300">Skirting &amp; Isolation Joint (Pg 34, 53)</div>
+                            <div>&bull; <b>Skim Coat:</b> Stop at top of skirting (adhesive fails on skim coat).</div>
+                            <div>&bull; <b>8mm Polystyrene Foam:</b> Perimeter of dry rooms before screed; trim after tiling.</div>
+                            <div class="font-mono-code text-[10px] text-teal-300 pt-0.5">Movement: Int &le;25m² | Ext &le;9m²</div>
                         </div>
                     </div>
 
-                    <!-- Col 2: Sanded vs Non-Sanded Grout (ISO 13007) -->
-                    <div class="bento-card p-3 flex flex-col justify-between gap-2">
-                        <div>
-                            <div class="border-b border-slate-700 pb-1.5 mb-2 flex items-center justify-between">
-                                <h3 class="font-bold text-xs uppercase tracking-wider text-teal-300">Grout Spec &amp; Mapei Mix Ratios (Pg 47–50)</h3>
-                                <span class="font-mono-code text-[10px] text-teal-300">ISO 13007</span>
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-2 text-[11px] mb-2">
-                                <div class="bento-sub p-2.5 border-teal-500/50 space-y-1">
-                                    <div class="font-bold text-teal-300">Non-Sanded Grout</div>
-                                    <div class="font-mono-code text-xs text-white bg-teal-950 px-1.5 py-0.5 rounded inline-block">Min 3mm Joint</div>
-                                    <div class="text-slate-300">Indoor barefoot &amp; vertical shower/wall tiles (sticky polymer, non-drooping).</div>
-                                    <div class="text-amber-300 font-semibold pt-0.5">Mapei: 450g : 250ml H₂O</div>
-                                </div>
-                                <div class="bento-sub p-2.5 border-amber-500/50 space-y-1">
-                                    <div class="font-bold text-amber-300">Sanded Grout</div>
-                                    <div class="font-mono-code text-xs text-white bg-amber-950 px-1.5 py-0.5 rounded inline-block">Min 5mm Joint</div>
-                                    <div class="text-slate-300">Weather-exposed &amp; shoe areas (Car Porch, Yard). Rigid &amp; prevents shrinkage cracks.</div>
-                                    <div class="text-amber-300 font-semibold pt-0.5">Mapei: 450g : 220ml H₂O</div>
-                                </div>
-                            </div>
-
-                            <div class="bento-sub p-2.5 text-[11px] space-y-1 text-slate-200 leading-snug">
-                                <div class="font-bold text-slate-100">Grout Mixing &amp; Application Checks:</div>
-                                <div>1. Correct paste mix displays a <b>thin layer of oil sheen</b> on top; use within <b>20 mins</b> (re-stir if stiffening).</div>
-                                <div>2. Wipe excess wet mortar early; broom dust free &amp; <b>remove or push down plastic tile spacers</b>.</div>
-                                <div>3. Press diagonally at <b>45° angle</b> with rubber float to pack full depth; wipe in <b>circular motion</b> with damp sponge after <b>15 mins</b>.</div>
-                            </div>
+                    <!-- Middle Row: Non-Sanded vs Sanded Grout (ISO 13007) -->
+                    <div class="bento-card p-2.5 space-y-1.5">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                            <span class="font-bold text-[11px] uppercase text-teal-300">ISO 13007 Grout Specs &amp; Mapei Ratios</span>
+                            <span class="font-mono-code text-[9.5px] text-amber-300">Oil Sheen &bull; &le;20m Pot &bull; 45° Float</span>
                         </div>
-
-                        <div class="bento-sub p-2 text-[11px] text-amber-200">
-                            <b>Grout Cure Lockout:</b> Keep off grouted floors for <b>24 – 48 hours</b> cure.
+                        <div class="grid grid-cols-2 gap-2 text-[10.5px]">
+                            <div class="bento-sub p-2 border-teal-500/50">
+                                <div class="flex justify-between items-center">
+                                    <b class="text-teal-300">Non-Sanded</b>
+                                    <span class="font-mono-code text-[9.5px] px-1 rounded bg-teal-950 text-white">&ge;3mm Gap</span>
+                                </div>
+                                <div class="text-slate-300 text-[10px] mt-0.5">Indoor barefoot &amp; walls (sticky polymer). <b>Mapei 450g : 250ml H₂O</b>.</div>
+                            </div>
+                            <div class="bento-sub p-2 border-amber-500/50">
+                                <div class="flex justify-between items-center">
+                                    <b class="text-amber-300">Sanded Grout</b>
+                                    <span class="font-mono-code text-[9.5px] px-1 rounded bg-amber-950 text-white">&ge;5mm Gap</span>
+                                </div>
+                                <div class="text-slate-300 text-[10px] mt-0.5">Car Porch / Yard (shoe &amp; weather). <b>Mapei 450g : 220ml H₂O</b>.</div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Col 3: Trade Sequence, Curing & Weather Tentage -->
-                    <div class="bento-card p-3 flex flex-col justify-between gap-2">
-                        <div class="space-y-2">
-                            <div class="border-b border-slate-700 pb-1.5 flex items-center justify-between">
-                                <h3 class="font-bold text-xs uppercase tracking-wider text-sky-300">Sequence, Curing &amp; Protection (Pg 52–57)</h3>
-                                <span class="font-mono-code text-[10px] text-sky-300">SEC 5.0</span>
-                            </div>
-
-                            <div class="bento-sub p-2.5 text-[11px] space-y-1">
-                                <div class="font-bold text-teal-300">1. Pre-Tiling Trade Sequence &amp; Screed</div>
-                                <div class="text-slate-300 leading-snug">
-                                    &bull; Install <b>windows/glazing, ceiling, M&amp;E, walls &amp; door frames</b> BEFORE tiling (stops rain splash &amp; haze marks).<br>
-                                    &bull; Screed cured <b>&ge; 14 days</b> OR moisture meter reading <b>&lt; 6%</b>.
-                                </div>
-                            </div>
-
-                            <div class="bento-sub p-2.5 text-[11px] space-y-1">
-                                <div class="font-bold text-amber-300">2. Waiting Time Before Grouting &amp; Traffic</div>
-                                <div class="text-slate-300 leading-snug">
-                                    &bull; <b>Floor Grouting:</b> Min 24 hrs (Recommended <b>14 days</b>).<br>
-                                    &bull; <b>Wall Grouting:</b> Min 8 hrs (Recommended <b>3 days</b>).<br>
-                                    &bull; <b>Traffic &amp; Protection:</b> Zero traffic <b>24 hrs</b>; lay surface protection for <b>min 14 days</b> to prevent <i>"picture framing"</i> staining.
-                                </div>
-                            </div>
-
-                            <div class="bento-sub p-2.5 text-[11px] border-sky-500/50 space-y-1">
-                                <div class="font-bold text-sky-300 flex items-center gap-1">
-                                    <i class="ph-fill ph-tent"></i>
-                                    <span>3. Exterior Temporary Shade Tentage</span>
-                                </div>
-                                <div class="text-slate-300 leading-snug">
-                                    &bull; Erect <b>tarpaulin tentage</b> + temporary drainage for Car Porch / outdoor tiling so hot slabs don't flash-dry adhesive.<br>
-                                    &bull; No washing/rain for <b>min 24 hrs</b>; shade from direct sun <b>min 7 days</b>.
-                                </div>
-                            </div>
+                    <!-- Bottom Row: Sequence, Curing & Exterior Tentage -->
+                    <div class="bento-card p-2.5 text-[10.5px] grid grid-cols-2 gap-2">
+                        <div class="bento-sub p-2 leading-tight space-y-0.5">
+                            <div class="font-bold text-teal-300">Sequence &amp; Screed Cure</div>
+                            <div class="text-slate-300">Windows, ceiling &amp; M&amp;E first. Screed <b>&ge;14d</b> or <b>&lt;6% moisture</b>. Grout wait: Floor 24h (rec 14d), Wall 8h (rec 3d).</div>
                         </div>
-
-                        <div class="text-center text-[11px] font-bold text-teal-300 bg-[#0b1120] py-1.5 rounded-lg border border-slate-800">
-                            GAMUDA LAND PQU &mdash; "Do It Right the First Time"
+                        <div class="bento-sub p-2 border-sky-500/40 leading-tight space-y-0.5">
+                            <div class="font-bold text-sky-300">Protection &amp; Shade Tent</div>
+                            <div class="text-slate-300">24h no traffic; <b>14d cover</b> vs picture-framing. Ext: erect <b>blue tentage</b>, 24h no rain, <b>7d sun shade</b>.</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- ==================== TAB 5: 5. QC CHECKLIST (12-ITEM 3-COLUMN BENTO) ==================== -->
-                <div id="tab-qc" class="guide-pane hidden h-full min-h-[480px] flex flex-col gap-2.5">
-                    <!-- Top Progress Bar -->
-                    <div class="bento-card px-3.5 py-2.5 flex items-center justify-between gap-4 shrink-0">
-                        <div class="flex items-center gap-3">
-                            <span class="font-bold text-xs uppercase tracking-wider text-teal-300">PQU Intern Site Walk Verification</span>
-                            <span id="qc-status-text" class="font-mono-code text-xs px-2 py-0.5 rounded bg-slate-900 text-amber-300 border border-slate-700">0 / 12 Verified</span>
-                        </div>
-                        <div class="flex-1 max-w-md h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
+                <!-- ==================== TAB 5: 5. QC CHECKLIST (COMPACT 2-COL 12-ITEM BENTO) ==================== -->
+                <div id="tab-qc" class="guide-pane hidden h-full flex flex-col gap-2">
+                    <div class="bento-card px-3 py-2 flex items-center justify-between gap-2 shrink-0">
+                        <span id="qc-status-text" class="font-mono-code text-xs px-2 py-0.5 rounded bg-slate-900 text-amber-300 border border-slate-700">0 / 12 Verified</span>
+                        <div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
                             <div id="qc-progress-bar" class="h-full bg-teal-400 transition-all duration-200" style="width: 0%"></div>
                         </div>
-                        <button id="btn-reset-qc" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-rose-700 text-xs font-semibold text-slate-200 border border-slate-600 transition-colors">
-                            Reset Checklist
+                        <button id="btn-reset-qc" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-700 text-[10.5px] font-semibold text-slate-200 border border-slate-600 transition-colors">
+                            Reset
                         </button>
                     </div>
 
-                    <!-- 3-Column Zero-Scroll 12-Card Grid -->
-                    <div id="qc-bento-columns" class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-3 gap-2.5">
+                    <div id="qc-bento-columns" class="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                         <!-- Populated by renderQCBoard() -->
                     </div>
                 </div>
 
             </div>
-        </section>
-    </div>
+        </div>
+
+        <!-- UPCOMING STRUCTURE MODULE PREVIEW VIEW (02 Brickwall – 06 Roof Truss) -->
+        <div id="future-module-view" class="hidden flex-1 min-h-0 p-3.5 bg-[#0f172a] flex flex-col justify-between gap-3">
+            <div id="future-module-content" class="space-y-3">
+                <!-- Populated dynamically when clicking 02..06 -->
+            </div>
+            <button id="btn-return-tiling" class="w-full py-2.5 px-4 rounded-lg bg-teal-600 hover:bg-teal-500 border border-teal-300 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition-colors">
+                <i class="ph-bold ph-arrow-u-up-left text-sm"></i>
+                <span>Return to 01 Tiling (Active Spec Guide)</span>
+            </button>
+        </div>
+
+    </aside>
 
     <script>
         // ============================================================================
@@ -890,20 +715,164 @@
             '1200':    { label: '600×1200 / 1000+',   bed: '10 – 12 mm', trowel: '14 mm Sq-Notch',  notch: '7 – 8 mm', bb: '3 – 4 mm Coat' }
         };
 
+        // 7 Distinct Tile Surfaces from Gamuda Land Tiles Base Specification Rev 1 (Pg 3, 14–19, 23–25)
+        const SURFACE_SPECS = {
+            POL: {
+                code: 'POL',
+                name: '1. Polished / Soft-Polished',
+                slip: 'P1 – P2 (PTV 12–34) • Dry Indoor Only',
+                feel: 'Mirror-Smooth High Gloss',
+                location: 'Dry Living / Dining Hall (NEVER Wet Toilets!)',
+                note: 'Type A/B Unglazed Polished (E ≤ 0.1%) is scraped 0.1–0.3mm flat post-kiln. ❌ Type C Glazed Polished is BANNED by PQU due to kiln-roller "water ripple" waviness.',
+                svg: `<rect x="4" y="20" width="72" height="16" fill="#94a3b8"/><line x1="4" y1="19" x2="76" y2="19" stroke="#38bdf8" stroke-width="2.5"/><path d="M14 14 L24 6 M26 14 L36 6" stroke="#fef08a" stroke-width="1.8"/>`
+            },
+            GLS: {
+                code: 'GLS',
+                name: '2. Glossy Surface Tile',
+                slip: 'P0 – P1 (PTV < 24) • Wall / Low-Traffic',
+                feel: 'Smooth Impervious Liquid-Glass Coat',
+                location: 'Bathroom & Kitchen Backsplash Walls',
+                note: 'Impervious glaze layer seals porous ceramic/porcelain body against grease & stains; wipes clean easily with warm soapy water.',
+                svg: `<rect x="4" y="22" width="72" height="14" fill="#cbd5e1"/><rect x="4" y="18" width="72" height="4" fill="#38bdf8"/><circle cx="22" cy="11" r="3" fill="#fef08a"/>`
+            },
+            MAT: {
+                code: 'MAT',
+                name: '3. Matt Surface Tile',
+                slip: 'P2 – P3 (PTV 25–44) • Zero Glare',
+                feel: 'Low-Sheen Micro-Textured Glaze',
+                location: 'Kitchen, Dining, Toilet & Balcony Floors',
+                note: 'Gamuda Land workhorse surface: reliable barefoot & shoe traction (P2 dry / P3 wet), hides footprints, and zero water-ripple reflection.',
+                svg: `<rect x="4" y="20" width="72" height="16" fill="#94a3b8"/><path d="M4 20 L76 20" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="3,2"/>`
+            },
+            LRP: {
+                code: 'LRP',
+                name: '4. Lappato (Semi-Polished)',
+                slip: 'P2 (PTV 25–34) • Subtle Sheen',
+                feel: 'Polished Micro-Peaks + Matt Valleys',
+                location: 'Living, Dining & Dry Feature Zones',
+                note: 'Lightly buffed with fine abrasive heads so high points shimmer while recessed pores remain matt, reducing glare & waviness vs full polish.',
+                svg: `<rect x="4" y="21" width="72" height="15" fill="#64748b"/><path d="M4 20 L16 20 M22 20 L34 20 M40 20 L52 20 M58 20 L74 20" stroke="#fef08a" stroke-width="2.5"/>`
+            },
+            HON: {
+                code: 'HON',
+                name: '5. Matt-Satin / Honed',
+                slip: 'P2 (PTV 25–34) • Velvety Barefoot',
+                feel: 'Smooth Satin Natural-Stone Touch',
+                location: 'Indoor Living, Dining & Bedrooms',
+                note: 'Ground smooth just short of high-gloss polishing; delivers comfortable barefoot feel, low reflection, and easy mopping in dry rooms.',
+                svg: `<rect x="4" y="20" width="72" height="16" fill="#cbd5e1"/><line x1="4" y1="19" x2="76" y2="19" stroke="#5eead4" stroke-width="2"/>`
+            },
+            STR: {
+                code: 'STR',
+                name: '6. Structured / Anti-Slip',
+                slip: 'P4 (PTV 45–54) • High Wet Grip',
+                feel: '3D Rough / Embossed Stone Relief',
+                location: 'Car Porch, Wet Kitchen, Yard & Pool Deck',
+                note: 'Pronounced 3D profile channels water away under shoes/tyres (P4). Requires periodic bristle brushing during maintenance (Pg 25).',
+                svg: `<rect x="4" y="22" width="72" height="14" fill="#64748b"/><path d="M4 22 L10 16 L16 22 L22 16 L28 22 L34 16 L40 22 L46 16 L52 22 L58 16 L64 22 L70 16 L76 22" fill="#94a3b8" stroke="#fbbf24" stroke-width="1.5"/>`
+            },
+            SLP: {
+                code: 'SLP',
+                name: '7. Slip-Stop Surface',
+                slip: 'P5 (PTV > 54) • Highest Wet Pendulum!',
+                feel: 'Smooth When Dry • Grips When Wet!',
+                location: 'Seamless Indoor-to-Outdoor & Wet Zones',
+                note: 'Advanced micro-granule glaze feels smooth & easy to mop like a matt tile when dry, yet activates P5 anti-slip friction when wet (Pg 25).',
+                svg: `<rect x="4" y="21" width="72" height="15" fill="#0d9488"/><line x1="4" y1="19" x2="76" y2="19" stroke="#34d399" stroke-width="2.5"/><circle cx="20" cy="14" r="2" fill="#38bdf8"/><circle cx="40" cy="14" r="2" fill="#38bdf8"/><circle cx="60" cy="14" r="2" fill="#38bdf8"/>`
+            }
+        };
+
+        // Camera Zoom Presets for Rooms & Structure Modules
+        const CAMERA_VIEWS = {
+            overview:  { pos: [11.8, 13.5, 15.2], target: [0.3, 0.5, 0.7] },
+            living:    { pos: [9.4, 7.6, 8.2],    target: [3.1, 0.25, -0.8] },
+            kitchen:   { pos: [2.6, 6.8, 2.5],    target: [-2.1, 0.45, -3.1] },
+            toilet:    { pos: [-1.4, 6.6, 1.8],   target: [-5.2, 0.45, -3.1] },
+            porch:     { pos: [8.8, 6.2, 11.8],   target: [3.1, 0.25, 5.5] },
+            bedroom:   { pos: [1.4, 7.2, 7.8],    target: [-3.5, 0.35, 1.3] },
+            brickwall: { pos: [-9.5, 8.2, 7.8],   target: [-3.2, 1.0, -1.0] },
+            plastering:{ pos: [8.2, 7.5, 6.8],    target: [0.0, 1.1, -3.5] },
+            wallskim:  { pos: [7.6, 5.5, 2.2],    target: [3.2, 0.7, -4.6] },
+            ceiling:   { pos: [10.5, 11.2, 12.0], target: [0.0, 1.8, -1.0] },
+            rooftruss: { pos: [12.8, 14.5, 14.2], target: [0.3, 2.2, 0.2] }
+        };
+
+        // Structure / Trade Module Definitions (02–06 Ready for Future PDF Specs)
+        const STRUCTURE_MODULES = {
+            brickwall: {
+                badge: 'MOD 02: BRICKWALL',
+                title: 'MODULE 02: BRICKWALL WORKMANSHIP',
+                icon: 'ph-wall',
+                summary: 'Inspect clay/cement brick bonding, mortar joint thickness, stiffener columns, lintels, and damp-proof courses on this 1-storey house.',
+                zones: [
+                    'Mortar bed & perpends (10mm nominal full mortar fill, no daylight gaps)',
+                    'Exmet brick reinforcement mesh every 4th course & wall-to-column starter bars',
+                    'Precast RC lintel minimum bearing length over Kitchen, Toilet & Bedroom openings',
+                    'Damp Proof Course (DPC) membrane along ground-floor perimeter walls'
+                ]
+            },
+            plastering: {
+                badge: 'MOD 03: PLASTERING',
+                title: 'MODULE 03: INTERNAL & EXTERNAL PLASTERING',
+                icon: 'ph-paint-roller',
+                summary: 'Verify surface verticality, evenness, spatterdash key coat, fibreglass mesh at dissimilar junctions, and hollowness tap checks.',
+                zones: [
+                    'Chicken wire / fibreglass mesh overlap across RC beam-to-brickwall interfaces',
+                    'Plaster thickness control (dots/screeds), plumbness & 2m straightedge tolerance',
+                    'Corner angle beads at external wall edges & window reveals',
+                    'Acoustic tap rod inspection for delaminated / hollow plaster patches & crazing cracks'
+                ]
+            },
+            wallskim: {
+                badge: 'MOD 04: WALL & SKIM',
+                title: 'MODULE 04: WALL SKIM COAT & PAINTING',
+                icon: 'ph-bounding-box',
+                summary: 'Check skim coat smoothness, moisture alkaline limits, skirting cutoff line (ties directly to Module 01 Tiling!), and paint film build.',
+                zones: [
+                    'CRITICAL LINK TO TILING: Skim coat MUST stop cleanly above floor tile skirting top line',
+                    'Glancing-light check for sanding marks, pinholes, and undulations prior to sealer',
+                    'Wall substrate moisture & pH alkalinity check before 1 coat sealer + 2 coats finish',
+                    'Wet-area cement-board / plaster preparation where non-tiled upper walls meet ceiling'
+                ]
+            },
+            ceiling: {
+                badge: 'MOD 05: CEILING',
+                title: 'MODULE 05: FIBROUS / GYPSUM CEILING BOARD',
+                icon: 'ph-rows',
+                summary: 'Inspect galvanized suspension framing, hanger rod spacing, moisture-resistant boards in Toilet/Porch, and shadowline joints.',
+                zones: [
+                    'Moisture-resistant green gypsum / cement board in Toilet & Exterior Car Porch soffit',
+                    'Main channel, furring channel & rod hanger pitch + perimeter wall angle fixing',
+                    'Flush jointing tape & compound (zero visible board seams under grazing light)',
+                    'Access manhole panel framing & M&E downlight cut-out reinforcement'
+                ]
+            },
+            rooftruss: {
+                badge: 'MOD 06: ROOF TRUSS',
+                title: 'MODULE 06: LIGHTWEIGHT STEEL ROOF TRUSS',
+                icon: 'ph-house-line',
+                summary: 'Verify cold-formed high-tensile steel truss fabrication, hold-down brackets, bracing, sarking foil, and roof tile batten gauge.',
+                zones: [
+                    'L-bracket / anchor bolt hold-down connections onto RC roof perimeter beam',
+                    'Top-chord, bottom-chord & web diagonal wind bracing + self-drilling tek screw count',
+                    'Double-sided woven reflective sarking & thermal insulation laying tautness',
+                    'Batten spacing gauge, ridge capping mortar/dry-ridge system & valley flashing'
+                ]
+            }
+        };
+
         const QC_ITEMS = [
             { col: 'A. Pre-Lay & Material Specs', items: [
                 { title: '1. Preceding Trades & Screed Cure', desc: 'Windows, ceiling, M&E & frames done; screed ≥14d or moisture <6%.' },
                 { title: '2. Tile Grade, P-Rating & Type C Ban', desc: 'BIa Porcelain / ≥BIIb Ceramic; P2 dry / P3 wet; NO Type C Glazed Polished.' },
                 { title: '3. V3/V4 10-Piece Dry-Lay Sign-Off', desc: 'If V3/V4 variation used, ≥10 pcs dry-laid & signed by Arch/Proj/Mktg.' },
-                { title: '4. 8mm Perimeter Foam Installed', desc: '8mm polystyrene foam placed along dry-area walls prior to screed/tiling.' }
-            ]},
-            { col: 'B. Wet Tiling & Adhesive Works', items: [
+                { title: '4. 8mm Perimeter Foam Installed', desc: '8mm polystyrene foam placed along dry-area walls prior to screed/tiling.' },
                 { title: '5. Approved Brand & No C2TE-Normal', desc: 'Mapei/Laticrete/S3/Davco verified; C2TE High Strength on waterproofing.' },
-                { title: '6. Slow-Speed Mix & Open Time', desc: 'Electric mixer slow speed; used within pot life & 30m open time.' },
-                { title: '7. 3-Coat Back-Butter & Short-Side Comb', desc: '≥400mm back-buttered; combed ∥ short side & slid left-right (0% air).' },
-                { title: '8. Skim Coat Cutoff & Exterior Tentage', desc: 'Skim coat stops above skirting; blue shade tentage erected outdoors.' }
+                { title: '6. Slow-Speed Mix & Open Time', desc: 'Electric mixer slow speed; used within pot life & 30m open time.' }
             ]},
-            { col: 'C. Grouting, Protection & Final QC', items: [
+            { col: 'B. Installation, Grout & Final QC', items: [
+                { title: '7. 3-Coat Back-Butter & Short-Side Comb', desc: '≥400mm back-buttered; combed ∥ short side & slid left-right (0% air).' },
+                { title: '8. Skim Coat Cutoff & Exterior Tentage', desc: 'Skim coat stops above skirting; blue shade tentage erected outdoors.' },
                 { title: '9. Clean Joints, Spacers & Grout Type', desc: 'Spacers out; Non-Sanded ≥3mm (450:250ml) vs Sanded ≥5mm (450:220ml).' },
                 { title: '10. 45° Float Press & 15m Sponge Wipe', desc: 'ISO 13007 grout used ≤20m (oil sheen); circular sponge wipe at 15m.' },
                 { title: '11. Traffic Lockout & 14-Day Cover', desc: '24h zero traffic; 14d protection vs picture-framing; ext sun shade 7d.' },
@@ -969,17 +938,17 @@
         let hoveredRoomId = null;
         let pillHoveredRoomId = null;
         let guideOpen = false;
+        let activeStructure = 'tiling';
+        let activeSurfaceCode = 'POL';
         let tentGroup = null;
         let tentActive = false;
         let tvCanvasObj = null;
 
-        function box(w, h, d, color, x, y, z, opts = {}) {
-            const geo = new THREE.BoxGeometry(w, h, d);
-            const mat = opts.basic
-                ? new THREE.MeshBasicMaterial({
-                    color,
-                    map: opts.map || null,
-                    transparent: !!opts.transparent,
+        // Smooth Camera Zoom Lerp State
+        let camAnimActive = false;
+        const camGoalPos = new THREE.Vector3(11.8, 13.5, 15.2);
+        const camGoalTarget = new THREE.Vector3(0.3, 0.5, 0.7);
+        let currentViewOffsetShift = 0;
                     opacity: opts.opacity ?? 1
                 })
                 : new THREE.MeshStandardMaterial({
@@ -1019,13 +988,13 @@
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-            controls = new THREE.OrbitControls(camera, renderer.domElement);
-            controls.target.set(0.3, 0.5, 0.7);
-            controls.enableDamping = true;
-            controls.dampingFactor = 0.08;
-            controls.minDistance = 6.5;
+            controls.minDistance = 4.5;
             controls.maxDistance = 30;
             controls.maxPolarAngle = Math.PI / 2.08;
+            controls.addEventListener('start', () => {
+                // Stop automatic camera lerp immediately if user grabs/orbits manually
+                camAnimActive = false;
+            });
             controls.update();
 
             buildSitePlot();
@@ -1045,9 +1014,41 @@
             const w = window.innerWidth;
             const h = window.innerHeight;
             camera.aspect = w / h;
-            camera.updateProjectionMatrix();
+            applySidePanelViewOffset(true);
             renderer.setPixelRatio(1);
             renderer.setSize(Math.max(320, Math.floor(w / 1.35)), Math.max(240, Math.floor(h / 1.35)), false);
+        }
+
+        // Smoothly shifts projection center to the visible left 3D viewport when right side panel is open
+        function applySidePanelViewOffset(immediate = false) {
+            const fullW = window.innerWidth;
+            const fullH = window.innerHeight;
+            const panelEl = document.getElementById('field-guide-panel');
+            const panelW = (guideOpen && fullW > 900 && panelEl) ? panelEl.offsetWidth : 0;
+            const targetShift = Math.round(panelW / 2);
+
+            if (immediate) {
+                currentViewOffsetShift = targetShift;
+            } else {
+                currentViewOffsetShift += (targetShift - currentViewOffsetShift) * 0.22;
+                if (Math.abs(targetShift - currentViewOffsetShift) < 0.8) {
+                    currentViewOffsetShift = targetShift;
+                }
+            }
+
+            if (Math.round(currentViewOffsetShift) > 1) {
+                camera.setViewOffset(fullW, fullH, Math.round(currentViewOffsetShift), 0, fullW, fullH);
+            } else {
+                camera.clearViewOffset();
+                camera.updateProjectionMatrix();
+            }
+        }
+
+        function flyToView(viewKey) {
+            const v = CAMERA_VIEWS[viewKey] || CAMERA_VIEWS.overview;
+            camGoalPos.set(v.pos[0], v.pos[1], v.pos[2]);
+            camGoalTarget.set(v.target[0], v.target[1], v.target[2]);
+            camAnimActive = true;
         }
 
         function buildSitePlot() {
@@ -1387,95 +1388,190 @@
             document.querySelectorAll('.zone-select-btn').forEach(btn => {
                 const active = btn.dataset.zoneBtn === r.id;
                 btn.className = active
-                    ? 'zone-select-btn px-3 py-2 rounded-lg border-2 border-teal-400 bg-[#162a3a] text-left transition-colors'
-                    : 'zone-select-btn px-3 py-2 rounded-lg border border-slate-700 bg-[#162033] hover:border-teal-400 text-left transition-colors';
+                    ? 'zone-select-btn px-2 py-1.5 rounded-lg border-2 border-teal-400 bg-[#162a3a] text-left transition-colors'
+                    : 'zone-select-btn px-2 py-1.5 rounded-lg border border-slate-700 bg-[#162033] hover:border-teal-400 text-left transition-colors';
+            });
+
+            document.querySelectorAll('.room-nav-pill').forEach(pill => {
+                const active = pill.dataset.roomPill === r.id && guideOpen && activeStructure === 'tiling';
+                pill.classList.toggle('bg-teal-950', active);
+                pill.classList.toggle('border-teal-400', active);
+                pill.classList.toggle('text-teal-200', active);
             });
 
             const grid = document.getElementById('room-bento-grid');
             grid.innerHTML = `
-                <!-- Card A: Tile & Surface Specification -->
-                <div class="bento-card p-3 flex flex-col justify-between gap-2">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between border-b border-slate-700 pb-1.5">
-                            <span class="font-bold text-xs uppercase tracking-wider text-teal-300">A. Tile &amp; Surface Spec</span>
-                            <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-[#0f172a] text-teal-300 border border-teal-500/40">${r.tag}</span>
+                <!-- Top 2-Column Split: Tile/Surface vs Adhesive/Trowel -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <!-- Card A: Tile & Surface Spec -->
+                    <div class="bento-card p-2.5 flex flex-col justify-between gap-1.5">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                                <span class="font-bold text-[11px] uppercase text-teal-300">${r.name}</span>
+                                <span class="font-mono-code text-[9px] px-1.5 py-0.2 rounded bg-[#0f172a] text-teal-300 border border-teal-500/40">${r.tag.split('•')[0]}</span>
+                            </div>
+                            <div class="bento-sub p-2">
+                                <div class="text-[9.5px] font-bold uppercase text-slate-400">Tile Grade &amp; Size</div>
+                                <div class="text-[11px] font-semibold text-white leading-snug mt-0.5">${r.tileCategory}</div>
+                                <div class="text-[10.5px] text-teal-200/90 leading-snug mt-0.5">${r.sizeFinish}</div>
+                            </div>
+                            <div class="bento-sub p-2 border-sky-500/40">
+                                <div class="text-[9.5px] font-bold uppercase text-sky-300">Slip (HB197) &amp; PEI Wear</div>
+                                <div class="text-[11px] font-bold text-white leading-snug mt-0.5">${r.slipPei}</div>
+                            </div>
                         </div>
-                        <div class="bento-sub p-2.5">
-                            <div class="text-[10px] font-bold uppercase text-slate-400">Tile Category &amp; ISO Class</div>
-                            <div class="text-xs font-semibold text-white mt-0.5 leading-snug">${r.tileCategory}</div>
-                        </div>
-                        <div class="bento-sub p-2.5">
-                            <div class="text-[10px] font-bold uppercase text-slate-400">Recommended Size &amp; Surface Finish</div>
-                            <div class="text-xs font-semibold text-slate-100 mt-0.5 leading-snug">${r.sizeFinish}</div>
-                        </div>
-                        <div class="bento-sub p-2.5 border-sky-500/40">
-                            <div class="text-[10px] font-bold uppercase text-sky-300">Slip Resistance (HB197) &amp; PEI Wear</div>
-                            <div class="text-xs font-bold text-white mt-0.5 leading-snug">${r.slipPei}</div>
+                        <div class="bento-sub p-1.5 text-[10px] text-amber-200 leading-tight">
+                            <b>Shade:</b> ${r.shadeRule}
                         </div>
                     </div>
-                    <div class="bento-sub p-2 text-[11px] text-amber-200">
-                        <b>Shade Check:</b> ${r.shadeRule}
+
+                    <!-- Card B: Adhesive, Brands & Trowel -->
+                    <div class="bento-card p-2.5 flex flex-col justify-between gap-1.5">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                                <span class="font-bold text-[11px] uppercase text-amber-300">Adhesive &amp; Trowel</span>
+                                <span class="font-mono-code text-[9.5px] text-slate-400">SEC 3.0</span>
+                            </div>
+                            <div class="bento-sub p-2 border-amber-500/50">
+                                <div class="text-[9.5px] font-bold uppercase text-amber-300">Required Class &amp; Brands</div>
+                                <div class="text-[11px] font-bold text-white leading-snug mt-0.5">${r.adhesiveClass}</div>
+                                <div class="text-[10px] text-slate-300 leading-tight mt-0.5">${r.approvedProducts}</div>
+                            </div>
+                            <div class="bento-sub p-2">
+                                <div class="text-[9.5px] font-bold uppercase text-teal-300">Trowel &amp; 3-Coat Bed</div>
+                                <div class="text-[10.5px] text-slate-100 leading-snug mt-0.5">${r.trowelSpec}</div>
+                            </div>
+                        </div>
+                        <div class="bento-sub p-1.5 text-[10px] text-slate-300 leading-tight">
+                            <b class="text-teal-300">Substrate:</b> ${r.substrateReq}
+                        </div>
                     </div>
                 </div>
 
-                <!-- Card B: Adhesive, Brands & Trowel System -->
-                <div class="bento-card p-3 flex flex-col justify-between gap-2">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between border-b border-slate-700 pb-1.5">
-                            <span class="font-bold text-xs uppercase tracking-wider text-amber-300">B. Adhesive &amp; Substrate</span>
-                            <span class="font-mono-code text-[10px] text-slate-400">SEC 3.0</span>
-                        </div>
-                        <div class="bento-sub p-2.5 border-amber-500/50">
-                            <div class="text-[10px] font-bold uppercase text-amber-300">Required Adhesive Class</div>
-                            <div class="text-xs font-bold text-white mt-0.5 leading-snug">${r.adhesiveClass}</div>
-                        </div>
-                        <div class="bento-sub p-2.5">
-                            <div class="text-[10px] font-bold uppercase text-slate-400">Approved Gamuda Land Brand Examples</div>
-                            <div class="text-[11.5px] text-slate-200 mt-0.5 leading-snug">${r.approvedProducts}</div>
-                        </div>
-                        <div class="bento-sub p-2.5">
-                            <div class="text-[10px] font-bold uppercase text-teal-300">Trowel Notch &amp; 3-Coat Bedding</div>
-                            <div class="text-[11.5px] text-slate-100 mt-0.5 leading-snug">${r.trowelSpec}</div>
-                        </div>
-                    </div>
-                    <div class="bento-sub p-2 text-[11px] text-slate-300">
-                        <b class="text-teal-300">Substrate Readiness:</b> ${r.substrateReq}
-                    </div>
-                </div>
-
-                <!-- Card C: Grout, Joints, Layer Stack & PQU Red Flags -->
-                <div class="bento-card p-3 flex flex-col justify-between gap-2">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between border-b border-slate-700 pb-1.5">
-                            <span class="font-bold text-xs uppercase tracking-wider text-emerald-300">C. Grout, Build-Up &amp; Red Flags</span>
-                            <span class="font-mono-code text-[10px] text-emerald-300">QC FOCUS</span>
-                        </div>
-
-                        <!-- Dynamic Layer Build-Up Visual Stack -->
-                        <div class="bento-sub p-2 space-y-1">
-                            <div class="text-[9.5px] font-bold uppercase text-slate-400">Floor Build-Up Cross-Section</div>
+                <!-- Bottom Card C: Floor Build-Up Stack, Grout/Joints & Inspection Red Flags -->
+                <div class="bento-card p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+                    <div class="space-y-1">
+                        <div class="text-[9.5px] font-bold uppercase text-emerald-300">Floor Build-Up &amp; Grout/Joints</div>
+                        <div class="space-y-0.5">
                             ${r.layers.map(l => `
-                                <div class="px-2 py-1 rounded text-[10.5px] font-bold truncate" style="background:${l.color};color:${l.text}">
+                                <div class="px-2 py-0.5 rounded text-[10px] font-bold truncate" style="background:${l.color};color:${l.text}">
                                     ${l.name}
                                 </div>
                             `).join('')}
                         </div>
-
-                        <div class="grid grid-cols-1 gap-1.5 text-[11px]">
-                            <div class="bento-sub p-2">
-                                <b class="text-emerald-300">Grout:</b> <span class="text-slate-200">${r.groutSpec}</span><br>
-                                <b class="text-pink-300">Joints:</b> <span class="text-slate-200">${r.jointSpec}</span>
-                            </div>
+                        <div class="text-[10px] text-slate-200 leading-tight pt-0.5">
+                            <b class="text-emerald-300">Grout:</b> ${r.groutSpec}<br>
+                            <b class="text-pink-300">Joints:</b> ${r.jointSpec}
                         </div>
                     </div>
 
-                    <!-- Room Inspection Red Flags -->
-                    <div class="p-2 rounded-lg bg-rose-950/60 border border-rose-500/60 text-[11px] space-y-0.5">
-                        <div class="font-bold text-rose-200 text-[10.5px] uppercase">Site Inspection Red Flags:</div>
+                    <div class="p-2 rounded-lg bg-rose-950/60 border border-rose-500/60 text-[10.5px] space-y-1">
+                        <div class="font-bold text-rose-200 text-[10px] uppercase">PQU Site Red Flags:</div>
                         ${r.redFlags.map(f => `<div class="text-rose-100/95 leading-tight">&bull; ${f}</div>`).join('')}
                     </div>
                 </div>
             `;
+        }
+
+        // Interactive 7 Tile Surfaces Renderer (Fixes stuck surface button bug)
+        function renderSurfaceInspector(code) {
+            const s = SURFACE_SPECS[code] || SURFACE_SPECS.POL;
+            activeSurfaceCode = s.code;
+
+            document.querySelectorAll('.surface-pill').forEach(btn => {
+                const isSelected = btn.dataset.surface === s.code;
+                btn.className = isSelected
+                    ? 'surface-pill px-1.5 py-1 rounded bg-teal-600 border border-teal-300 text-white font-bold text-[10px] transition-colors shadow'
+                    : 'surface-pill px-1.5 py-1 rounded bg-[#0f172a] border border-slate-700 hover:border-teal-400 text-slate-300 font-semibold text-[10px] transition-colors cursor-pointer';
+            });
+
+            const card = document.getElementById('surface-inspector-card');
+            if (!card) return;
+            card.innerHTML = `
+                <div class="w-20 shrink-0 flex flex-col items-center">
+                    <svg viewBox="0 0 80 40" class="w-20 h-11 rounded bg-[#080d19] border border-slate-700">
+                        ${s.svg}
+                    </svg>
+                    <span class="mt-1 font-mono-code text-[9.5px] font-bold px-1.5 rounded bg-teal-950 text-teal-300 border border-teal-500/50">${s.code}</span>
+                </div>
+                <div class="min-w-0 flex-1 text-[10.5px] space-y-0.5 leading-snug">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                        <span class="font-bold text-xs text-white">${s.name}</span>
+                        <span class="font-mono-code text-[9.5px] px-1.5 py-0.2 rounded bg-sky-950 text-sky-300 border border-sky-500/40">${s.slip}</span>
+                    </div>
+                    <div class="text-amber-200 text-[10px]"><b>Feel:</b> ${s.feel} &bull; <b>Zone:</b> ${s.location}</div>
+                    <div class="text-slate-300 text-[10px] leading-tight">${s.note}</div>
+                </div>
+            `;
+        }
+
+        // Switch Active Structure / Trade Module (01 Tiling vs 02..06 Preview)
+        function switchStructureModule(modKey) {
+            activeStructure = modKey;
+
+            document.querySelectorAll('.structure-tab').forEach(btn => {
+                const active = btn.dataset.structure === modKey;
+                if (btn.dataset.structure === 'tiling') {
+                    btn.className = active
+                        ? 'structure-tab px-2.5 py-1 rounded bg-teal-600 text-white border border-teal-400 font-bold text-[11px] flex items-center gap-1.5 transition-colors'
+                        : 'structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-teal-950 text-teal-300 border border-teal-500/50 font-bold text-[11px] flex items-center gap-1.5 transition-colors';
+                } else {
+                    btn.className = active
+                        ? 'structure-tab px-2.5 py-1 rounded bg-amber-500 text-slate-950 border border-amber-300 font-bold text-[11px] flex items-center gap-1 transition-colors'
+                        : 'structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-[#1c2942] text-slate-300 border border-slate-800 font-semibold text-[11px] flex items-center gap-1 transition-colors';
+                }
+            });
+
+            const tilingView = document.getElementById('tiling-module-view');
+            const futureView = document.getElementById('future-module-view');
+            const headerBadge = document.getElementById('header-active-mod-badge');
+            const panelTitle = document.getElementById('panel-header-title');
+
+            if (modKey === 'tiling') {
+                headerBadge.textContent = 'MOD 01: TILING';
+                panelTitle.textContent = 'MODULE 01: TILING BASE SPEC (REV 1)';
+                futureView.classList.add('hidden');
+                tilingView.classList.remove('hidden');
+            } else {
+                const m = STRUCTURE_MODULES[modKey];
+                headerBadge.textContent = m.badge;
+                panelTitle.textContent = m.title;
+                tilingView.classList.add('hidden');
+                futureView.classList.remove('hidden');
+
+                document.getElementById('future-module-content').innerHTML = `
+                    <div class="bento-card p-3.5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/60 font-mono-code text-[10px] font-bold">UPCOMING PQU SPEC MODULE</span>
+                            <span class="font-mono-code text-[10px] text-slate-400">1-STOREY HOUSE READY</span>
+                        </div>
+                        <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                            <i class="ph-fill ${m.icon} text-amber-400 text-base"></i>
+                            <span>${m.title}</span>
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">${m.summary}</p>
+                    </div>
+                    <div class="bento-card p-3.5 space-y-2">
+                        <div class="font-bold text-xs uppercase tracking-wider text-teal-300 border-b border-slate-700 pb-1.5">
+                            Planned House Inspection Checkpoints
+                        </div>
+                        <div class="space-y-1.5">
+                            ${m.zones.map(z => `
+                                <div class="bento-sub p-2 text-[11px] text-slate-200 flex items-start gap-2">
+                                    <i class="ph-fill ph-check-circle text-teal-400 mt-0.5 shrink-0"></i>
+                                    <span>${z}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="text-[11px] text-amber-200/90 pt-1">
+                            Upload the Gamuda Land PQU Base Specification PDF for this trade whenever you are ready to unlock full interactive highlights!
+                        </div>
+                    </div>
+                `;
+
+                openFieldGuide(null, null, false);
+                flyToView(modKey);
+            }
         }
 
         function renderTrowelSelector(key) {
@@ -1532,20 +1628,20 @@
                     const done = checkedQC.has(idx);
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = `w-full text-left p-2.5 rounded-lg border transition-colors flex items-start gap-2.5 ${
+                    btn.className = `w-full text-left p-2 rounded-lg border transition-colors flex items-start gap-2 ${
                         done
                             ? 'bg-emerald-950/60 border-emerald-500/70 text-emerald-100'
                             : 'bg-[#0f172a] border-slate-700/90 hover:border-teal-400 text-slate-100'
                     }`;
                     btn.innerHTML = `
-                        <span class="mt-0.5 w-4 h-4 rounded flex items-center justify-center shrink-0 border ${
+                        <span class="mt-0.5 w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 border ${
                             done ? 'bg-emerald-500 border-emerald-300 text-slate-950' : 'border-slate-500 bg-slate-900'
                         }">
-                            ${done ? '<i class="ph-bold ph-check text-[11px]"></i>' : ''}
+                            ${done ? '<i class="ph-bold ph-check text-[10px]"></i>' : ''}
                         </span>
                         <div class="min-w-0">
-                            <div class="font-bold text-xs leading-tight ${done ? 'line-through text-emerald-300' : 'text-white'}">${item.title}</div>
-                            <div class="text-[11px] leading-snug mt-0.5 ${done ? 'text-emerald-200/75' : 'text-slate-400'}">${item.desc}</div>
+                            <div class="font-bold text-[11px] leading-tight ${done ? 'line-through text-emerald-300' : 'text-white'}">${item.title}</div>
+                            <div class="text-[10px] leading-tight mt-0.5 ${done ? 'text-emerald-200/75' : 'text-slate-400'}">${item.desc}</div>
                         </div>
                     `;
                     btn.addEventListener('click', () => {
@@ -1574,9 +1670,33 @@
             document.querySelectorAll('.guide-tab').forEach(btn => {
                 const active = btn.dataset.tab === tabId;
                 btn.className = active
-                    ? 'guide-tab px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold text-xs flex items-center gap-1.5 border border-teal-400 transition-colors'
-                    : 'guide-tab px-3 py-1.5 rounded-lg bg-[#162033] text-slate-300 hover:text-white font-semibold text-xs flex items-center gap-1.5 border border-slate-700 transition-colors';
+                    ? 'guide-tab px-1.5 py-1.5 rounded bg-teal-600 text-white font-bold text-[11px] flex items-center justify-center gap-1 border border-teal-400 transition-colors truncate'
+                    : 'guide-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center gap-1 border border-slate-700 transition-colors truncate';
             });
+        }
+
+        function openFieldGuide(roomId = null, tabId = 'tab-rooms', ensureTiling = true) {
+            if (ensureTiling && activeStructure !== 'tiling') {
+                switchStructureModule('tiling');
+            }
+            if (roomId) {
+                renderRoomSpecBento(roomId);
+                flyToView(roomId);
+            }
+            if (tabId) switchGuideTab(tabId);
+
+            guideOpen = true;
+            document.getElementById('field-guide-panel').classList.add('panel-open');
+            document.getElementById('btn-guide-label').textContent = 'HIDE FIELD GUIDE';
+            renderRoomSpecBento(selectedRoomId);
+        }
+
+        function closeFieldGuide(zoomOut = false) {
+            guideOpen = false;
+            document.getElementById('field-guide-panel').classList.remove('panel-open');
+            document.getElementById('btn-guide-label').textContent = 'PQU FIELD GUIDE';
+            if (zoomOut) flyToView('overview');
+            renderRoomSpecBento(selectedRoomId);
         }
 
         function openFieldGuide(roomId = null, tabId = 'tab-rooms') {
@@ -1615,7 +1735,7 @@
             const tt = document.getElementById('hover-tooltip');
             const canvas = document.getElementById('voxel-canvas');
 
-            if (!hitObj || guideOpen) {
+            if (!hitObj) {
                 hoveredRoomId = null;
                 canvas.style.cursor = 'grab';
                 tt.classList.add('hidden');
@@ -1641,11 +1761,11 @@
                 : `<div>Non-tiled laminate flooring zone for residential zoning contrast.</div>`;
 
             document.getElementById('tt-cta-text').textContent = r.isTiled
-                ? 'Click to inspect PQU spec'
-                : 'Click to view contrast notes';
+                ? 'Click to zoom in & inspect PQU spec'
+                : 'Click to zoom in & view contrast notes';
 
             tt.style.left = `${Math.min(window.innerWidth - 270, clientX + 16)}px`;
-            tt.style.top = `${Math.max(58, clientY - 30)}px`;
+            tt.style.top = `${Math.max(92, clientY - 30)}px`;
             tt.classList.remove('hidden');
         }
 
@@ -1658,7 +1778,6 @@
             });
 
             window.addEventListener('pointermove', (e) => {
-                if (guideOpen) return;
                 if (e.target === canvas && e.buttons === 0) {
                     const hit = raycastFloor(e.clientX, e.clientY);
                     updateTooltip(e.clientX, e.clientY, hit);
@@ -1669,23 +1788,40 @@
             });
 
             canvas.addEventListener('pointerup', (e) => {
-                if (guideOpen || e.button !== 0) return;
+                if (e.button !== 0) return;
                 if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) < 6) {
                     const hit = raycastFloor(e.clientX, e.clientY);
                     if (hit) {
-                        openFieldGuide(hit.userData.roomId, 'tab-rooms');
+                        openFieldGuide(hit.userData.roomId, 'tab-rooms', true);
                     }
                 }
             });
 
             window.addEventListener('resize', resizeHDVoxelBuffer);
 
-            // Top Header Quick Room Pills (Hover highlights 3D floor; Click opens Field Guide)
+            // Top Header Quick Room Pills (Hover highlights 3D floor; Click zooms into room & opens side panel)
             document.querySelectorAll('.room-nav-pill').forEach(pill => {
                 const rId = pill.dataset.roomPill;
                 pill.addEventListener('mouseenter', () => { pillHoveredRoomId = rId; });
                 pill.addEventListener('mouseleave', () => { pillHoveredRoomId = null; });
-                pill.addEventListener('click', () => openFieldGuide(rId, 'tab-rooms'));
+                pill.addEventListener('click', () => openFieldGuide(rId, 'tab-rooms', true));
+            });
+
+            // Reset View & Panel Zoom Out Buttons
+            document.getElementById('btn-reset-view').addEventListener('click', () => flyToView('overview'));
+            document.getElementById('btn-panel-zoom-out').addEventListener('click', () => flyToView('overview'));
+
+            // Structure / Trade Module Switcher Tabs (01 Tiling .. 06 Roof Truss)
+            document.querySelectorAll('.structure-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const mod = btn.dataset.structure;
+                    switchStructureModule(mod);
+                    if (mod === 'tiling') flyToView('overview');
+                });
+            });
+            document.getElementById('btn-return-tiling').addEventListener('click', () => {
+                switchStructureModule('tiling');
+                flyToView('overview');
             });
 
             // Porch Shade Tent Toggle
@@ -1697,25 +1833,40 @@
                 btnTent.classList.toggle('bg-sky-950', tentActive);
             });
 
-            // Open / Close Field Guide + ESC shortcut
+            // Open / Close Right Side Panel + ESC shortcut
             document.getElementById('btn-open-guide').addEventListener('click', () => {
                 if (guideOpen) closeFieldGuide();
-                else openFieldGuide(selectedRoomId, 'tab-rooms');
+                else openFieldGuide(null, null, false);
             });
-            document.getElementById('btn-close-guide').addEventListener('click', closeFieldGuide);
+            document.getElementById('btn-close-guide').addEventListener('click', () => closeFieldGuide(false));
             window.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && guideOpen) closeFieldGuide();
+                if (e.key === 'Escape' && guideOpen) closeFieldGuide(false);
             });
 
-            // Field Guide Tabs
+            // Field Guide 5 Tabs
             document.querySelectorAll('.guide-tab').forEach(tab => {
                 tab.addEventListener('click', () => switchGuideTab(tab.dataset.tab));
             });
 
-            // Tab 1 Room Selector Buttons
+            // Tab 1 Room Selector Buttons (Also zooms camera smoothly to selected room!)
             document.querySelectorAll('.zone-select-btn').forEach(btn => {
-                btn.addEventListener('click', () => renderRoomSpecBento(btn.dataset.zoneBtn));
+                btn.addEventListener('click', () => {
+                    const rId = btn.dataset.zoneBtn;
+                    renderRoomSpecBento(rId);
+                    flyToView(rId);
+                });
             });
+
+            // Tab 2: 7 Tile Surfaces Selector (Event Delegation + Individual Button Support)
+            const surfaceGroup = document.getElementById('surface-btn-group');
+            if (surfaceGroup) {
+                surfaceGroup.addEventListener('click', (e) => {
+                    const pill = e.target.closest('.surface-pill');
+                    if (pill && pill.dataset.surface) {
+                        renderSurfaceInspector(pill.dataset.surface);
+                    }
+                });
+            }
 
             // Tab 3 Trowel Size Pills
             document.querySelectorAll('.trowel-pill').forEach(pill => {
@@ -1735,14 +1886,29 @@
         function animateLoop() {
             requestAnimationFrame(animateLoop);
             const t = clock.getElapsedTime();
+
+            // Smooth Camera Lerp to Clicked Room or Overview
+            if (camAnimActive) {
+                camera.position.lerp(camGoalPos, 0.11);
+                controls.target.lerp(camGoalTarget, 0.11);
+                if (camera.position.distanceTo(camGoalPos) < 0.04 && controls.target.distanceTo(camGoalTarget) < 0.04) {
+                    camera.position.copy(camGoalPos);
+                    controls.target.copy(camGoalTarget);
+                    camAnimActive = false;
+                }
+            }
+
+            // Keep 3D house centered cleanly in left viewport when right side panel slides open
+            applySidePanelViewOffset(false);
             controls.update();
 
-            // Faint Translucent Floor Highlight (~0.18 fill + crisp glowing perimeter line)
+            // Faint Translucent Floor Highlight (~0.18 fill + crisp glowing perimeter line) — Works even while side panel is open!
             const activeHover = pillHoveredRoomId || hoveredRoomId;
             Object.keys(highlightOverlays).forEach(id => {
                 const ov = highlightOverlays[id];
-                const on = (!guideOpen && activeHover === id);
-                const targetFill = on ? (ov.isTiled ? 0.18 : 0.14) : 0.0;
+                const isSelectedZoom = (guideOpen && activeStructure === 'tiling' && selectedRoomId === id && !activeHover);
+                const on = (activeHover === id) || isSelectedZoom;
+                const targetFill = (activeHover === id) ? (ov.isTiled ? 0.20 : 0.15) : (isSelectedZoom ? 0.08 : 0.0);
                 const targetEdge = on ? 0.92 : 0.0;
                 ov.fillMat.opacity += (targetFill - ov.fillMat.opacity) * 0.22;
                 ov.edgeMat.opacity += (targetEdge - ov.edgeMat.opacity) * 0.22;
@@ -1770,6 +1936,7 @@
         window.onload = function () {
             initHDVoxelHouse();
             renderRoomSpecBento('living');
+            renderSurfaceInspector('POL');
             renderTrowelSelector('300x600');
             renderQCBoard();
             bindUIEvents();
