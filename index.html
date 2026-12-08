@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GAMUDA LAND PQU // HD Voxel Site Inspection Trainer (Module 01: Tiling)</title>
+    <title>GAMUDA LAND PQU // HD Voxel Site Inspection Trainer (Tiling &amp; Brickwall)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fonts: Crisp UI Sans + Monospace Badges + Subtle Pixel Header Accent -->
@@ -95,48 +95,63 @@
             <span id="tt-zone" class="font-bold text-xs text-teal-300 uppercase tracking-wide">ZONE</span>
             <span id="tt-badge" class="text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-teal-950 text-teal-300 border border-teal-500">TILED</span>
         </div>
-        <div id="tt-specs" class="text-[11.5px] text-slate-200 space-y-0.5 leading-snug"></div>
-        <div class="mt-1.5 pt-1 border-t border-slate-800 text-[11px] font-semibold text-amber-300 flex items-center gap-1">
-            <i class="ph-fill ph-cursor-click"></i>
-            <span id="tt-cta-text">Click to zoom &amp; inspect PQU spec</span>
+        <div id="tt-specs" class="text-[11px] text-slate-200 space-y-0.5 leading-snug"></div>
+        <div class="mt-1.5 pt-1 border-t border-slate-800 flex items-center gap-1 text-[10px] font-semibold text-amber-300">
+            <i class="ph-bold ph-cursor-click"></i>
+            <span id="tt-cta-text">Click to zoom in &amp; inspect PQU spec</span>
         </div>
     </div>
 
-    <!-- ==================== SOLID-OPAQUE DUAL TOP HEADER BAR (84px TOTAL) ==================== -->
-    <header class="fixed top-0 left-0 right-0 h-[84px] z-30 bg-[#0b1120] border-b border-[#1e293b] flex flex-col shadow-lg">
-        
-        <!-- Row 1 (48px): Gamuda Land PQU Brand + Room Zoom Pills + Tent & Guide Actions -->
-        <div class="h-[48px] px-3 flex items-center justify-between gap-2 border-b border-[#172135]">
-            <!-- Left: Gamuda Land PQU Badge -->
-            <div class="flex items-center gap-2 shrink-0">
-                <div class="w-7 h-7 rounded bg-teal-950 border border-teal-400 flex items-center justify-center text-teal-300">
-                    <i class="ph-fill ph-buildings text-base"></i>
-                </div>
-                <div class="leading-tight">
-                    <div class="flex items-center gap-1.5">
-                        <span class="font-pixel-accent text-[9px] text-teal-300 tracking-tight">GAMUDA LAND PQU</span>
-                        <span id="header-active-mod-badge" class="text-[10px] font-mono-code font-bold px-1.5 py-0.2 rounded bg-teal-950 text-teal-200 border border-teal-500/60">MOD 01: TILING</span>
-                    </div>
+    <!-- ==================== SOLID OPAQUE TOP HUD HEADER ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-30 bg-[#0b1120] border-b border-slate-800 shadow-xl">
+        <!-- Row 1 (48px): Gamuda Land PQU Brand + Quick Location Pills + Guide Button -->
+        <div class="h-[48px] px-3 flex items-center justify-between gap-2 border-b border-slate-800/80">
+            <!-- Left: Gamuda Land PQU Brand & Active Module Badge -->
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="w-7 h-7 rounded-lg bg-teal-600 border border-teal-300 flex items-center justify-center font-pixel-accent text-[10px] text-white shrink-0">GL</div>
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="font-extrabold text-xs tracking-wide text-white truncate">GAMUDA LAND <span class="text-teal-400">PQU</span></span>
+                    <span id="header-active-mod-badge" class="text-[10px] font-mono-code font-bold px-1.5 py-0.2 rounded bg-teal-950 text-teal-200 border border-teal-500/60">MOD 01: TILING</span>
                 </div>
             </div>
 
-            <!-- Center: Quick Room Zoom Pills + Reset View -->
+            <!-- Center: Quick Room / Cutaway Zoom Pills + Reset View -->
             <nav class="hidden lg:flex items-center gap-1 bg-[#111827] border border-slate-800 rounded-lg p-1">
-                <button data-room-pill="living" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
-                    Living &amp; Dining
-                </button>
-                <button data-room-pill="kitchen" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
-                    Kitchen
-                </button>
-                <button data-room-pill="toilet" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
-                    Toilet (Wet)
-                </button>
-                <button data-room-pill="porch" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
-                    Car Porch
-                </button>
-                <button data-room-pill="bedroom" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-amber-200/90 hover:bg-amber-950/60 hover:text-amber-200 border border-transparent hover:border-amber-500/50 transition-colors">
-                    Bedroom (Ref)
-                </button>
+                <!-- Tiling Room Pills (Shown in Module 01) -->
+                <div id="tiling-nav-pills" class="flex items-center gap-1">
+                    <button data-room-pill="living" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
+                        Living &amp; Dining
+                    </button>
+                    <button data-room-pill="kitchen" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
+                        Kitchen
+                    </button>
+                    <button data-room-pill="toilet" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
+                        Toilet (Wet)
+                    </button>
+                    <button data-room-pill="porch" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-teal-950 hover:text-teal-200 border border-transparent hover:border-teal-500/50 transition-colors">
+                        Car Porch
+                    </button>
+                    <button data-room-pill="bedroom" class="room-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-amber-200/90 hover:bg-amber-950/60 hover:text-amber-200 border border-transparent hover:border-amber-500/50 transition-colors">
+                        Bedroom (Ref)
+                    </button>
+                </div>
+
+                <!-- Brickwall Cross-Section Cutaway Pills (Shown in Module 02) -->
+                <div id="brick-nav-pills" class="hidden items-center gap-1">
+                    <button data-brick-pill="dpc_ties" class="brick-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-orange-950 hover:text-orange-200 border border-transparent hover:border-orange-500/60 transition-colors">
+                        Sec A: DPC &amp; Ties
+                    </button>
+                    <button data-brick-pill="wet_kerb" class="brick-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-orange-950 hover:text-orange-200 border border-transparent hover:border-orange-500/60 transition-colors">
+                        Sec B: Wet Kerb &amp; Bond
+                    </button>
+                    <button data-brick-pill="lintel_stiff" class="brick-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-orange-950 hover:text-orange-200 border border-transparent hover:border-orange-500/60 transition-colors">
+                        Sec C: Lintel &amp; Stiffener
+                    </button>
+                    <button data-brick-pill="me_chase" class="brick-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-orange-950 hover:text-orange-200 border border-transparent hover:border-orange-500/60 transition-colors">
+                        Sec D: M&amp;E Chase
+                    </button>
+                </div>
+
                 <span class="w-[1px] h-4 bg-slate-700 mx-0.5"></span>
                 <button id="btn-reset-view" class="px-2 py-1 rounded text-[11px] font-bold text-sky-300 bg-[#162033] hover:bg-sky-950 border border-slate-700 hover:border-sky-400 flex items-center gap-1 transition-colors" title="Zoom back out to full 1-storey house overview">
                     <i class="ph-bold ph-arrows-out-simple"></i>
@@ -144,11 +159,16 @@
                 </button>
             </nav>
 
-            <!-- Right: Porch Shade Tent Toggle + Primary Field Guide Button -->
+            <!-- Right: Context Action Toggle (Porch Tent / Peel Plaster) + Primary Field Guide Button -->
             <div class="flex items-center gap-2 shrink-0">
                 <button id="btn-toggle-tent" class="px-2.5 py-1 rounded-lg bg-[#162033] hover:bg-[#1e2d47] border border-slate-700 hover:border-sky-400 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition-colors" title="Toggle Exterior Temporary Shade Tentage (Sec 5.4)">
                     <i class="ph-fill ph-tent text-sky-400 text-sm"></i>
                     <span class="hidden sm:inline">Porch Shade Tent</span>
+                </button>
+
+                <button id="btn-toggle-plaster-peel" class="hidden px-2.5 py-1 rounded-lg bg-orange-950 hover:bg-orange-900 border border-orange-400 text-xs font-semibold text-orange-200 flex items-center gap-1.5 transition-colors" title="Toggle Stepped Plaster Render Skin on 3D Brick Cutaways">
+                    <i class="ph-fill ph-stack text-orange-300 text-sm"></i>
+                    <span id="lbl-plaster-peel" class="hidden sm:inline">Plaster Skin: Stepped</span>
                 </button>
 
                 <button id="btn-open-guide" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow transition-colors">
@@ -166,11 +186,12 @@
                 <button data-structure="tiling" class="structure-tab px-2.5 py-1 rounded bg-teal-600 text-white border border-teal-400 font-bold text-[11px] flex items-center gap-1.5 transition-colors">
                     <i class="ph-fill ph-grid-four"></i>
                     <span>01 Tiling</span>
-                    <span class="px-1 rounded bg-teal-950 text-teal-200 font-mono-code text-[9px]">ACTIVE</span>
+                    <span class="px-1 rounded bg-teal-950 text-teal-200 font-mono-code text-[9px]">READY</span>
                 </button>
-                <button data-structure="brickwall" class="structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-[#1c2942] text-slate-300 border border-slate-800 font-semibold text-[11px] flex items-center gap-1 transition-colors">
+                <button data-structure="brickwall" class="structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-orange-950 text-orange-200 border border-orange-500/50 font-bold text-[11px] flex items-center gap-1.5 transition-colors">
                     <i class="ph-fill ph-wall"></i>
                     <span>02 Brickwall</span>
+                    <span class="px-1 rounded bg-orange-950 text-orange-300 font-mono-code text-[9px]">READY</span>
                 </button>
                 <button data-structure="plastering" class="structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-[#1c2942] text-slate-300 border border-slate-800 font-semibold text-[11px] flex items-center gap-1 transition-colors">
                     <i class="ph-fill ph-paint-roller"></i>
@@ -189,14 +210,14 @@
                     <span>06 Roof Truss</span>
                 </button>
             </div>
-            <span class="hidden xl:inline text-[10.5px] font-mono-code text-slate-400 shrink-0">Click any room to zoom in &amp; open side spec</span>
+            <span id="subbar-hint" class="hidden xl:inline text-[10.5px] font-mono-code text-slate-400 shrink-0">Click any room to zoom in &amp; open side spec</span>
         </div>
     </header>
 
     <!-- ==================== MINIMAL BOTTOM STATUS PILL ==================== -->
     <div id="bottom-status-pill" class="fixed bottom-3 left-4 z-20 pointer-events-none px-3.5 py-1.5 rounded-full bg-[#0b1120] border border-slate-700 text-[11.5px] text-slate-300 shadow-lg flex items-center gap-2 whitespace-nowrap">
-        <span class="w-2 h-2 rounded-full bg-teal-400"></span>
-        <span>Click any floor to zoom in &amp; inspect &bull; Drag to orbit &bull; Scroll to zoom</span>
+        <span id="status-dot" class="w-2 h-2 rounded-full bg-teal-400"></span>
+        <span id="status-text">Click any floor to zoom in &amp; inspect &bull; Drag to orbit &bull; Scroll to zoom</span>
     </div>
 
     <!-- ==================== RIGHT-DOCKED 100% SOLID-OPAQUE SLIDING FIELD GUIDE PANEL ==================== -->
@@ -551,7 +572,278 @@
             </div>
         </div>
 
-        <!-- UPCOMING STRUCTURE MODULE PREVIEW VIEW (02 Brickwall – 06 Roof Truss) -->
+        <!-- ==================== BRICKWALL WORKSPACE (MODULE 02: BRICKWORK BASE SPEC REV 1) ==================== -->
+        <div id="brickwall-module-view" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden">
+            <!-- 5 Side-by-Side Brickwall Tabs (Zero Horizontal Scroll) -->
+            <div class="grid grid-cols-5 gap-1 p-1.5 bg-[#0b1120] border-b border-[#26344d] shrink-0">
+                <button data-bw-tab="bw-cutaways" class="bw-tab px-1.5 py-1.5 rounded bg-orange-600 text-white font-bold text-[11px] flex items-center justify-center border border-orange-400 transition-colors truncate">
+                    <span>1. 3D Cutaways</span>
+                </button>
+                <button data-bw-tab="bw-mortar" class="bw-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center border border-slate-700 transition-colors truncate">
+                    <span>2. Brick/Mortar</span>
+                </button>
+                <button data-bw-tab="bw-reinf" class="bw-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center border border-slate-700 transition-colors truncate">
+                    <span>3. DPC &amp; Ties</span>
+                </button>
+                <button data-bw-tab="bw-openings" class="bw-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center border border-slate-700 transition-colors truncate">
+                    <span>4. Lintel &amp; M&amp;E</span>
+                </button>
+                <button data-bw-tab="bw-qc" class="bw-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center gap-1 border border-slate-700 transition-colors truncate">
+                    <span>5. QC</span>
+                    <span id="bw-tab-qc-count" class="px-1 rounded bg-slate-900 text-amber-300 font-mono-code text-[9.5px]">0/12</span>
+                </button>
+            </div>
+
+            <!-- Brickwall Bento Content Area -->
+            <div class="flex-1 min-h-0 p-2.5 overflow-y-auto bg-[#0f172a]">
+
+                <!-- BW TAB 1: 1. 3D CUTAWAY SECTIONS -->
+                <div id="bw-cutaways" class="bw-pane h-full flex flex-col gap-2">
+                    <!-- 4 Clickable 3D Cutaway Selectors (Zooms camera directly into each sliced wall!) -->
+                    <div class="grid grid-cols-4 gap-1.5 shrink-0">
+                        <button data-bw-sec="dpc_ties" class="bw-sec-btn px-2 py-1.5 rounded-lg border-2 border-orange-400 bg-[#2a1c17] text-left transition-colors">
+                            <div class="font-bold text-[11px] text-white truncate">🧱 Sec A: DPC</div>
+                            <div class="font-mono-code text-[9.5px] text-orange-300">EXMET &amp; TIES</div>
+                        </button>
+                        <button data-bw-sec="wet_kerb" class="bw-sec-btn px-2 py-1.5 rounded-lg border border-slate-700 bg-[#162033] hover:border-orange-400 text-left transition-colors">
+                            <div class="font-bold text-[11px] text-white truncate">🚿 Sec B: Kerb</div>
+                            <div class="font-mono-code text-[9.5px] text-sky-300">WET &amp; CORNER</div>
+                        </button>
+                        <button data-bw-sec="lintel_stiff" class="bw-sec-btn px-2 py-1.5 rounded-lg border border-slate-700 bg-[#162033] hover:border-orange-400 text-left transition-colors">
+                            <div class="font-bold text-[11px] text-white truncate">🪟 Sec C: Lintel</div>
+                            <div class="font-mono-code text-[9.5px] text-emerald-300">150mm &amp; STIFF</div>
+                        </button>
+                        <button data-bw-sec="me_chase" class="bw-sec-btn px-2 py-1.5 rounded-lg border border-slate-700 bg-[#162033] hover:border-orange-400 text-left transition-colors">
+                            <div class="font-bold text-[11px] text-white truncate">⚡ Sec D: M&amp;E</div>
+                            <div class="font-mono-code text-[9.5px] text-amber-300">&le;1/3t CHASE</div>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic 3D Cross-Section Bento Details -->
+                    <div id="bw-section-bento" class="flex-1 min-h-0 flex flex-col gap-2">
+                        <!-- Populated by renderBrickSectionBento() -->
+                    </div>
+                </div>
+
+                <!-- BW TAB 2: 2. BRICK UNITS, BONDS & MORTAR -->
+                <div id="bw-mortar" class="bw-pane hidden h-full flex flex-col justify-between gap-2">
+                    <!-- Top Split: Standard Brick Properties + Interactive Brick Types/Bonds -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="bento-card p-2.5 flex flex-col justify-between gap-1.5">
+                            <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                                <span class="font-bold text-[11px] uppercase text-orange-300">Standard Brick Unit (Pg 6–7)</span>
+                                <span class="font-mono-code text-[9.5px] text-amber-300">~60 pcs / m²</span>
+                            </div>
+                            <svg viewBox="0 0 210 68" class="w-full h-14 rounded bg-[#090e1a] border border-slate-800">
+                                <polygon points="35,22 135,10 175,24 75,36" fill="#ea580c" stroke="#fed7aa" stroke-width="1"/>
+                                <polygon points="35,22 75,36 75,56 35,42" fill="#9a3412" stroke="#fed7aa" stroke-width="1"/>
+                                <polygon points="75,36 175,24 175,44 75,56" fill="#c2410c" stroke="#fed7aa" stroke-width="1"/>
+                                <text x="128" y="63" fill="#fde68a" font-size="8.5" font-weight="bold">L: 215 mm</text>
+                                <text x="14" y="36" fill="#99f6e4" font-size="8" font-weight="bold">H:65</text>
+                                <text x="166" y="16" fill="#bae6fd" font-size="8" font-weight="bold">B: 96mm</text>
+                            </svg>
+                            <div class="grid grid-cols-2 gap-1 text-[10px]">
+                                <div class="bento-sub p-1.5 border-orange-500/40">
+                                    <b class="text-orange-300">Clay Brick:</b> <b>&gt;25 N/mm²</b><br>Fire-rated; Ext &amp; Int walls.
+                                </div>
+                                <div class="bento-sub p-1.5">
+                                    <b class="text-slate-200">Cement-Sand:</b> <b>&ge;7 N/mm²</b><br>Internal dry partitions.
+                                </div>
+                            </div>
+                            <div class="text-[10px] text-slate-300 leading-tight">
+                                <b>Water Abs:</b> &lt;13.5% solid (&lt;13.7% 3-hole). ❌ <b>Lightweight Block:</b> Not for wet/external walls!
+                            </div>
+                        </div>
+
+                        <div class="bento-card p-2.5 flex flex-col justify-between gap-1.5">
+                            <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                                <span class="font-bold text-[11px] uppercase text-orange-300">Laying Rules &amp; Bonds (Pg 8, 45–56)</span>
+                                <span class="font-mono-code text-[9.5px] text-emerald-300">10mm Joints</span>
+                            </div>
+                            <div class="space-y-1 text-[10.5px] text-slate-200 leading-tight">
+                                <div class="bento-sub p-1.5">
+                                    <b class="text-orange-300">Stretcher Bond (112mm Half-Brick):</b> Stagger vertical perpends using Half-Bat / Queen / King closures; <b>interlock all corners</b>.
+                                </div>
+                                <div class="bento-sub p-1.5">
+                                    <b class="text-amber-300">Max Height Limit:</b> Build <b>&le; 1.5 m per day</b> so lower mortar cures without buckling.
+                                </div>
+                                <div class="bento-sub p-1.5">
+                                    <b class="text-sky-300">Top Soldier Course:</b> Compact joints full + apply <b>undercoat plaster above ceiling</b> so bricks never loosen/fall.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Card: Mortar Mix Ratio, Walcrete Ban & 90-Degree Trowel Test -->
+                    <div class="bento-card p-2.5 flex flex-col gap-1.5">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                            <span class="font-bold text-[11px] uppercase text-orange-300">Mortar Mix &amp; 90° Trowel Consistency Check (Pg 11–14)</span>
+                            <span class="font-mono-code text-[9.5px] text-amber-300">Pot Life &le; 2 Hours</span>
+                        </div>
+                        <div class="p-1.5 rounded bg-rose-950/70 border border-rose-500 text-[10px] leading-tight text-rose-100">
+                            <b class="text-rose-300">🚫 WALCRETE &amp; LIME BANNED FOR BRICKLAYING:</b> Use approved <b>OPC only</b> (YTL Orang Kuat, CIMA Blue Lion, Tasek Cap Buaya, Hume Panda). <i>Walcrete is strictly for plastering!</i>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5 text-[10px]">
+                            <div class="bento-sub p-1.5">
+                                <div class="font-bold text-teal-300">Fine Sand Mix</div>
+                                <div class="font-mono-code text-xs font-bold text-white">1 : 4 : ~1</div>
+                                <div class="text-slate-400 text-[9.5px]">Cement : Sand : H₂O</div>
+                            </div>
+                            <div class="bento-sub p-1.5">
+                                <div class="font-bold text-sky-300">Coarse Sand Mix</div>
+                                <div class="font-mono-code text-xs font-bold text-white">2 : 6 : ~1</div>
+                                <div class="text-slate-400 text-[9.5px]">Gauge box + Mech mix</div>
+                            </div>
+                            <div class="bento-sub p-1.5 border-emerald-500/50">
+                                <div class="font-bold text-emerald-300">90° Trowel Test</div>
+                                <div class="text-slate-200 text-[9.5px] leading-tight mt-0.5">Hold trowel at <b>90° vertical</b> &mdash; mortar must cling without sliding!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BW TAB 3: 3. DPC, EXMET & COLUMN BONDING TIES -->
+                <div id="bw-reinf" class="bw-pane hidden h-full flex flex-col justify-between gap-2">
+                    <!-- Top Card: Visual Cross-Section SVG of DPC + Exmet + Bonding Tie -->
+                    <div class="bento-card p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+                        <svg viewBox="0 0 250 132" class="w-full h-32 rounded bg-[#090e1a] border border-slate-800">
+                            <!-- RC Column on Left -->
+                            <rect x="10" y="8" width="38" height="110" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
+                            <text x="29" y="64" fill="#e2e8f0" font-size="7.5" font-weight="bold" text-anchor="middle" transform="rotate(-90 29 64)">RC COLUMN</text>
+                            <!-- RC Slab & Kerb -->
+                            <rect x="10" y="114" width="230" height="12" fill="#334155"/>
+                            <rect x="48" y="102" width="44" height="12" fill="#64748b"/>
+                            <text x="70" y="111" fill="#f8fafc" font-size="6.5" text-anchor="middle">RC Kerb</text>
+                            <!-- Brick Courses C1..C6 -->
+                            <rect x="50" y="88" width="40" height="12" fill="#c2410c"/>
+                            <!-- DPC above C1 -->
+                            <rect x="47" y="84" width="46" height="4" fill="#020617" stroke="#facc15" stroke-width="1"/>
+                            <text x="100" y="88" fill="#fde047" font-size="7.5" font-weight="bold">&larr; DPC (&ge;150mm abv ground)</text>
+                            <rect x="50" y="70" width="40" height="12" fill="#c2410c"/>
+                            <rect x="50" y="55" width="40" height="12" fill="#c2410c"/>
+                            <!-- Exmet every 4th course -->
+                            <line x1="53" y1="53" x2="87" y2="53" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="4,2"/>
+                            <text x="100" y="56" fill="#67e8f9" font-size="7.5" font-weight="bold">&larr; 22G Exmet (Every 4th)</text>
+                            <rect x="50" y="39" width="40" height="12" fill="#c2410c"/>
+                            <rect x="50" y="24" width="40" height="12" fill="#c2410c"/>
+                            <!-- Ø6mm Hooked Bonding Tie at 6th course (450mm c/c) -->
+                            <path d="M24 18 L24 22 L82 22 L82 18" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
+                            <text x="100" y="24" fill="#fcd34d" font-size="7.5" font-weight="bold">&larr; &Oslash;6×300 Tie (6th / 450c/c)</text>
+                            <!-- Plaster Wire Mesh at RC/Brick interface -->
+                            <line x1="48" y1="12" x2="48" y2="100" stroke="#a855f7" stroke-width="2" stroke-dasharray="2,2"/>
+                        </svg>
+
+                        <div class="space-y-1.5 text-[10px] text-slate-200 leading-tight">
+                            <div class="bento-sub p-1.5 border-yellow-500/40">
+                                <b class="text-yellow-300">DPC (BS 743 Type 5D):</b> Ground floor only, &ge;4.34 kg/m² Hessian lead-foil on <b>20mm (1:1) mortar</b>. Laps: <b>&ge;225mm joint</b>, <b>&ge;112mm corner</b>.
+                            </div>
+                            <div class="bento-sub p-1.5 border-cyan-500/40">
+                                <b class="text-cyan-300">Exmet (Bed Joint):</b> <b>62mm wide, min 22G (0.71mm)</b> every <b>4th course (~300mm)</b> in 112mm walls. <b>150mm lap</b>; 25mm mortar cover each side.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Card: RC Column Bonding Ties & Back-to-Back / Stair Dowels -->
+                    <div class="bento-card p-2.5 grid grid-cols-2 gap-2 text-[10px]">
+                        <div class="bento-sub p-2 border-amber-500/50 leading-tight space-y-0.5">
+                            <div class="font-bold text-amber-300">Column Bonding Ties (Pg 30)</div>
+                            <div class="text-slate-200"><b>&Oslash;6mm × 300mm</b> mild steel hooked both ends at <b>450mm c/c (every 6th course)</b>. Cast 1 hook in RC; never re-bend!</div>
+                        </div>
+                        <div class="bento-sub p-2 leading-tight space-y-0.5">
+                            <div class="font-bold text-teal-300">Special Dowels &amp; Ties (Pg 50, 57, 59)</div>
+                            <div class="text-slate-200">Stiffener dowels &amp; back-to-back wall fishtails: <b>every 4th course</b>. Under RC stairs: dowels at <b>600mm c/c</b> + Exmet.</div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Card: Crucial Exmet vs Plaster Wire Mesh Distinction -->
+                    <div class="bento-card p-2.5 text-[10px]">
+                        <div class="p-2 rounded bg-purple-950/50 border border-purple-400/60 leading-tight text-slate-200">
+                            <b class="text-purple-300">⚠️ EXMET vs PLASTER WIRE MESH (NEITHER REPLACES THE OTHER — PG 29 &amp; 61):</b><br>
+                            &bull; <b>Exmet</b> = Laid flat <i>inside</i> horizontal bed joints by bricklayer.<br>
+                            &bull; <b>Plaster Mesh</b> = Pressed into <i>wet render base coat</i> across RC/Brick face junctions by plasterer (<b>DO NOT NAIL</b> dry mesh &rarr; causes rust &amp; debonding!).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BW TAB 4: 4. STIFFENERS, LINTELS & M&E CHASES -->
+                <div id="bw-openings" class="bw-pane hidden h-full flex flex-col justify-between gap-2">
+                    <!-- Top Card: Tie Beams, Stiffeners & Lintel 150mm Bearing -->
+                    <div class="bento-card p-2.5 space-y-1.5">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                            <span class="font-bold text-[11px] uppercase text-emerald-300">Tie Beams, Stiffeners &amp; Lintels (Pg 31–37, 44, 63–66)</span>
+                            <span class="font-mono-code text-[9.5px] text-amber-300">3.0m Rule &bull; 150mm Bearing</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                            <div class="bento-sub p-2 leading-tight space-y-0.5">
+                                <b class="text-sky-300">Tie Beam &amp; Stiffener Triggers:</b>
+                                <div>&bull; <b>Tie Beam (Horiz):</b> Wall Height <b>&gt; 3.0 m</b> or top of parapet/exposed wall.</div>
+                                <div>&bull; <b>Stiffener (Vert):</b> Wall Span <b>&gt; 3.0 m</b> (&le;3m c/c perimeter), corners &amp; jambs.</div>
+                            </div>
+                            <div class="bento-sub p-2 border-emerald-500/40 leading-tight space-y-0.5">
+                                <b class="text-emerald-300">Lintel &amp; Window Subframe:</b>
+                                <div>&bull; Min <b>150 mm end bearing</b> both jambs on full mortar; cure <b>~24h</b>.</div>
+                                <div>&bull; Cut excess steel lintel &amp; <b>wrap wire mesh to edge</b>. Window gap: <b>&ge;12 mm</b> mortar fill.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Card: M&E Chasing Limits Cross-Section SVG -->
+                    <div class="bento-card p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+                        <svg viewBox="0 0 240 100" class="w-full h-24 rounded bg-[#090e1a] border border-slate-800">
+                            <!-- 112mm Plan Section Cut -->
+                            <rect x="14" y="22" width="212" height="58" fill="#9a3412" stroke="#fdba74" stroke-width="1"/>
+                            <!-- Chase groove cut <= 1/3 t -->
+                            <rect x="78" y="22" width="84" height="20" fill="#475569"/>
+                            <circle cx="106" cy="34" r="5" fill="#38bdf8"/>
+                            <circle cx="134" cy="34" r="5" fill="#fb923c"/>
+                            <!-- 1/3 thickness dashed limit -->
+                            <line x1="14" y1="42" x2="226" y2="42" stroke="#fde047" stroke-width="1.2" stroke-dasharray="4,2"/>
+                            <text x="170" y="53" fill="#fde047" font-size="7.5" font-weight="bold">Depth &le; 1/3 t</text>
+                            <!-- Mesh over patch -->
+                            <line x1="56" y1="20" x2="184" y2="20" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="4,2"/>
+                            <text x="120" y="13" fill="#67e8f9" font-size="7.5" font-weight="bold" text-anchor="middle">Width &le;100mm (112w) | Mesh if &gt;100mm</text>
+                            <text x="120" y="93" fill="#cbd5e1" font-size="7.5" text-anchor="middle">112mm Half-Brick Plan Section (&ge;10mm 1:4 Patch)</text>
+                        </svg>
+                        <div class="text-[10px] text-slate-200 space-y-1 leading-tight">
+                            <div class="font-bold text-amber-300">M&amp;E Holes &amp; Chases (Pg 38–39)</div>
+                            <div>&bull; Cure wall <b>&ge;24h</b> first; <b>diamond-cut both sides</b> (NEVER cut RC/lintel/ties!).</div>
+                            <div>&bull; <b>Depth &le; 1/3 wall</b>; Width <b>&le;100mm</b> (112w) or <b>&le;150mm</b> (230w); keep <b>&ge;150mm</b> from window edge.</div>
+                            <div>&bull; Patch: 1:4 mortar (&ge;10mm) + mesh (&gt;100mm), cure <b>&ge;24h</b> &amp; <b>tap-test</b>!</div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Card: Level Pegs & Pre-Plaster Spatterdash -->
+                    <div class="bento-card p-2.5 grid grid-cols-2 gap-2 text-[10px]">
+                        <div class="bento-sub p-2 border-rose-500/40 leading-tight">
+                            <b class="text-rose-300">Red Level Pegs (Pg 58):</b> Min <b>3 pegs/wall at &le;1.2 m</b> spacing; spray-paint <b>RED</b> &amp; keep visible after plastering.
+                        </div>
+                        <div class="bento-sub p-2 leading-tight">
+                            <b class="text-teal-300">Pre-Plaster &amp; Spatterdash (Pg 67–68):</b> Water-jet algae; throw <b>40kg QuickMix : 12L H₂O</b> spatterdash &amp; moist-cure <b>&ge;3 days</b>.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BW TAB 5: 5. BRICKWALL QC CHECKLIST (12-ITEM BENTO) -->
+                <div id="bw-qc" class="bw-pane hidden h-full flex flex-col gap-2">
+                    <div class="bento-card px-3 py-2 flex items-center justify-between gap-2 shrink-0">
+                        <span id="bw-qc-status-text" class="font-mono-code text-xs px-2 py-0.5 rounded bg-slate-900 text-amber-300 border border-slate-700">0 / 12 Verified</span>
+                        <div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
+                            <div id="bw-qc-progress-bar" class="h-full bg-orange-400 transition-all duration-200" style="width: 0%"></div>
+                        </div>
+                        <button id="btn-reset-bw-qc" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-700 text-[10.5px] font-semibold text-slate-200 border border-slate-600 transition-colors">
+                            Reset
+                        </button>
+                    </div>
+
+                    <div id="bw-qc-bento-columns" class="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        <!-- Populated by renderBrickQCBoard() -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- UPCOMING STRUCTURE MODULE PREVIEW VIEW (03 Plastering – 06 Roof Truss) -->
         <div id="future-module-view" class="hidden flex-1 min-h-0 p-3.5 bg-[#0f172a] flex flex-col justify-between gap-3">
             <div id="future-module-content" class="space-y-3">
                 <!-- Populated dynamically when clicking 02..06 -->
@@ -782,19 +1074,143 @@
             }
         };
 
-        // Camera Zoom Presets for Rooms & Structure Modules
+        // ============================================================================
+        // 1B. GAMUDA LAND PQU BRICKWORK BASE SPECIFICATION DATA (REV 1, NOV 2026)
+        // ============================================================================
+        const BRICK_SECTIONS = {
+            dpc_ties: {
+                id: 'dpc_ties',
+                name: 'Section A: Perimeter Wall (DPC, Exmet & Column Ties)',
+                badge: 'DPC + EXMET + TIES',
+                location: 'Ground-Floor Exterior Clay Brick Wall & RC Column Junction',
+                brickUnit: 'Clay Brick (>25 N/mm², 215×96×65mm) in Stretcher Bond • Full 10mm OPC 1:4 Mortar Joints',
+                keySpecs: [
+                    'DPC (BS 743 Type 5D): Hessian lead-foil (≥4.34 kg/m²) on 20mm (1:1) mortar above C1, ≥150mm above ext ground & ≥FFL. Laps: ≥225mm joint / ≥112mm corner.',
+                    'Exmet Bed-Joint Mesh: 62mm wide, min 22 Gauge (0.71mm) every 4th course (~300mm) in 112mm walls; 150mm lap; 25mm mortar cover.',
+                    'Column Bonding Ties: Ø6mm × 300mm double-hooked mild steel every 6th course (450mm c/c) cast into RC column.'
+                ],
+                layers: [
+                    { name: 'Stepped Plaster + Wire Mesh Pressed in Wet Base Coat (RC/Brick Joint)', color: '#cbd5e1', text: '#0f172a' },
+                    { name: 'Ø6mm × 300mm Hooked Column Tie @ Every 6th Course (450mm c/c)', color: '#f59e0b', text: '#0f172a' },
+                    { name: '62mm 22-Gauge (0.71mm) Exmet Strip @ Every 4th Course (~300mm)', color: '#06b6d4', text: '#083344' },
+                    { name: 'BS 743 Hessian DPC on 20mm (1:1) Mortar Bed (≥225mm Joint Lap)', color: '#1e293b', text: '#fde047' },
+                    { name: 'Course C1 Clay Brick (215×96×65mm) on Swept & Pre-Wet RC Plinth', color: '#c2410c', text: '#ffffff' }
+                ],
+                redFlags: [
+                    'REJECT thin 26-gauge (0.50mm) Exmet — Gamuda Land minimum is 22-gauge (0.71mm).',
+                    'NEVER nail dry plaster wire mesh onto RC/brick junction (press into wet base coat to prevent rust).',
+                    'BAN Walcrete (Masonry Cement) & Lime in bricklaying mortar; use OPC within ≤2h pot life.'
+                ]
+            },
+            wet_kerb: {
+                id: 'wet_kerb',
+                name: 'Section B: Toilet Wet Kerb & Corner Interlock',
+                badge: 'RC KERB + BONDING',
+                location: 'Bathroom Wet Wall Base, Corner Toothing & 1m Offset Control Lines',
+                brickUnit: 'Mass Concrete Base Kerb + Interlocked Clay Exterior & Cement-Sand (≥7 N/mm²) Partition',
+                keySpecs: [
+                    'Wet-Area Base Kerb (Pg 47): Bottom layer in toilets/wet corners MUST be cast in Mass Concrete (RC Kerb) so porous bricks never wick floor water.',
+                    'Corner & Mixed-Brick Interlock (Pg 45, 56): Interlock L-corners & build mixed clay/cement-sand junctions concurrently.',
+                    'Setting Out & Speed (Pg 21, 46): Mark 1m offset control lines, check plumb bob & taut twine each course; max 1.5m wall height/day.'
+                ],
+                layers: [
+                    { name: 'Interlocked Stretcher Courses (Max 1.5m Erection Height / Day)', color: '#ea580c', text: '#ffffff' },
+                    { name: 'Concurrent Clay (>25 N/mm²) to Cement-Sand (≥7 N/mm²) Toothing', color: '#94a3b8', text: '#0f172a' },
+                    { name: 'Full 10mm Buttered Bed & Head Perpend Joints (Zero Daylight Voids)', color: '#64748b', text: '#f8fafc' },
+                    { name: 'Cast-in-Situ Mass Concrete Upstand Kerb along Wet Bathroom Perimeter', color: '#38bdf8', text: '#082f49' }
+                ],
+                redFlags: [
+                    'CRITICAL RED FLAG (Pg 47): Bricks laid directly on wet toilet slab without a mass concrete kerb will absorb water & fail!',
+                    'No formwork oil/dust under first course; sweep clean & lightly pre-wet bricks/slab.',
+                    'Lightweight concrete blocks are NOT permitted in semi-wet bathrooms or external walls.'
+                ]
+            },
+            lintel_stiff: {
+                id: 'lintel_stiff',
+                name: 'Section C: Window/Door Lintel, Stiffener & Soldier Course',
+                badge: '150mm LINTEL + STIFF',
+                location: 'Rear Opening RC Lintel, Jamb/Span Stiffener & Top Soldier Course',
+                brickUnit: 'RC / Precast Lintel (≥150mm Bearing) + Vertical RC Stiffener + Top Soldier Bricks',
+                keySpecs: [
+                    'Lintel Bearing (Pg 35, 64): Min 150mm end bearing on both brick jambs over full mortar bed; cure ~24h before loading.',
+                    'Window Frame Gap & Steel Lintel (Pg 44, 63–66): Keep ≥12mm mortar-packed gap around window subframe; cut excess steel lintel & wrap wire mesh to frame edge.',
+                    'Stiffeners & Tie Beams (Pg 34, 51, 53): Vertical stiffener when Span >3.0m (dowels every 4th course); horizontal tie beam when Height >3.0m; undercoat plaster on soldier bricks above ceiling.'
+                ],
+                layers: [
+                    { name: 'Top Soldier Course + Undercoat Plaster Above Ceiling (Safety Lock)', color: '#78350f', text: '#fde68a' },
+                    { name: 'RC Lintel Beam with ≥150mm End Bearing on Both Brick Jambs', color: '#10b981', text: '#022c22' },
+                    { name: '≥12mm Window Subframe Perimeter Gap Packed Full with Cement Mortar', color: '#38bdf8', text: '#082f49' },
+                    { name: 'Vertical RC Stiffener (Span >3m) + Dowel Bars @ Every 4th Course', color: '#64748b', text: '#ffffff' }
+                ],
+                redFlags: [
+                    'Short lintel bearing (<150mm) causes classic 45° diagonal shear cracks at window/door corners!',
+                    'Unplastered soldier bricks hidden above ceiling line can dry out, loosen & fall onto residents (Pg 53).',
+                    'Cast RC coping / sloped top gradient on exposed party/parapet walls to stop water ponding.'
+                ]
+            },
+            me_chase: {
+                id: 'me_chase',
+                name: 'Section D: M&E Conduit Chase & Red Level Pegs',
+                badge: '≤1/3t CHASE + PEGS',
+                location: 'Internal 112mm Partition Wall M&E Groove Cutaway & Alignment Pegs',
+                brickUnit: '112mm Half-Brick Partition (Cement-Sand ≥7 N/mm²) + Diamond-Cut Conduit Chase',
+                keySpecs: [
+                    'Cutting & Clearances (Pg 38–39): Cure wall ≥24h first; twin diamond-blade cut + low-vibration hacker. Stay ≥150mm from window edge; NEVER cut RC, lintels, or wall ties!',
+                    'Chase Limits: Depth ≤ 1/3 wall thickness; Width ≤100mm (in 112mm wall) or ≤150mm (in 230mm wall).',
+                    'Patching & Red Level Pegs (Pg 39, 58): 1:4 mortar (no lime, ≥10mm thick) + mesh if width >100mm, cure ≥24h & tap-test. Min 3 Red-Painted Level Pegs/wall at ≤1.2m spacing.'
+                ],
+                layers: [
+                    { name: 'Reinforcement Mesh Over Chase (>100mm Width) + ≥24h Cure Before Plaster', color: '#22d3ee', text: '#083344' },
+                    { name: '1:4 Cement-Sand Patch Mortar (No Lime, Min 10mm Cover, Tap-Tested)', color: '#94a3b8', text: '#0f172a' },
+                    { name: 'Diamond-Cut M&E Conduit Groove (Depth ≤1/3t, Width ≤100mm, ≥150mm fr Window)', color: '#f59e0b', text: '#0f172a' },
+                    { name: '≥3 Red-Painted Level Pegs per Wall (≤1.2m Spacing, Visible Post-Plaster)', color: '#ef4444', text: '#ffffff' }
+                ],
+                redFlags: [
+                    'NEVER hammer-hack raw brick walls without twin diamond-blade cuts (shatters perpends & causes hollowness).',
+                    'Chases deeper than 1/3 wall thickness or wider than 100mm (on 112mm wall) severely compromise wall stability.',
+                    'Tap-test all patched M&E chases after 24h curing before allowing plastering trade to cover them.'
+                ]
+            }
+        };
+
+        const BRICK_QC_ITEMS = [
+            { col: 'A. Materials, Setting Out & Laying', items: [
+                { title: '1. Brick Strength & No Lightweight Ext', desc: 'Clay >25 N/mm², Cement ≥7 N/mm², Water <13.5%; NO lightweight block in wet/ext.' },
+                { title: '2. OPC Only (NO Walcrete / NO Lime)', desc: 'Approved OPC 1:4 fine (2:6 coarse); 90° trowel cling test; used within ≤2h.' },
+                { title: '3. 1m Offset, Clean Slab & Wet RC Kerb', desc: '1m offset checked; oil/dust swept & pre-wet; Mass Concrete kerb in wet toilets.' },
+                { title: '4. Full 10mm Joints & ≤1.5m / Day Limit', desc: 'Full bed & buttered head joints (no voids); corner interlock; max 1.5m/day height.' },
+                { title: '5. DPC BS 743 Level & 225/112mm Laps', desc: 'Ground floor above C1 (≥150mm abv ground) on 20mm 1:1 bed; 225mm/112mm laps.' },
+                { title: '6. Red Level Pegs (≥3/Wall @ ≤1.2m)', desc: 'Min 3 red-sprayed level pegs per wall ≤1.2m apart, kept visible after plaster.' }
+            ]},
+            { col: 'B. Reinforcement, Openings & M&E', items: [
+                { title: '7. 22G (0.71mm) Exmet Every 4th Course', desc: '62mm 22G Exmet in 112mm walls every 4th course; 150mm lap (600c/c stair dowels).' },
+                { title: '8. Ø6×300mm Column Ties @ 450mm c/c', desc: 'Double-hooked Ø6mm mild steel every 6th course into RC column; never re-bent.' },
+                { title: '9. Stiffeners (>3m Span) & Tie Beams', desc: 'Stiffeners ≤3m c/c (dowels 4th course); tie beam if H >3m; plaster above ceiling.' },
+                { title: '10. Lintel ≥150mm Bearing & 12mm Gap', desc: '≥150mm jamb bearing (24h cure); steel lintel mesh-wrapped; ≥12mm window frame gap.' },
+                { title: '11. Plaster Mesh Pressed Wet (No Nails)', desc: 'Dissimilar RC/brick wire mesh pressed into wet base coat (never nailed dry).' },
+                { title: '12. M&E Chase ≤1/3t, Mesh & Tap-Test', desc: '24h wall cure; diamond-cut ≤1/3t & ≤100mm (112w); ≥150mm fr window; 24h patch tap.' }
+            ]}
+        ];
+
+        // Camera Zoom Presets for Rooms, 3D Brickwall Cross-Sections & Structure Modules
         const CAMERA_VIEWS = {
-            overview:  { pos: [11.8, 13.5, 15.2], target: [0.3, 0.5, 0.7] },
-            living:    { pos: [9.4, 7.6, 8.2],    target: [3.1, 0.25, -0.8] },
-            kitchen:   { pos: [2.6, 6.8, 2.5],    target: [-2.1, 0.45, -3.1] },
-            toilet:    { pos: [-1.4, 6.6, 1.8],   target: [-5.2, 0.45, -3.1] },
-            porch:     { pos: [8.8, 6.2, 11.8],   target: [3.1, 0.25, 5.5] },
-            bedroom:   { pos: [1.4, 7.2, 7.8],    target: [-3.5, 0.35, 1.3] },
-            brickwall: { pos: [-9.5, 8.2, 7.8],   target: [-3.2, 1.0, -1.0] },
-            plastering:{ pos: [8.2, 7.5, 6.8],    target: [0.0, 1.1, -3.5] },
-            wallskim:  { pos: [7.6, 5.5, 2.2],    target: [3.2, 0.7, -4.6] },
-            ceiling:   { pos: [10.5, 11.2, 12.0], target: [0.0, 1.8, -1.0] },
-            rooftruss: { pos: [12.8, 14.5, 14.2], target: [0.3, 2.2, 0.2] }
+            overview:     { pos: [11.8, 13.5, 15.2], target: [0.3, 0.5, 0.7] },
+            living:       { pos: [9.4, 7.6, 8.2],    target: [3.1, 0.25, -0.8] },
+            kitchen:      { pos: [2.6, 6.8, 2.5],    target: [-2.1, 0.45, -3.1] },
+            toilet:       { pos: [-1.4, 6.6, 1.8],   target: [-5.2, 0.45, -3.1] },
+            porch:        { pos: [8.8, 6.2, 11.8],   target: [3.1, 0.25, 5.5] },
+            bedroom:      { pos: [1.4, 7.2, 7.8],    target: [-3.5, 0.35, 1.3] },
+            // Module 02 Brickwall Overview & 4 Close-Up Cross-Section Cutaway Zooms
+            brickwall:    { pos: [11.2, 11.8, 13.8], target: [-0.4, 1.0, -1.2] },
+            dpc_ties:     { pos: [5.4, 2.9, 0.8],    target: [2.6, 1.05, -4.9] },
+            wet_kerb:     { pos: [-1.8, 3.4, 1.2],   target: [-5.3, 0.85, -3.5] },
+            lintel_stiff: { pos: [0.8, 3.1, 0.6],    target: [-1.8, 1.35, -4.9] },
+            me_chase:     { pos: [3.4, 2.8, 3.6],    target: [-0.35, 0.95, 1.6] },
+            // Future Modules 03–06
+            plastering:   { pos: [8.2, 7.5, 6.8],    target: [0.0, 1.1, -3.5] },
+            wallskim:     { pos: [7.6, 5.5, 2.2],    target: [3.2, 0.7, -4.6] },
+            ceiling:      { pos: [10.5, 11.2, 12.0], target: [0.0, 1.8, -1.0] },
+            rooftruss:    { pos: [12.8, 14.5, 14.2], target: [0.3, 2.2, 0.2] }
         };
 
         // Structure / Trade Module Definitions (02–06 Ready for Future PDF Specs)
@@ -935,8 +1351,18 @@
         let scene, camera, renderer, controls;
         const floorHitMeshes = [];
         const highlightOverlays = {};
+        const brickHitMeshes = [];
+        const brickHighlightOverlays = {};
+        let dollhouseWallsGroup = null;
+        let brickwallShowcaseGroup = null;
+        let plasterPeelGroup = null;
+        let plasterSteppedVisible = true;
         let hoveredRoomId = null;
         let pillHoveredRoomId = null;
+        let hoveredBrickSecId = null;
+        let pillHoveredBrickSecId = null;
+        let selectedBrickSecId = 'dpc_ties';
+        const checkedBrickQC = new Set();
         let guideOpen = false;
         let activeStructure = 'tiling';
         let activeSurfaceCode = 'POL';
@@ -1012,6 +1438,7 @@
             buildSitePlot();
             buildHouseFloors();
             buildDollhouseWalls();
+            buildBrickwallCutawayShowcase();
             buildLivingDiningFurniture();
             buildKitchenFurniture();
             buildBathroomFurniture();
@@ -1163,52 +1590,385 @@
         }
 
         function buildDollhouseWalls() {
+            const g = new THREE.Group();
+            dollhouseWallsGroup = g;
             const extCol = 0xe2e8f0;
             const partCol = 0xcbd5e1;
             const brickCap = 0xb45309;
 
             // Rear Exterior Wall (2.3m tall backdrop)
-            scene.add(box(13.42, 2.3, 0.22, extCol, 0, 1.20, -5.2));
+            g.add(box(13.42, 2.3, 0.22, extCol, 0, 1.20, -5.2));
             // Left Exterior Wall (2.3m along Toilet, stepping down to 1.25m along Bedroom for clear view)
-            scene.add(box(0.22, 2.3, 4.3, extCol, -6.6, 1.20, -3.1));
-            scene.add(box(0.22, 1.25, 4.6, extCol, -6.6, 0.68, 1.3));
-            scene.add(box(0.14, 0.03, 4.55, brickCap, -6.6, 1.31, 1.3));
+            g.add(box(0.22, 2.3, 4.3, extCol, -6.6, 1.20, -3.1));
+            g.add(box(0.22, 1.25, 4.6, extCol, -6.6, 0.68, 1.3));
+            g.add(box(0.14, 0.03, 4.55, brickCap, -6.6, 1.31, 1.3));
 
             // Right Exterior Cutaway Wall (0.55m low wall so Living & TV Console are 100% unobstructed from isometric camera)
-            scene.add(box(0.22, 0.55, 8.8, extCol, 6.6, 0.33, -0.8));
-            scene.add(box(0.14, 0.03, 8.7, brickCap, 6.6, 0.61, -0.8));
+            g.add(box(0.22, 0.55, 8.8, extCol, 6.6, 0.33, -0.8));
+            g.add(box(0.14, 0.03, 8.7, brickCap, 6.6, 0.61, -0.8));
 
             // Front Cutaway Wall (0.40m height across Bedroom & Living Front, leaving Main Door opening at X [1.3 to 2.4])
-            scene.add(box(7.9, 0.40, 0.22, extCol, -2.65, 0.25, 3.6));
-            scene.add(box(7.8, 0.03, 0.14, brickCap, -2.65, 0.46, 3.6));
-            scene.add(box(4.2, 0.40, 0.22, extCol, 4.5, 0.25, 3.6));
-            scene.add(box(4.1, 0.03, 0.14, brickCap, 4.5, 0.46, 3.6));
+            g.add(box(7.9, 0.40, 0.22, extCol, -2.65, 0.25, 3.6));
+            g.add(box(7.8, 0.03, 0.14, brickCap, -2.65, 0.46, 3.6));
+            g.add(box(4.2, 0.40, 0.22, extCol, 4.5, 0.25, 3.6));
+            g.add(box(4.1, 0.03, 0.14, brickCap, 4.5, 0.46, 3.6));
             // Timber Door Threshold at Main Entrance
-            scene.add(box(1.15, 0.05, 0.24, 0x78350f, 1.85, 0.12, 3.6));
+            g.add(box(1.15, 0.05, 0.24, 0x78350f, 1.85, 0.12, 3.6));
 
             // Mid-Low Interior Partitions (1.25m height)
             // Toilet | Kitchen partition (X = -3.8, Z [-5.2 to -1.0])
-            scene.add(box(0.16, 1.25, 4.2, partCol, -3.8, 0.68, -3.1));
+            g.add(box(0.16, 1.25, 4.2, partCol, -3.8, 0.68, -3.1));
             // Toilet/Kitchen | Bedroom partition (Z = -1.0, doorway to Toilet at X [-5.0 to -4.2])
-            scene.add(box(1.6, 1.25, 0.16, partCol, -5.8, 0.68, -1.0));
-            scene.add(box(3.8, 1.25, 0.16, partCol, -2.3, 0.68, -1.0));
+            g.add(box(1.6, 1.25, 0.16, partCol, -5.8, 0.68, -1.0));
+            g.add(box(3.8, 1.25, 0.16, partCol, -2.3, 0.68, -1.0));
             // Kitchen/Bedroom | Living/Dining partition (X = -0.4, wide open kitchen arch Z [-3.2 to -1.4], bedroom door Z [0.4 to 1.3])
-            scene.add(box(0.16, 1.25, 1.9, partCol, -0.4, 0.68, -4.15));
-            scene.add(box(0.16, 1.25, 1.8, partCol, -0.4, 0.68, -0.5));
-            scene.add(box(0.16, 1.25, 2.3, partCol, -0.4, 0.68, 2.45));
+            g.add(box(0.16, 1.25, 1.9, partCol, -0.4, 0.68, -4.15));
+            g.add(box(0.16, 1.25, 1.8, partCol, -0.4, 0.68, -0.5));
+            g.add(box(0.16, 1.25, 2.3, partCol, -0.4, 0.68, 2.45));
 
             // Living/Dining Perimeter Tile Skirting + Pink 8mm Polystyrene Foam Cutaway Callout at Back-Right Corner!
-            scene.add(box(6.1, 0.13, 0.04, 0xd6d3d1, 2.7, 0.165, -5.07));
-            scene.add(box(0.75, 0.08, 0.06, 0xec4899, 6.15, 0.13, -5.06)); // Visible 8mm pink foam cutaway detail!
+            g.add(box(6.1, 0.13, 0.04, 0xd6d3d1, 2.7, 0.165, -5.07));
+            g.add(box(0.75, 0.08, 0.06, 0xec4899, 6.15, 0.13, -5.06)); // Visible 8mm pink foam cutaway detail!
 
             // Tiled Bathroom Wet Walls (Rear & Left Shower Wall)
             const wetWallTex = createTileTexture('#bae6fd', '#64748b', '#e0f2fe', 12, 7, 5, 1);
-            scene.add(box(2.65, 2.1, 0.04, 0xffffff, -5.2, 1.12, -5.07, { map: wetWallTex }));
-            scene.add(box(0.04, 2.1, 4.05, 0xffffff, -6.47, 1.12, -3.1, { map: wetWallTex }));
+            g.add(box(2.65, 2.1, 0.04, 0xffffff, -5.2, 1.12, -5.07, { map: wetWallTex }));
+            g.add(box(0.04, 2.1, 4.05, 0xffffff, -6.47, 1.12, -3.1, { map: wetWallTex }));
 
             // Kitchen Glazed Subway Tile Backsplash
             const bsTex = createTileTexture('#f1f5f9', '#94a3b8', '#ffffff', 10, 9, 3, 1);
-            scene.add(box(3.15, 0.72, 0.04, 0xffffff, -2.1, 1.38, -5.07, { map: bsTex }));
+            g.add(box(3.15, 0.72, 0.04, 0xffffff, -2.1, 1.38, -5.07, { map: bsTex }));
+
+            scene.add(g);
+        }
+
+        // ============================================================================
+        // 3B. MODULE 02: 3D BRICKWALL CROSS-SECTION CUTAWAY SHOWCASE
+        // ============================================================================
+        function registerBrickSectionHitbox(secId, w, h, d, cx, cy, cz) {
+            const hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.0, depthWrite: false });
+            const hitMesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), hitMat);
+            hitMesh.position.set(cx, cy, cz);
+            hitMesh.userData.brickSecId = secId;
+            brickwallShowcaseGroup.add(hitMesh);
+            brickHitMeshes.push(hitMesh);
+
+            // Faint Translucent Volume Glow + Crisp Highlight Outline Box
+            const hlGroup = new THREE.Group();
+            const fillMat = new THREE.MeshBasicMaterial({
+                color: 0xf97316,
+                transparent: true,
+                opacity: 0.0,
+                depthWrite: false
+            });
+            const fillMesh = new THREE.Mesh(new THREE.BoxGeometry(w + 0.04, h + 0.04, d + 0.06), fillMat);
+            fillMesh.position.set(cx, cy, cz);
+            hlGroup.add(fillMesh);
+
+            const edgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.06, h + 0.06, d + 0.08));
+            const edgeMat = new THREE.LineBasicMaterial({ color: 0xfdba74, transparent: true, opacity: 0.0 });
+            const edgeLine = new THREE.LineSegments(edgeGeo, edgeMat);
+            edgeLine.position.set(cx, cy, cz);
+            hlGroup.add(edgeLine);
+
+            brickwallShowcaseGroup.add(hlGroup);
+            brickHighlightOverlays[secId] = { fillMat, edgeMat };
+        }
+
+        // Helper to lay true individual 3D Stretcher-Bond Voxel Bricks with visible 10mm mortar bed & head joints
+        function addIndividualBrickCourses(targetGroup, opts) {
+            const {
+                startX, startZ, axis = 'x', length = 2.0, courses = 12, baseY = 0.12,
+                brickL = 0.25, brickH = 0.082, brickB = 0.14, joint = 0.014,
+                palette = [0xc2410c, 0xb45309, 0x9a3412], mortarColor = 0x94a3b8,
+                stepCutaway = false
+            } = opts;
+
+            const pitch = brickL + joint;
+            const coursePitch = brickH + joint;
+
+            for (let c = 0; c < courses; c++) {
+                const cy = baseY + c * coursePitch + brickH / 2;
+                // Stepped cross-section profile so higher courses peel back cleanly to expose Exmet, DPC & Ties!
+                const activeLen = stepCutaway
+                    ? Math.max(brickL * 1.4, length - Math.max(0, c - 2) * 0.16)
+                    : length;
+
+                // Continuous 10mm Horizontal Mortar Bed underneath course
+                if (axis === 'x') {
+                    targetGroup.add(box(activeLen, joint, brickB - 0.015, mortarColor, startX + activeLen / 2, cy - (brickH + joint) / 2, startZ));
+                } else {
+                    targetGroup.add(box(brickB - 0.015, joint, activeLen, mortarColor, startX, cy - (brickH + joint) / 2, startZ + activeLen / 2));
+                }
+
+                // Staggered Stretcher Bond with Half-Bat Closure at alternating courses
+                let cursor = 0;
+                const isOdd = c % 2 === 1;
+                let idx = 0;
+                while (cursor < activeLen - 0.03) {
+                    const desiredL = (idx === 0 && isOdd) ? (brickL - joint) / 2 : brickL;
+                    const rem = activeLen - cursor;
+                    const actualL = Math.min(desiredL, rem);
+                    if (actualL < 0.05) break;
+
+                    const col = palette[(c * 3 + idx) % palette.length];
+                    if (axis === 'x') {
+                        targetGroup.add(box(actualL, brickH, brickB, col, startX + cursor + actualL / 2, cy, startZ));
+                        // 10mm Vertical Perpend Head Joint
+                        if (cursor + actualL + joint <= activeLen + 0.005) {
+                            targetGroup.add(box(joint, brickH, brickB - 0.015, mortarColor, startX + cursor + actualL + joint / 2, cy, startZ));
+                        }
+                    } else {
+                        targetGroup.add(box(brickB, brickH, actualL, col, startX, cy, startZ + cursor + actualL / 2));
+                        if (cursor + actualL + joint <= activeLen + 0.005) {
+                            targetGroup.add(box(brickB - 0.015, brickH, joint, mortarColor, startX, cy, startZ + cursor + actualL + joint / 2));
+                        }
+                    }
+                    cursor += actualL + joint;
+                    idx++;
+                }
+            }
+        }
+
+        function buildBrickwallCutawayShowcase() {
+            const g = new THREE.Group();
+            brickwallShowcaseGroup = g;
+            plasterPeelGroup = new THREE.Group();
+            g.add(plasterPeelGroup);
+
+            // Pixel Expanded-Metal Exmet Texture (Cyan-Silver Diamond Lattice)
+            const exmetTex = makePixelCanvasTex(16, 8, (ctx, w, h) => {
+                ctx.fillStyle = '#083344';
+                ctx.fillRect(0, 0, w, h);
+                ctx.fillStyle = '#22d3ee';
+                for (let x = 0; x < w; x += 4) {
+                    ctx.fillRect(x, 1, 2, 2);
+                    ctx.fillRect((x + 2) % w, 5, 2, 2);
+                }
+            }, 6, 1);
+
+            // Pixel Galvanised Wire Mesh Texture (for RC/Brick Plaster Interface & Chase Patch)
+            const wireMeshTex = makePixelCanvasTex(16, 16, (ctx, w, h) => {
+                ctx.fillStyle = 'rgba(15,23,42,0.25)';
+                ctx.fillRect(0, 0, w, h);
+                ctx.fillStyle = '#38bdf8';
+                for (let i = 0; i < w; i += 4) {
+                    ctx.fillRect(i, 0, 1, h);
+                    ctx.fillRect(0, i, w, 1);
+                }
+            }, 4, 4);
+
+            // Low Base Reference Perimeter Walls so entire 1-storey house footprint stays grounded
+            const clayWallTex = createTileTexture('#b45309', '#94a3b8', '#9a3412', 16, 14, 3, 2);
+            g.add(box(0.18, 0.48, 8.8, 0xffffff, 6.6, 0.29, -0.8, { map: clayWallTex }));
+            g.add(box(7.9, 0.36, 0.18, 0xffffff, -2.65, 0.23, 3.6, { map: clayWallTex }));
+            g.add(box(4.2, 0.36, 0.18, 0xffffff, 4.5, 0.23, 3.6, { map: clayWallTex }));
+            g.add(box(0.18, 0.95, 4.5, 0xffffff, -6.6, 0.52, 1.3, { map: clayWallTex }));
+
+            // ========================================================================
+            // SECTION A: PERIMETER WALL CROSS-SECTION (DPC + 22G EXMET + Ø6mm COLUMN TIES)
+            // Location: Rear Living/Dining Wall X [0.35 to 5.6], Z = -5.2
+            // ========================================================================
+            // 1. Sliced RC Structural Column at X = 0.55, Z = -5.2 (Cutaway reveals internal rebar cage!)
+            g.add(box(0.38, 2.35, 0.32, 0x64748b, 0.55, 1.22, -5.2));
+            g.add(box(0.22, 1.65, 0.10, 0x334155, 0.58, 1.18, -5.03)); // Cutaway pocket revealing column rebar
+            [0.50, 0.66].forEach(rx => {
+                g.add(box(0.025, 2.15, 0.025, 0xcbd5e1, rx, 1.20, -5.02));
+            });
+
+            // 2. Ground Beam / RC Plinth Kerb beneath Course 1
+            g.add(box(4.75, 0.14, 0.24, 0x475569, 3.12, 0.12, -5.2));
+
+            // 3. Individual Stepped 3D Clay Brick Courses (16 courses, stepped cutaway from right to left!)
+            const cPitch = 0.096; // 0.082 brick + 0.014 mortar
+            const cBaseY = 0.19;
+            addIndividualBrickCourses(g, {
+                startX: 0.74, startZ: -5.2, axis: 'x', length: 4.55, courses: 17,
+                baseY: cBaseY, brickL: 0.26, brickH: 0.082, brickB: 0.16, joint: 0.014,
+                palette: [0xc2410c, 0xb45309, 0x9a3412], stepCutaway: true
+            });
+
+            // 4. BS 743 Hessian Lead-Foil DPC Sheet above Course 1 (≥150mm above external ground, protruding slightly with yellow lap edge!)
+            const dpcY = cBaseY + cPitch;
+            g.add(box(4.62, 0.022, 0.21, 0x090d16, 3.05, dpcY, -5.2));
+            // Highlighted 225mm DPC Lap Splice Demo Pad in bright yellow/black hazard trim
+            g.add(box(0.45, 0.032, 0.23, 0xfacc15, 4.35, dpcY + 0.004, -5.19));
+            g.add(box(0.41, 0.036, 0.21, 0x0f172a, 4.35, dpcY + 0.006, -5.19));
+
+            // 5. 62mm Wide 22-Gauge Exmet Expanded Metal Strips protruding out of every 4th Course! (Courses 4, 8, 12, 16)
+            [4, 8, 12, 16].forEach(cIdx => {
+                const ey = cBaseY + cIdx * cPitch;
+                const stripLen = Math.max(1.3, 4.85 - Math.max(0, cIdx - 2) * 0.14);
+                g.add(box(stripLen, 0.016, 0.11, 0xffffff, 0.74 + stripLen / 2, ey, -5.16, {
+                    map: exmetTex,
+                    emissive: 0x0891b2,
+                    emissiveIntensity: 0.35
+                }));
+            });
+
+            // 6. Ø6mm × 300mm Double-Hooked Mild Steel Bonding Ties at every 6th Course (450mm c/c: Courses 6 & 12)
+            [6, 12].forEach(cIdx => {
+                const ty = cBaseY + cIdx * cPitch + 0.005;
+                // Horizontal 300mm tie bar from inside RC column cage into brick bed joint (shifted slightly forward for crystal-clear 3D visibility)
+                g.add(box(0.68, 0.024, 0.024, 0xfbbf24, 0.88, ty, -5.06, { emissive: 0xd97706, emissiveIntensity: 0.4 }));
+                // Left hook anchored inside RC column + Right hook turned into brick course
+                g.add(box(0.024, 0.09, 0.024, 0xfbbf24, 0.55, ty + 0.035, -5.06));
+                g.add(box(0.024, 0.09, 0.024, 0xfbbf24, 1.21, ty + 0.035, -5.06));
+            });
+
+            // 7. Stepped Plaster Skin + Plaster Wire Mesh at RC Column / Brick Junction + 3 Red Level Pegs (≤1.2m apart)
+            g.add(box(0.32, 1.85, 0.015, 0xffffff, 0.74, 1.15, -5.09, {
+                map: wireMeshTex,
+                transparent: true,
+                opacity: 0.9
+            }));
+            // 3 Red-Painted Plaster Level Pegs (≤1.2m spacing, protruding & visible!)
+            [[1.55, 0.55], [2.75, 0.55], [3.95, 0.55], [1.55, 1.55], [2.75, 1.55]].forEach(([px, py]) => {
+                g.add(box(0.09, 0.07, 0.05, 0x94a3b8, px, py, -5.09)); // Mortar gob
+                g.add(box(0.05, 0.05, 0.065, 0xef4444, px, py, -5.075, { emissive: 0xdc2626, emissiveIntensity: 0.55 })); // Red spray-painted peg!
+            });
+            // Toggleable Stepped Plaster Render Layers (Peelable via Top Bar button!)
+            plasterPeelGroup.add(box(1.45, 1.95, 0.025, 0xcbd5e1, 1.48, 1.17, -5.08)); // Grey base render coat
+            plasterPeelGroup.add(box(0.95, 1.95, 0.032, 0xf1f5f9, 1.22, 1.17, -5.07)); // Smooth finish skim/plaster coat
+
+            // Right-end RC Column at X = 5.55
+            g.add(box(0.34, 2.35, 0.30, 0x64748b, 5.55, 1.22, -5.2));
+            registerBrickSectionHitbox('dpc_ties', 5.3, 2.35, 0.55, 3.05, 1.20, -5.15);
+
+            // ========================================================================
+            // SECTION B: WET BATHROOM MASS CONCRETE KERB & CORNER INTERLOCK
+            // Location: Bathroom Corner X [-6.6 to -3.8], Z [-5.2 to -1.0]
+            // ========================================================================
+            // 1. Mass Concrete Upstand Kerb (Pg 47: mandatory under wet toilet walls so porous brick doesn't absorb water!)
+            g.add(box(2.85, 0.26, 0.22, 0x38bdf8, -5.2, 0.18, -5.2, { roughness: 0.6 }));
+            g.add(box(0.22, 0.26, 4.2, 0x38bdf8, -6.6, 0.18, -3.1, { roughness: 0.6 }));
+            g.add(box(0.20, 0.26, 4.2, 0x38bdf8, -3.8, 0.18, -3.1, { roughness: 0.6 }));
+
+            // 2. Exterior Clay Brick Courses above Mass Concrete Kerb (Rear & Left Toilet Wall)
+            addIndividualBrickCourses(g, {
+                startX: -6.5, startZ: -5.2, axis: 'x', length: 2.6, courses: 14,
+                baseY: 0.32, brickL: 0.25, brickH: 0.08, brickB: 0.15, joint: 0.014,
+                palette: [0xc2410c, 0x9a3412, 0xb45309], stepCutaway: false
+            });
+            addIndividualBrickCourses(g, {
+                startX: -6.6, startZ: -5.1, axis: 'z', length: 3.9, courses: 13,
+                baseY: 0.32, brickL: 0.25, brickH: 0.08, brickB: 0.15, joint: 0.014,
+                palette: [0xc2410c, 0xb45309, 0x9a3412], stepCutaway: true
+            });
+
+            // 3. Interlocked Mixed Clay-to-Cement-Sand Partition Wall along X = -3.8 (Toilet | Kitchen wall, Pg 56 concurrent interlock!)
+            addIndividualBrickCourses(g, {
+                startX: -3.8, startZ: -5.05, axis: 'z', length: 3.85, courses: 11,
+                baseY: 0.32, brickL: 0.25, brickH: 0.08, brickB: 0.13, joint: 0.014,
+                palette: [0x94a3b8, 0x64748b, 0xcbd5e1], mortarColor: 0x475569, stepCutaway: true
+            });
+            // Visible Interlocking Red Clay Toothing Bricks tying into the Grey Cement-Sand Partition at T-Junction!
+            for (let c = 0; c < 11; c += 2) {
+                g.add(box(0.15, 0.08, 0.24, 0xc2410c, -3.8, 0.36 + c * 0.094, -5.02));
+            }
+
+            // 4. 1m Offset Red/Blue Setting-Out Control Line on Floor + Taut Orange Carpenter Twine & Plumb Bob!
+            g.add(box(0.035, 0.012, 3.6, 0xef4444, -4.8, 0.065, -3.1, { basic: true })); // 1m offset red laser/chalk control line
+            g.add(box(0.015, 0.015, 3.9, 0xf97316, -3.69, 0.98, -3.1, { basic: true })); // Taut horizontal carpenter twine
+            g.add(box(0.012, 1.25, 0.012, 0xfef08a, -3.68, 0.95, -1.35, { basic: true })); // Vertical plumb line
+            g.add(box(0.06, 0.09, 0.06, 0xfacc15, -3.68, 0.30, -1.35)); // Brass plumb bob weight
+
+            registerBrickSectionHitbox('wet_kerb', 3.1, 2.0, 4.3, -5.2, 1.05, -3.1);
+
+            // ========================================================================
+            // SECTION C: WINDOW / DOOR RC LINTEL (≥150mm BEARING), STIFFENER & SOLDIER COURSE
+            // Location: Rear Kitchen Opening Wall X [-3.8 to +0.35], Z = -5.2
+            // ========================================================================
+            // 1. Vertical Cast-in-Situ RC Stiffener Column at X = -3.78, Z = -5.2 (Span > 3m / Junction stiffener with 4th-course dowels!)
+            g.add(box(0.24, 2.35, 0.24, 0x10b981, -3.75, 1.22, -5.2));
+            [4, 8, 12].forEach(cIdx => {
+                g.add(box(0.42, 0.022, 0.022, 0xfbbf24, -3.50, 0.19 + cIdx * 0.094, -5.08)); // Dowel bars every 4th course!
+            });
+
+            // 2. Left & Right Brick Jamb Piers + Sill Brickwork under Window Opening (Window clear span X [-2.75 to -1.15])
+            addIndividualBrickCourses(g, {
+                startX: -3.62, startZ: -5.2, axis: 'x', length: 0.86, courses: 16,
+                baseY: 0.19, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
+                palette: [0xc2410c, 0xb45309, 0x9a3412]
+            });
+            addIndividualBrickCourses(g, {
+                startX: -1.15, startZ: -5.2, axis: 'x', length: 1.52, courses: 16,
+                baseY: 0.19, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
+                palette: [0xc2410c, 0xb45309, 0x9a3412]
+            });
+            // Brickwork below window sill (9 courses)
+            addIndividualBrickCourses(g, {
+                startX: -2.75, startZ: -5.2, axis: 'x', length: 1.60, courses: 9,
+                baseY: 0.19, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
+                palette: [0xb45309, 0x9a3412, 0xc2410c]
+            });
+
+            // 3. Window Subframe + Highlighted ≥12mm Mortar-Packed Subframe Gap (Cyan/Sky border!)
+            g.add(box(1.60, 0.035, 0.17, 0x38bdf8, -1.95, 1.05, -5.2, { emissive: 0x0284c7, emissiveIntensity: 0.45 })); // 12mm packed mortar bed
+            g.add(box(1.54, 0.66, 0.08, 0x1e293b, -1.95, 1.40, -5.2)); // Aluminium subframe
+            g.add(box(1.42, 0.56, 0.03, 0x7dd3fc, -1.95, 1.40, -5.2, { transparent: true, opacity: 0.35, noShadow: true }));
+
+            // 4. RC Lintel Beam over Window with Glowing Green ≥150mm End-Bearing Pads on Both Brick Jambs!
+            // Clear opening = 1.60m [-2.75 to -1.15]; Lintel spans [-3.08 to -0.82] (330mm extra = scaled ≥150mm bearing each side!)
+            g.add(box(2.26, 0.18, 0.19, 0x94a3b8, -1.95, 1.82, -5.2));
+            // Cutaway pocket on RC lintel exposing internal steel rebar & stirrups
+            g.add(box(0.65, 0.11, 0.06, 0x334155, -1.95, 1.82, -5.09));
+            g.add(box(0.62, 0.02, 0.02, 0xfbbf24, -1.95, 1.85, -5.08));
+            g.add(box(0.62, 0.02, 0.02, 0xfbbf24, -1.95, 1.79, -5.08));
+            // Highlighted Green ≥150mm Jamb Bearing Callout Blocks on Left & Right Ends
+            g.add(box(0.33, 0.19, 0.21, 0x10b981, -2.915, 1.82, -5.2, { emissive: 0x059669, emissiveIntensity: 0.5 }));
+            g.add(box(0.33, 0.19, 0.21, 0x10b981, -0.985, 1.82, -5.2, { emissive: 0x059669, emissiveIntensity: 0.5 }));
+
+            // 5. Top Soldier Course Bricks (Vertical upright bricks above lintel/ceiling line) + Protective Undercoat Plaster Strip!
+            for (let sx = -3.55; sx <= 0.25; sx += 0.11) {
+                g.add(box(0.085, 0.24, 0.15, 0x9a3412, sx, 2.06, -5.2));
+                g.add(box(0.025, 0.24, 0.14, 0x94a3b8, sx + 0.055, 2.06, -5.2));
+            }
+            // Undercoat safety plaster over half of top soldier course (Pg 53 Good Practice!)
+            plasterPeelGroup.add(box(1.9, 0.26, 0.03, 0xcbd5e1, -1.0, 2.06, -5.10));
+            // Top RC Coping / Tie Beam Capping
+            g.add(box(4.15, 0.14, 0.22, 0x64748b, -1.75, 2.26, -5.2));
+
+            registerBrickSectionHitbox('lintel_stiff', 4.1, 2.35, 0.55, -1.75, 1.20, -5.15);
+
+            // ========================================================================
+            // SECTION D: M&E CONDUIT CHASE CROSS-SECTION (≤1/3 DEPTH, ≤100mm WIDTH & MESH)
+            // Location: Internal 112mm Partition Wall X = -0.4, Z [0.0 to 3.45]
+            // ========================================================================
+            // 1. 112mm Half-Brick Cement-Sand Partition Wall laid in individual courses
+            addIndividualBrickCourses(g, {
+                startX: -0.4, startZ: 0.15, axis: 'z', length: 3.3, courses: 14,
+                baseY: 0.12, brickL: 0.25, brickH: 0.08, brickB: 0.14, joint: 0.014,
+                palette: [0x94a3b8, 0x78716c, 0xa8a29e], mortarColor: 0x475569, stepCutaway: false
+            });
+
+            // 2. Vertical Diamond-Cut M&E Chase Groove on Living Room face of partition (Z = 1.65, Depth ≤ 1/3t, Width ≤ 100mm)
+            g.add(box(0.055, 1.22, 0.22, 0x1e293b, -0.315, 0.78, 1.65)); // Clean twin diamond-cut chase channel
+            // Twin M&E Conduits (Blue Water/Data & Orange Power PVC Conduits) + Saddle Clips
+            g.add(box(0.032, 1.18, 0.032, 0x38bdf8, -0.32, 0.78, 1.60, { emissive: 0x0284c7, emissiveIntensity: 0.35 }));
+            g.add(box(0.032, 1.18, 0.032, 0xf97316, -0.32, 0.78, 1.70, { emissive: 0xea580c, emissiveIntensity: 0.35 }));
+            // Twin Wall Socket Box at bottom of chase
+            g.add(box(0.06, 0.14, 0.24, 0xfacc15, -0.30, 0.32, 1.65));
+
+            // 3. Stepped Patch Build-Up on lower half of chase: 1:4 Mortar Patch (≥10mm) + Overlapping Reinforcement Mesh!
+            g.add(box(0.025, 0.56, 0.24, 0xcbd5e1, -0.30, 0.68, 1.65)); // 1:4 cement-sand mortar patch
+            g.add(box(0.015, 0.64, 0.42, 0xffffff, -0.285, 0.68, 1.65, {
+                map: wireMeshTex,
+                transparent: true,
+                opacity: 0.95
+            })); // Overlapping reinforcement mesh (>100mm chase rule)
+
+            // 4. Stepped Finish Plaster Coat + Red-Painted Level Pegs on Partition
+            plasterPeelGroup.add(box(0.025, 1.32, 0.95, 0xf1f5f9, -0.28, 0.78, 2.75));
+            [[0.65, 0.55], [2.35, 0.55], [2.35, 1.25]].forEach(([pz, py]) => {
+                g.add(box(0.05, 0.05, 0.05, 0xef4444, -0.27, py, pz, { emissive: 0xdc2626, emissiveIntensity: 0.55 }));
+            });
+
+            registerBrickSectionHitbox('me_chase', 0.48, 1.55, 3.4, -0.36, 0.85, 1.8);
+
+            // Hidden initially (Module 01 Tiling is default active on boot)
+            g.visible = false;
+            scene.add(g);
         }
 
         function buildLivingDiningFurniture() {
@@ -1517,16 +2277,155 @@
             `;
         }
 
-        // Switch Active Structure / Trade Module (01 Tiling vs 02..06 Preview)
+        // ============================================================================
+        // 4B. MODULE 02 BRICKWALL BENTO & QC RENDERERS
+        // ============================================================================
+        function switchBrickTab(tabId) {
+            document.querySelectorAll('.bw-pane').forEach(p => p.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.bw-tab').forEach(btn => {
+                const active = btn.dataset.bwTab === tabId;
+                btn.className = active
+                    ? 'bw-tab px-1.5 py-1.5 rounded bg-orange-600 text-white font-bold text-[11px] flex items-center justify-center gap-1 border border-orange-400 transition-colors truncate'
+                    : 'bw-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center gap-1 border border-slate-700 transition-colors truncate';
+            });
+        }
+
+        function renderBrickSectionBento(secId) {
+            const s = BRICK_SECTIONS[secId] || BRICK_SECTIONS.dpc_ties;
+            selectedBrickSecId = s.id;
+
+            document.querySelectorAll('.bw-sec-btn').forEach(btn => {
+                const active = btn.dataset.bwSec === s.id;
+                btn.className = active
+                    ? 'bw-sec-btn px-2 py-1.5 rounded-lg border-2 border-orange-400 bg-[#2a1c17] text-left transition-colors'
+                    : 'bw-sec-btn px-2 py-1.5 rounded-lg border border-slate-700 bg-[#162033] hover:border-orange-400 text-left transition-colors';
+            });
+
+            document.querySelectorAll('.brick-nav-pill').forEach(pill => {
+                const active = pill.dataset.brickPill === s.id && activeStructure === 'brickwall';
+                pill.classList.toggle('bg-orange-950', active);
+                pill.classList.toggle('border-orange-400', active);
+                pill.classList.toggle('text-orange-200', active);
+            });
+
+            const container = document.getElementById('bw-section-bento');
+            if (!container) return;
+            container.innerHTML = `
+                <!-- Top Card: Active 3D Cross-Section Overview & Key PQU Rules -->
+                <div class="bento-card p-2.5 space-y-1.5">
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                        <span class="font-bold text-[11px] uppercase text-orange-300">${s.name}</span>
+                        <span class="font-mono-code text-[9px] px-1.5 py-0.2 rounded bg-orange-950 text-orange-300 border border-orange-500/50">${s.badge}</span>
+                    </div>
+                    <div class="text-[10px] text-amber-200 font-semibold">${s.brickUnit}</div>
+                    <div class="space-y-1">
+                        ${s.keySpecs.map(k => `
+                            <div class="bento-sub p-1.5 text-[10px] text-slate-200 leading-snug flex items-start gap-1.5">
+                                <span class="text-orange-400 font-bold">&bull;</span>
+                                <span>${k}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Bottom Split: Color-Coded 3D Cutaway Layer Legend + Site Red Flags -->
+                <div class="bento-card p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+                    <div class="space-y-1">
+                        <div class="text-[9.5px] font-bold uppercase text-orange-300">3D Cross-Section Layer Stack (Top &rarr; Base)</div>
+                        <div class="space-y-0.5">
+                            ${s.layers.map(l => `
+                                <div class="px-2 py-0.5 rounded text-[9.5px] font-bold truncate" style="background:${l.color};color:${l.text}">
+                                    ${l.name}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="p-2 rounded-lg bg-rose-950/60 border border-rose-500/60 text-[10px] space-y-1">
+                        <div class="font-bold text-rose-200 text-[10px] uppercase">PQU Site Red Flags:</div>
+                        ${s.redFlags.map(f => `<div class="text-rose-100/95 leading-tight">&bull; ${f}</div>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderBrickQCBoard() {
+            const container = document.getElementById('bw-qc-bento-columns');
+            if (!container) return;
+            container.innerHTML = '';
+            let idCounter = 0;
+
+            BRICK_QC_ITEMS.forEach(group => {
+                const colCard = document.createElement('div');
+                colCard.className = 'bento-card p-2.5 flex flex-col justify-between gap-1.5';
+
+                const header = document.createElement('div');
+                header.className = 'font-bold text-[11px] uppercase tracking-wider text-orange-300 border-b border-slate-700 pb-1';
+                header.textContent = group.col;
+                colCard.appendChild(header);
+
+                const list = document.createElement('div');
+                list.className = 'flex-1 flex flex-col justify-between gap-1';
+
+                group.items.forEach(item => {
+                    const idx = idCounter++;
+                    const done = checkedBrickQC.has(idx);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `w-full text-left p-1.5 rounded-lg border transition-colors flex items-start gap-2 ${
+                        done
+                            ? 'bg-emerald-950/60 border-emerald-500/70 text-emerald-100'
+                            : 'bg-[#0f172a] border-slate-700/90 hover:border-orange-400 text-slate-100'
+                    }`;
+                    btn.innerHTML = `
+                        <span class="mt-0.5 w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 border ${
+                            done ? 'bg-emerald-500 border-emerald-300 text-slate-950' : 'border-slate-500 bg-slate-900'
+                        }">
+                            ${done ? '<i class="ph-bold ph-check text-[10px]"></i>' : ''}
+                        </span>
+                        <div class="min-w-0">
+                            <div class="font-bold text-[10.5px] leading-tight ${done ? 'line-through text-emerald-300' : 'text-white'}">${item.title}</div>
+                            <div class="text-[9.5px] leading-tight mt-0.5 ${done ? 'text-emerald-200/75' : 'text-slate-400'}">${item.desc}</div>
+                        </div>
+                    `;
+                    btn.addEventListener('click', () => {
+                        if (checkedBrickQC.has(idx)) checkedBrickQC.delete(idx);
+                        else checkedBrickQC.add(idx);
+                        renderBrickQCBoard();
+                    });
+                    list.appendChild(btn);
+                });
+
+                colCard.appendChild(list);
+                container.appendChild(colCard);
+            });
+
+            const total = checkedBrickQC.size;
+            document.getElementById('bw-tab-qc-count').textContent = `${total}/12`;
+            document.getElementById('bw-qc-status-text').textContent = `${total} / 12 Verified`;
+            document.getElementById('bw-qc-progress-bar').style.width = `${(total / 12) * 100}%`;
+            if (activeStructure === 'brickwall') {
+                document.getElementById('top-qc-badge').textContent = `${total}/12`;
+            }
+        }
+
+        // Switch Active Structure / Trade Module (01 Tiling, 02 Brickwall, or 03..06 Preview)
         function switchStructureModule(modKey) {
             activeStructure = modKey;
 
             document.querySelectorAll('.structure-tab').forEach(btn => {
-                const active = btn.dataset.structure === modKey;
-                if (btn.dataset.structure === 'tiling') {
+                const key = btn.dataset.structure;
+                const active = key === modKey;
+                if (key === 'tiling') {
                     btn.className = active
                         ? 'structure-tab px-2.5 py-1 rounded bg-teal-600 text-white border border-teal-400 font-bold text-[11px] flex items-center gap-1.5 transition-colors'
                         : 'structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-teal-950 text-teal-300 border border-teal-500/50 font-bold text-[11px] flex items-center gap-1.5 transition-colors';
+                } else if (key === 'brickwall') {
+                    btn.className = active
+                        ? 'structure-tab px-2.5 py-1 rounded bg-orange-600 text-white border border-orange-300 font-bold text-[11px] flex items-center gap-1.5 transition-colors'
+                        : 'structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-orange-950 text-orange-200 border border-orange-500/50 font-bold text-[11px] flex items-center gap-1.5 transition-colors';
                 } else {
                     btn.className = active
                         ? 'structure-tab px-2.5 py-1 rounded bg-amber-500 text-slate-950 border border-amber-300 font-bold text-[11px] flex items-center gap-1 transition-colors'
@@ -1534,21 +2433,68 @@
                 }
             });
 
+            // Toggle 3D Wall Mode: Standard Dollhouse Walls vs 3D Brickwall Cross-Section Cutaways!
+            const isBrickMode = modKey === 'brickwall';
+            if (dollhouseWallsGroup) dollhouseWallsGroup.visible = !isBrickMode;
+            if (brickwallShowcaseGroup) brickwallShowcaseGroup.visible = isBrickMode;
+
+            // Toggle Top Navigation Pills & Context Action Button
+            document.getElementById('tiling-nav-pills').classList.toggle('hidden', isBrickMode);
+            document.getElementById('tiling-nav-pills').classList.toggle('flex', !isBrickMode);
+            document.getElementById('brick-nav-pills').classList.toggle('hidden', !isBrickMode);
+            document.getElementById('brick-nav-pills').classList.toggle('flex', isBrickMode);
+            document.getElementById('btn-toggle-tent').classList.toggle('hidden', isBrickMode);
+            document.getElementById('btn-toggle-plaster-peel').classList.toggle('hidden', !isBrickMode);
+
+            // Update Status Bar & Hint
+            const statusDot = document.getElementById('status-dot');
+            const statusText = document.getElementById('status-text');
+            const subHint = document.getElementById('subbar-hint');
+            if (isBrickMode) {
+                statusDot.className = 'w-2 h-2 rounded-full bg-orange-400';
+                statusText.textContent = 'Click any 3D brick cutaway wall to zoom into layers • Drag to orbit • Scroll to zoom';
+                if (subHint) subHint.textContent = 'Click any 3D brick cross-section to zoom in & inspect';
+            } else {
+                statusDot.className = 'w-2 h-2 rounded-full bg-teal-400';
+                statusText.textContent = 'Click any floor to zoom in & inspect • Drag to orbit • Scroll to zoom';
+                if (subHint) subHint.textContent = 'Click any room to zoom in & open side spec';
+            }
+
             const tilingView = document.getElementById('tiling-module-view');
+            const brickView = document.getElementById('brickwall-module-view');
             const futureView = document.getElementById('future-module-view');
             const headerBadge = document.getElementById('header-active-mod-badge');
             const panelTitle = document.getElementById('panel-header-title');
 
             if (modKey === 'tiling') {
                 headerBadge.textContent = 'MOD 01: TILING';
+                headerBadge.className = 'text-[10px] font-mono-code font-bold px-1.5 py-0.2 rounded bg-teal-950 text-teal-200 border border-teal-500/60';
                 panelTitle.textContent = 'MODULE 01: TILING BASE SPEC (REV 1)';
+                panelTitle.className = 'font-bold text-xs text-teal-300 uppercase tracking-wider truncate';
+                brickView.classList.add('hidden');
                 futureView.classList.add('hidden');
                 tilingView.classList.remove('hidden');
+                document.getElementById('top-qc-badge').textContent = `${checkedQC.size}/12`;
+            } else if (modKey === 'brickwall') {
+                headerBadge.textContent = 'MOD 02: BRICKWALL';
+                headerBadge.className = 'text-[10px] font-mono-code font-bold px-1.5 py-0.2 rounded bg-orange-950 text-orange-200 border border-orange-500/60';
+                panelTitle.textContent = 'MODULE 02: BRICKWORK BASE SPEC (REV 1)';
+                panelTitle.className = 'font-bold text-xs text-orange-300 uppercase tracking-wider truncate';
+                tilingView.classList.add('hidden');
+                futureView.classList.add('hidden');
+                brickView.classList.remove('hidden');
+                document.getElementById('top-qc-badge').textContent = `${checkedBrickQC.size}/12`;
+                renderBrickSectionBento(selectedBrickSecId);
+                openFieldGuide(null, null, false);
+                flyToView(selectedBrickSecId || 'brickwall');
             } else {
                 const m = STRUCTURE_MODULES[modKey];
                 headerBadge.textContent = m.badge;
+                headerBadge.className = 'text-[10px] font-mono-code font-bold px-1.5 py-0.2 rounded bg-amber-950 text-amber-200 border border-amber-500/60';
                 panelTitle.textContent = m.title;
+                panelTitle.className = 'font-bold text-xs text-amber-300 uppercase tracking-wider truncate';
                 tilingView.classList.add('hidden');
+                brickView.classList.add('hidden');
                 futureView.classList.remove('hidden');
 
                 document.getElementById('future-module-content').innerHTML = `
@@ -1708,23 +2654,39 @@
             guideOpen = false;
             document.getElementById('field-guide-panel').classList.remove('panel-open');
             document.getElementById('btn-guide-label').textContent = 'PQU FIELD GUIDE';
-            if (zoomOut) flyToView('overview');
+            if (zoomOut) flyToView(activeStructure === 'brickwall' ? 'brickwall' : 'overview');
             renderRoomSpecBento(selectedRoomId);
         }
 
+        function openBrickCutawayGuide(secId) {
+            if (activeStructure !== 'brickwall') {
+                selectedBrickSecId = secId;
+                switchStructureModule('brickwall');
+            } else {
+                renderBrickSectionBento(secId);
+                flyToView(secId);
+            }
+            switchBrickTab('bw-cutaways');
+            guideOpen = true;
+            document.getElementById('hover-tooltip').classList.add('hidden');
+            document.getElementById('field-guide-panel').classList.add('panel-open');
+            document.getElementById('btn-guide-label').textContent = 'HIDE FIELD GUIDE';
+        }
+
         // ============================================================================
-        // 5. RAYCAST FLOOR HOVER HIGHLIGHT & INTERACTION LOOP
+        // 5. RAYCAST FLOOR / BRICKWALL CUTAWAY HOVER HIGHLIGHT & INTERACTION LOOP
         // ============================================================================
         const raycaster = new THREE.Raycaster();
         const mouseNDC = new THREE.Vector2();
         let downPos = { x: 0, y: 0 };
 
-        function raycastFloor(clientX, clientY) {
+        function raycastActiveTarget(clientX, clientY) {
             const rect = renderer.domElement.getBoundingClientRect();
             mouseNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
             mouseNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
             raycaster.setFromCamera(mouseNDC, camera);
-            const hits = raycaster.intersectObjects(floorHitMeshes, false);
+            const pool = activeStructure === 'brickwall' ? brickHitMeshes : floorHitMeshes;
+            const hits = raycaster.intersectObjects(pool, false);
             return hits.length > 0 ? hits[0].object : null;
         }
 
@@ -1734,17 +2696,49 @@
 
             if (!hitObj) {
                 hoveredRoomId = null;
+                hoveredBrickSecId = null;
                 canvas.style.cursor = 'grab';
                 tt.classList.add('hidden');
                 return;
             }
 
+            canvas.style.cursor = 'pointer';
+
+            // Brickwall 3D Cross-Section Tooltip
+            if (activeStructure === 'brickwall' && hitObj.userData.brickSecId) {
+                hoveredRoomId = null;
+                const secId = hitObj.userData.brickSecId;
+                const s = BRICK_SECTIONS[secId];
+                hoveredBrickSecId = secId;
+
+                tt.className = 'fixed z-30 pointer-events-none w-68 px-3 py-2.5 rounded-lg bg-[#0f172a] border-2 border-orange-400 text-slate-100 shadow-2xl';
+                document.getElementById('tt-zone').textContent = s.name.split(':')[0] + ' — ' + s.badge;
+                document.getElementById('tt-zone').className = 'font-bold text-xs text-orange-300 uppercase tracking-wide';
+                const badge = document.getElementById('tt-badge');
+                badge.textContent = '3D CUTAWAY';
+                badge.className = 'text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-orange-950 text-orange-300 border border-orange-500';
+
+                document.getElementById('tt-specs').innerHTML = `
+                    <div class="text-slate-200 font-semibold">${s.location}</div>
+                    <div class="text-orange-200/90 text-[11px] mt-0.5">${s.brickUnit}</div>
+                `;
+                document.getElementById('tt-cta-text').textContent = 'Click to zoom into 3D brick layers';
+
+                tt.style.left = `${Math.min(window.innerWidth - 280, clientX + 16)}px`;
+                tt.style.top = `${Math.max(92, clientY - 30)}px`;
+                tt.classList.remove('hidden');
+                return;
+            }
+
+            // Tiling Room Floor Tooltip
+            hoveredBrickSecId = null;
             const rId = hitObj.userData.roomId;
             const r = ROOM_DATA[rId];
             hoveredRoomId = rId;
-            canvas.style.cursor = 'pointer';
 
+            tt.className = 'fixed z-30 pointer-events-none w-64 px-3 py-2.5 rounded-lg bg-[#0f172a] border-2 border-teal-400 text-slate-100 shadow-2xl';
             document.getElementById('tt-zone').textContent = r.name;
+            document.getElementById('tt-zone').className = 'font-bold text-xs text-teal-300 uppercase tracking-wide';
             const badge = document.getElementById('tt-badge');
             badge.textContent = r.isTiled ? 'TILED ZONE' : 'TIMBER REF';
             badge.className = r.isTiled
@@ -1776,10 +2770,11 @@
 
             window.addEventListener('pointermove', (e) => {
                 if (e.target === canvas && e.buttons === 0) {
-                    const hit = raycastFloor(e.clientX, e.clientY);
+                    const hit = raycastActiveTarget(e.clientX, e.clientY);
                     updateTooltip(e.clientX, e.clientY, hit);
                 } else if (e.target !== canvas) {
                     hoveredRoomId = null;
+                    hoveredBrickSecId = null;
                     document.getElementById('hover-tooltip').classList.add('hidden');
                 }
             });
@@ -1787,16 +2782,20 @@
             canvas.addEventListener('pointerup', (e) => {
                 if (e.button !== 0) return;
                 if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) < 6) {
-                    const hit = raycastFloor(e.clientX, e.clientY);
+                    const hit = raycastActiveTarget(e.clientX, e.clientY);
                     if (hit) {
-                        openFieldGuide(hit.userData.roomId, 'tab-rooms', true);
+                        if (activeStructure === 'brickwall' && hit.userData.brickSecId) {
+                            openBrickCutawayGuide(hit.userData.brickSecId);
+                        } else if (hit.userData.roomId) {
+                            openFieldGuide(hit.userData.roomId, 'tab-rooms', true);
+                        }
                     }
                 }
             });
 
             window.addEventListener('resize', resizeHDVoxelBuffer);
 
-            // Top Header Quick Room Pills (Hover highlights 3D floor; Click zooms into room & opens side panel)
+            // Top Header Quick Room Pills (Tiling Mode)
             document.querySelectorAll('.room-nav-pill').forEach(pill => {
                 const rId = pill.dataset.roomPill;
                 pill.addEventListener('mouseenter', () => { pillHoveredRoomId = rId; });
@@ -1804,11 +2803,20 @@
                 pill.addEventListener('click', () => openFieldGuide(rId, 'tab-rooms', true));
             });
 
-            // Reset View & Panel Zoom Out Buttons
-            document.getElementById('btn-reset-view').addEventListener('click', () => flyToView('overview'));
-            document.getElementById('btn-panel-zoom-out').addEventListener('click', () => flyToView('overview'));
+            // Top Header Quick 3D Brickwall Cutaway Pills (Brickwall Mode)
+            document.querySelectorAll('.brick-nav-pill').forEach(pill => {
+                const secId = pill.dataset.brickPill;
+                pill.addEventListener('mouseenter', () => { pillHoveredBrickSecId = secId; });
+                pill.addEventListener('mouseleave', () => { pillHoveredBrickSecId = null; });
+                pill.addEventListener('click', () => openBrickCutawayGuide(secId));
+            });
 
-            // Structure / Trade Module Switcher Tabs (01 Tiling .. 06 Roof Truss)
+            // Reset View & Panel Zoom Out Buttons
+            const zoomOutHandler = () => flyToView(activeStructure === 'brickwall' ? 'brickwall' : 'overview');
+            document.getElementById('btn-reset-view').addEventListener('click', zoomOutHandler);
+            document.getElementById('btn-panel-zoom-out').addEventListener('click', zoomOutHandler);
+
+            // Structure / Trade Module Switcher Tabs (01 Tiling, 02 Brickwall .. 06 Roof Truss)
             document.querySelectorAll('.structure-tab').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const mod = btn.dataset.structure;
@@ -1821,13 +2829,23 @@
                 flyToView('overview');
             });
 
-            // Porch Shade Tent Toggle
+            // Porch Shade Tent Toggle (Tiling Mode)
             const btnTent = document.getElementById('btn-toggle-tent');
             btnTent.addEventListener('click', () => {
                 tentActive = !tentActive;
                 if (tentGroup) tentGroup.visible = tentActive;
                 btnTent.classList.toggle('border-sky-400', tentActive);
                 btnTent.classList.toggle('bg-sky-950', tentActive);
+            });
+
+            // Plaster Skin Peel Toggle (Brickwall Mode — strips back stepped render to expose 100% raw brick & wire mesh!)
+            const btnPeel = document.getElementById('btn-toggle-plaster-peel');
+            btnPeel.addEventListener('click', () => {
+                plasterSteppedVisible = !plasterSteppedVisible;
+                if (plasterPeelGroup) plasterPeelGroup.visible = plasterSteppedVisible;
+                document.getElementById('lbl-plaster-peel').textContent = plasterSteppedVisible
+                    ? 'Plaster Skin: Stepped'
+                    : 'Plaster Skin: Stripped';
             });
 
             // Open / Close Right Side Panel + ESC shortcut
@@ -1840,9 +2858,29 @@
                 if (e.key === 'Escape' && guideOpen) closeFieldGuide(false);
             });
 
-            // Field Guide 5 Tabs
+            // Tiling Field Guide 5 Tabs
             document.querySelectorAll('.guide-tab').forEach(tab => {
                 tab.addEventListener('click', () => switchGuideTab(tab.dataset.tab));
+            });
+
+            // Brickwall Field Guide 5 Tabs
+            document.querySelectorAll('.bw-tab').forEach(tab => {
+                tab.addEventListener('click', () => switchBrickTab(tab.dataset.bwTab));
+            });
+
+            // Brickwall Tab 1 Section Cutaway Selector Buttons (Zooms camera right into that 3D wall cutaway!)
+            document.querySelectorAll('.bw-sec-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const secId = btn.dataset.bwSec;
+                    renderBrickSectionBento(secId);
+                    flyToView(secId);
+                });
+            });
+
+            // Brickwall Tab 5 Reset QC
+            document.getElementById('btn-reset-bw-qc').addEventListener('click', () => {
+                checkedBrickQC.clear();
+                renderBrickQCBoard();
             });
 
             // Tab 1 Room Selector Buttons (Also zooms camera smoothly to selected room!)
@@ -1884,29 +2922,41 @@
             requestAnimationFrame(animateLoop);
             const t = clock.getElapsedTime();
 
+            // Smooth Viewport Projection Shift when Right Side Panel Opens/Closes
+            applySidePanelViewOffset(false);
+
             // Smooth Camera Lerp to Clicked Room or Overview
             if (camAnimActive) {
                 camera.position.lerp(camGoalPos, 0.11);
                 controls.target.lerp(camGoalTarget, 0.11);
-                if (camera.position.distanceTo(camGoalPos) < 0.04 && controls.target.distanceTo(camGoalTarget) < 0.04) {
+                if (camera.position.distanceTo(camGoalPos) < 0.03 && controls.target.distanceTo(camGoalTarget) < 0.03) {
                     camera.position.copy(camGoalPos);
                     controls.target.copy(camGoalTarget);
                     camAnimActive = false;
                 }
             }
-
-            // Keep 3D house centered cleanly in left viewport when right side panel slides open
-            applySidePanelViewOffset(false);
             controls.update();
 
-            // Faint Translucent Floor Highlight (~0.18 fill + crisp glowing perimeter line) — Works even while side panel is open!
-            const activeHover = pillHoveredRoomId || hoveredRoomId;
+            // Faint Translucent Floor Highlight (~0.18 fill + crisp glowing perimeter line) — Active in Tiling Mode
+            const activeHover = (activeStructure === 'tiling') ? (pillHoveredRoomId || hoveredRoomId) : null;
             Object.keys(highlightOverlays).forEach(id => {
                 const ov = highlightOverlays[id];
                 const isSelectedZoom = (guideOpen && activeStructure === 'tiling' && selectedRoomId === id && !activeHover);
                 const on = (activeHover === id) || isSelectedZoom;
                 const targetFill = (activeHover === id) ? (ov.isTiled ? 0.20 : 0.15) : (isSelectedZoom ? 0.08 : 0.0);
                 const targetEdge = on ? 0.92 : 0.0;
+                ov.fillMat.opacity += (targetFill - ov.fillMat.opacity) * 0.22;
+                ov.edgeMat.opacity += (targetEdge - ov.edgeMat.opacity) * 0.22;
+            });
+
+            // Faint Translucent 3D Wall Cutaway Highlight — Active in Brickwall Mode
+            const activeBrickHover = (activeStructure === 'brickwall') ? (pillHoveredBrickSecId || hoveredBrickSecId) : null;
+            Object.keys(brickHighlightOverlays).forEach(secId => {
+                const ov = brickHighlightOverlays[secId];
+                const isSelectedSec = (activeStructure === 'brickwall' && selectedBrickSecId === secId && !activeBrickHover);
+                const on = (activeBrickHover === secId) || isSelectedSec;
+                const targetFill = (activeBrickHover === secId) ? 0.16 : (isSelectedSec ? 0.05 : 0.0);
+                const targetEdge = on ? 0.88 : 0.0;
                 ov.fillMat.opacity += (targetFill - ov.fillMat.opacity) * 0.22;
                 ov.edgeMat.opacity += (targetEdge - ov.edgeMat.opacity) * 0.22;
             });
@@ -1936,6 +2986,8 @@
             renderSurfaceInspector('POL');
             renderTrowelSelector('300x600');
             renderQCBoard();
+            renderBrickSectionBento('dpc_ties');
+            renderBrickQCBoard();
             bindUIEvents();
             animateLoop();
         };
