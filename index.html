@@ -1361,6 +1361,8 @@
         let pillHoveredRoomId = null;
         let hoveredBrickSecId = null;
         let pillHoveredBrickSecId = null;
+        let hoveredBrickItem = null;
+        const brickItemRegistry = [];
         let selectedBrickSecId = 'dpc_ties';
         const checkedBrickQC = new Set();
         let guideOpen = false;
@@ -1675,13 +1677,68 @@
             brickHighlightOverlays[secId] = { fillMat, edgeMat };
         }
 
+        // Registers an individual 3D brickwall component so hovering lights it up brightly & shows its name
+        function registerBrickItem(mesh, key, name, badge, detail, secId, glowHex = 0xfef08a, pad = 0.025) {
+            if (!mesh || !mesh.geometry) return;
+            mesh.userData.brickItemKey = key;
+            brickHitMeshes.push(mesh);
+
+            const mat = mesh.material;
+            const origEmissive = (mat && mat.emissive) ? mat.emissive.clone() : new THREE.Color(0x000000);
+            const origEmissiveIntensity = (mat && typeof mat.emissiveIntensity === 'number') ? mat.emissiveIntensity : 0;
+
+            if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+            const bb = mesh.geometry.boundingBox;
+            const sx = (bb.max.x - bb.min.x) + pad * 2;
+            const sy = (bb.max.y - bb.min.y) + pad * 2;
+            const sz = (bb.max.z - bb.min.z) + pad * 2;
+
+            const hlGroup = new THREE.Group();
+            hlGroup.position.copy(mesh.position);
+            hlGroup.rotation.copy(mesh.rotation);
+
+            const fillMat = new THREE.MeshBasicMaterial({
+                color: glowHex,
+                transparent: true,
+                opacity: 0.0,
+                depthWrite: false
+            });
+            const fillMesh = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), fillMat);
+            hlGroup.add(fillMesh);
+
+            const edgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(sx + 0.012, sy + 0.012, sz + 0.012));
+            const edgeMat = new THREE.LineBasicMaterial({
+                color: glowHex,
+                transparent: true,
+                opacity: 0.0
+            });
+            const edgeLine = new THREE.LineSegments(edgeGeo, edgeMat);
+            hlGroup.add(edgeLine);
+
+            brickwallShowcaseGroup.add(hlGroup);
+
+            brickItemRegistry.push({
+                key,
+                name,
+                badge,
+                detail,
+                secId,
+                mat,
+                origEmissive,
+                origEmissiveIntensity,
+                glowColor: new THREE.Color(glowHex),
+                fillMat,
+                edgeMat
+            });
+        }
+
         // Helper to lay true individual 3D Stretcher-Bond Voxel Bricks with visible 10mm mortar bed & head joints
         function addIndividualBrickCourses(targetGroup, opts) {
             const {
                 startX, startZ, axis = 'x', length = 2.0, courses = 12, baseY = 0.12,
                 brickL = 0.25, brickH = 0.082, brickB = 0.14, joint = 0.014,
                 palette = [0xc2410c, 0xb45309, 0x9a3412], mortarColor = 0x94a3b8,
-                stepCutaway = false
+                stepCutaway = false, itemInfo = null
             } = opts;
 
             const pitch = brickL + joint;
@@ -1696,9 +1753,13 @@
 
                 // Continuous 10mm Horizontal Mortar Bed underneath course
                 if (axis === 'x') {
-                    targetGroup.add(box(activeLen, joint, brickB - 0.015, mortarColor, startX + activeLen / 2, cy - (brickH + joint) / 2, startZ));
+                    const bedM = box(activeLen, joint, brickB - 0.015, mortarColor, startX + activeLen / 2, cy - (brickH + joint) / 2, startZ);
+                    targetGroup.add(bedM);
+                    if (itemInfo) registerBrickItem(bedM, itemInfo.key + '_mortar', 'Mortar Joint (10mm Bed)', '1:4 OPC MORTAR', 'Full 10mm mortar bed & perpend joints with zero daylight voids.', itemInfo.secId, 0xfef08a, 0.015);
                 } else {
-                    targetGroup.add(box(brickB - 0.015, joint, activeLen, mortarColor, startX, cy - (brickH + joint) / 2, startZ + activeLen / 2));
+                    const bedM = box(brickB - 0.015, joint, activeLen, mortarColor, startX, cy - (brickH + joint) / 2, startZ + activeLen / 2);
+                    targetGroup.add(bedM);
+                    if (itemInfo) registerBrickItem(bedM, itemInfo.key + '_mortar', 'Mortar Joint (10mm Bed)', '1:4 OPC MORTAR', 'Full 10mm mortar bed & perpend joints with zero daylight voids.', itemInfo.secId, 0xfef08a, 0.015);
                 }
 
                 // Staggered Stretcher Bond with Half-Bat Closure at alternating courses
@@ -1713,13 +1774,17 @@
 
                     const col = palette[(c * 3 + idx) % palette.length];
                     if (axis === 'x') {
-                        targetGroup.add(box(actualL, brickH, brickB, col, startX + cursor + actualL / 2, cy, startZ));
+                        const brM = box(actualL, brickH, brickB, col, startX + cursor + actualL / 2, cy, startZ);
+                        targetGroup.add(brM);
+                        if (itemInfo) registerBrickItem(brM, itemInfo.key, itemInfo.name, itemInfo.badge, itemInfo.detail, itemInfo.secId, itemInfo.glowHex || 0xfdba74, 0.018);
                         // 10mm Vertical Perpend Head Joint
                         if (cursor + actualL + joint <= activeLen + 0.005) {
                             targetGroup.add(box(joint, brickH, brickB - 0.015, mortarColor, startX + cursor + actualL + joint / 2, cy, startZ));
                         }
                     } else {
-                        targetGroup.add(box(brickB, brickH, actualL, col, startX, cy, startZ + cursor + actualL / 2));
+                        const brM = box(brickB, brickH, actualL, col, startX, cy, startZ + cursor + actualL / 2);
+                        targetGroup.add(brM);
+                        if (itemInfo) registerBrickItem(brM, itemInfo.key, itemInfo.name, itemInfo.badge, itemInfo.detail, itemInfo.secId, itemInfo.glowHex || 0xfdba74, 0.018);
                         if (cursor + actualL + joint <= activeLen + 0.005) {
                             targetGroup.add(box(brickB - 0.015, brickH, joint, mortarColor, startX, cy, startZ + cursor + actualL + joint / 2));
                         }
@@ -1770,14 +1835,18 @@
             // Location: Rear Living/Dining Wall X [0.35 to 5.6], Z = -5.2
             // ========================================================================
             // 1. Sliced RC Structural Column at X = 0.55, Z = -5.2 (Cutaway reveals internal rebar cage!)
-            g.add(box(0.38, 2.35, 0.32, 0x64748b, 0.55, 1.22, -5.2));
+            const rcColA = box(0.38, 2.35, 0.32, 0x64748b, 0.55, 1.22, -5.2);
+            g.add(rcColA);
+            registerBrickItem(rcColA, 'rc_col_a', 'RC Column (Sliced Cutaway)', 'STRUCTURAL RC', 'Reinforced concrete column restraining brick wall end with starter/tie anchors.', 'dpc_ties', 0xe2e8f0, 0.02);
             g.add(box(0.22, 1.65, 0.10, 0x334155, 0.58, 1.18, -5.03)); // Cutaway pocket revealing column rebar
             [0.50, 0.66].forEach(rx => {
                 g.add(box(0.025, 2.15, 0.025, 0xcbd5e1, rx, 1.20, -5.02));
             });
 
             // 2. Ground Beam / RC Plinth Kerb beneath Course 1
-            g.add(box(4.75, 0.14, 0.24, 0x475569, 3.12, 0.12, -5.2));
+            const plinthA = box(4.75, 0.14, 0.24, 0x475569, 3.12, 0.12, -5.2);
+            g.add(plinthA);
+            registerBrickItem(plinthA, 'plinth_a', 'Ground Beam / RC Plinth', 'FOUNDATION BASE', 'Level, swept & pre-wet supporting base below Course C1 and DPC.', 'dpc_ties', 0x93c5fd, 0.02);
 
             // 3. Individual Stepped 3D Clay Brick Courses (16 courses, stepped cutaway from right to left!)
             const cPitch = 0.096; // 0.082 brick + 0.014 mortar
@@ -1785,54 +1854,85 @@
             addIndividualBrickCourses(g, {
                 startX: 0.74, startZ: -5.2, axis: 'x', length: 4.55, courses: 17,
                 baseY: cBaseY, brickL: 0.26, brickH: 0.082, brickB: 0.16, joint: 0.014,
-                palette: [0xc2410c, 0xb45309, 0x9a3412], stepCutaway: true
+                palette: [0xc2410c, 0xb45309, 0x9a3412], stepCutaway: true,
+                itemInfo: {
+                    key: 'clay_brick_a',
+                    name: 'Clay Brick (215×96×65mm)',
+                    badge: '>25 N/mm² CLAY',
+                    detail: 'Stretcher-bond fired clay brick (~60 pcs/m², <13.5% water abs) stepped to show inner layers.',
+                    secId: 'dpc_ties',
+                    glowHex: 0xfdba74
+                }
             });
 
             // 4. BS 743 Hessian Lead-Foil DPC Sheet above Course 1 (≥150mm above external ground, protruding slightly with yellow lap edge!)
             const dpcY = cBaseY + cPitch;
-            g.add(box(4.62, 0.022, 0.21, 0x090d16, 3.05, dpcY, -5.2));
+            const dpcSheet = box(4.62, 0.022, 0.21, 0x090d16, 3.05, dpcY, -5.2);
+            g.add(dpcSheet);
+            registerBrickItem(dpcSheet, 'dpc_sheet', 'DPC — Damp Proof Course', 'BS 743 TYPE 5D', 'Hessian lead-foil DPC (≥4.34 kg/m²) on 20mm (1:1) mortar above C1, ≥150mm above ground.', 'dpc_ties', 0xfacc15, 0.03);
             // Highlighted 225mm DPC Lap Splice Demo Pad in bright yellow/black hazard trim
-            g.add(box(0.45, 0.032, 0.23, 0xfacc15, 4.35, dpcY + 0.004, -5.19));
+            const dpcLap = box(0.45, 0.032, 0.23, 0xfacc15, 4.35, dpcY + 0.004, -5.19);
+            g.add(dpcLap);
             g.add(box(0.41, 0.036, 0.21, 0x0f172a, 4.35, dpcY + 0.006, -5.19));
+            registerBrickItem(dpcLap, 'dpc_lap', 'DPC Joint Lap (≥225mm)', 'MIN 225mm LAP', 'DPC joint lap ≥225mm (corner lap ≥112mm) with zero bridging or mortar voids.', 'dpc_ties', 0xfef08a, 0.03);
 
             // 5. 62mm Wide 22-Gauge Exmet Expanded Metal Strips protruding out of every 4th Course! (Courses 4, 8, 12, 16)
-            [4, 8, 12, 16].forEach(cIdx => {
+            [4, 8, 12, 16].forEach((cIdx, i) => {
                 const ey = cBaseY + cIdx * cPitch;
                 const stripLen = Math.max(1.3, 4.85 - Math.max(0, cIdx - 2) * 0.14);
-                g.add(box(stripLen, 0.016, 0.11, 0xffffff, 0.74 + stripLen / 2, ey, -5.16, {
+                const exmetM = box(stripLen, 0.016, 0.11, 0xffffff, 0.74 + stripLen / 2, ey, -5.16, {
                     map: exmetTex,
                     emissive: 0x0891b2,
                     emissiveIntensity: 0.35
-                }));
+                });
+                g.add(exmetM);
+                registerBrickItem(exmetM, `exmet_${i}`, 'Exmet (Bed-Joint Mesh)', '62mm • MIN 22G', 'Galvanised expanded metal (min 22G / 0.71mm) every 4th course (~300mm) in 112mm walls; 150mm lap.', 'dpc_ties', 0x22d3ee, 0.035);
             });
 
             // 6. Ø6mm × 300mm Double-Hooked Mild Steel Bonding Ties at every 6th Course (450mm c/c: Courses 6 & 12)
-            [6, 12].forEach(cIdx => {
+            [6, 12].forEach((cIdx, i) => {
                 const ty = cBaseY + cIdx * cPitch + 0.005;
-                // Horizontal 300mm tie bar from inside RC column cage into brick bed joint (shifted slightly forward for crystal-clear 3D visibility)
-                g.add(box(0.68, 0.024, 0.024, 0xfbbf24, 0.88, ty, -5.06, { emissive: 0xd97706, emissiveIntensity: 0.4 }));
-                // Left hook anchored inside RC column + Right hook turned into brick course
-                g.add(box(0.024, 0.09, 0.024, 0xfbbf24, 0.55, ty + 0.035, -5.06));
-                g.add(box(0.024, 0.09, 0.024, 0xfbbf24, 1.21, ty + 0.035, -5.06));
+                const tieGroup = new THREE.Group();
+                const barM = box(0.68, 0.024, 0.024, 0xfbbf24, 0.88, ty, -5.06, { emissive: 0xd97706, emissiveIntensity: 0.4 });
+                const hookL = box(0.024, 0.09, 0.024, 0xfbbf24, 0.55, ty + 0.035, -5.06);
+                const hookR = box(0.024, 0.09, 0.024, 0xfbbf24, 1.21, ty + 0.035, -5.06);
+                tieGroup.add(barM, hookL, hookR);
+                g.add(tieGroup);
+
+                // Register each part under shared key 'bonding_tie' so hovering any part highlights the whole tie!
+                [barM, hookL, hookR].forEach(part => {
+                    registerBrickItem(part, `bonding_tie_${i}`, 'Bonding Ties (RC Column)', 'Ø6×300mm • 450c/c', 'Ø6mm × 300mm double-hooked mild steel every 6th course (450mm c/c) cast into RC column.', 'dpc_ties', 0xfbbf24, 0.03);
+                });
             });
 
             // 7. Stepped Plaster Skin + Plaster Wire Mesh at RC Column / Brick Junction + 3 Red Level Pegs (≤1.2m apart)
-            g.add(box(0.32, 1.85, 0.015, 0xffffff, 0.74, 1.15, -5.09, {
+            const wireMeshM = box(0.32, 1.85, 0.015, 0xffffff, 0.74, 1.15, -5.09, {
                 map: wireMeshTex,
                 transparent: true,
                 opacity: 0.9
-            }));
-            // 3 Red-Painted Plaster Level Pegs (≤1.2m spacing, protruding & visible!)
-            [[1.55, 0.55], [2.75, 0.55], [3.95, 0.55], [1.55, 1.55], [2.75, 1.55]].forEach(([px, py]) => {
-                g.add(box(0.09, 0.07, 0.05, 0x94a3b8, px, py, -5.09)); // Mortar gob
-                g.add(box(0.05, 0.05, 0.065, 0xef4444, px, py, -5.075, { emissive: 0xdc2626, emissiveIntensity: 0.55 })); // Red spray-painted peg!
             });
+            g.add(wireMeshM);
+            registerBrickItem(wireMeshM, 'plaster_mesh_a', 'Plaster Wire Mesh', 'RC/BRICK JUNCTION', 'Pressed into wet render base coat across RC/brick joint (never nailed dry; does not replace Exmet).', 'dpc_ties', 0xc084fc, 0.025);
+
+            // 3 Red-Painted Plaster Level Pegs (≤1.2m spacing, protruding & visible!)
+            [[1.55, 0.55], [2.75, 0.55], [3.95, 0.55], [1.55, 1.55], [2.75, 1.55]].forEach(([px, py], i) => {
+                g.add(box(0.09, 0.07, 0.05, 0x94a3b8, px, py, -5.09)); // Mortar gob
+                const pegM = box(0.05, 0.05, 0.065, 0xef4444, px, py, -5.075, { emissive: 0xdc2626, emissiveIntensity: 0.55 });
+                g.add(pegM);
+                registerBrickItem(pegM, `level_peg_${i}`, 'Red Level Peg', 'MAX 1.2m SPACING', 'Min 3 red-sprayed level pegs per wall at ≤1.2m spacing; remains visible after plastering.', 'dpc_ties', 0xf87171, 0.03);
+            });
+
             // Toggleable Stepped Plaster Render Layers (Peelable via Top Bar button!)
-            plasterPeelGroup.add(box(1.45, 1.95, 0.025, 0xcbd5e1, 1.48, 1.17, -5.08)); // Grey base render coat
-            plasterPeelGroup.add(box(0.95, 1.95, 0.032, 0xf1f5f9, 1.22, 1.17, -5.07)); // Smooth finish skim/plaster coat
+            const basePlasterM = box(1.45, 1.95, 0.025, 0xcbd5e1, 1.48, 1.17, -5.08);
+            const finishPlasterM = box(0.95, 1.95, 0.032, 0xf1f5f9, 1.22, 1.17, -5.07);
+            plasterPeelGroup.add(basePlasterM, finishPlasterM);
+            registerBrickItem(basePlasterM, 'plaster_base_a', 'Plaster Base Render Coat', 'STEPPED RENDER', 'Cement-sand render coat applied over clean, pre-wet brickwork & embedded wire mesh.', 'dpc_ties', 0xe2e8f0, 0.02);
+            registerBrickItem(finishPlasterM, 'plaster_fin_a', 'Plaster Finish Coat', 'SURFACE FINISH', 'Smooth stepped finish plaster layer shown in cutaway for layer inspection.', 'dpc_ties', 0xffffff, 0.02);
 
             // Right-end RC Column at X = 5.55
-            g.add(box(0.34, 2.35, 0.30, 0x64748b, 5.55, 1.22, -5.2));
+            const rcColRight = box(0.34, 2.35, 0.30, 0x64748b, 5.55, 1.22, -5.2);
+            g.add(rcColRight);
+            registerBrickItem(rcColRight, 'rc_col_r', 'RC Column Restraint', 'STRUCTURAL RC', 'End RC column anchoring horizontal wall restraint and tie alignment.', 'dpc_ties', 0xe2e8f0, 0.02);
             registerBrickSectionHitbox('dpc_ties', 5.3, 2.35, 0.55, 3.05, 1.20, -5.15);
 
             // ========================================================================
@@ -1840,38 +1940,74 @@
             // Location: Bathroom Corner X [-6.6 to -3.8], Z [-5.2 to -1.0]
             // ========================================================================
             // 1. Mass Concrete Upstand Kerb (Pg 47: mandatory under wet toilet walls so porous brick doesn't absorb water!)
-            g.add(box(2.85, 0.26, 0.22, 0x38bdf8, -5.2, 0.18, -5.2, { roughness: 0.6 }));
-            g.add(box(0.22, 0.26, 4.2, 0x38bdf8, -6.6, 0.18, -3.1, { roughness: 0.6 }));
-            g.add(box(0.20, 0.26, 4.2, 0x38bdf8, -3.8, 0.18, -3.1, { roughness: 0.6 }));
+            const kerbRear = box(2.85, 0.26, 0.22, 0x38bdf8, -5.2, 0.18, -5.2, { roughness: 0.6 });
+            const kerbLeft = box(0.22, 0.26, 4.2, 0x38bdf8, -6.6, 0.18, -3.1, { roughness: 0.6 });
+            const kerbRight = box(0.20, 0.26, 4.2, 0x38bdf8, -3.8, 0.18, -3.1, { roughness: 0.6 });
+            g.add(kerbRear, kerbLeft, kerbRight);
+            [kerbRear, kerbLeft, kerbRight].forEach(km => {
+                registerBrickItem(km, 'mass_concrete_kerb', 'Mass Concrete Kerb', 'WET AREA MANDATORY', 'Cast in-situ mass concrete base under wet bathroom/exposed walls so porous brick cannot wick water.', 'wet_kerb', 0x7dd3fc, 0.025);
+            });
 
             // 2. Exterior Clay Brick Courses above Mass Concrete Kerb (Rear & Left Toilet Wall)
             addIndividualBrickCourses(g, {
                 startX: -6.5, startZ: -5.2, axis: 'x', length: 2.6, courses: 14,
                 baseY: 0.32, brickL: 0.25, brickH: 0.08, brickB: 0.15, joint: 0.014,
-                palette: [0xc2410c, 0x9a3412, 0xb45309], stepCutaway: false
+                palette: [0xc2410c, 0x9a3412, 0xb45309], stepCutaway: false,
+                itemInfo: {
+                    key: 'wet_clay_brick',
+                    name: 'Clay Brick (>25 N/mm²)',
+                    badge: 'EXT / WET WALL',
+                    detail: 'High-strength clay brick laid above mass concrete wet kerb with full 10mm mortar joints.',
+                    secId: 'wet_kerb',
+                    glowHex: 0xfdba74
+                }
             });
             addIndividualBrickCourses(g, {
                 startX: -6.6, startZ: -5.1, axis: 'z', length: 3.9, courses: 13,
                 baseY: 0.32, brickL: 0.25, brickH: 0.08, brickB: 0.15, joint: 0.014,
-                palette: [0xc2410c, 0xb45309, 0x9a3412], stepCutaway: true
+                palette: [0xc2410c, 0xb45309, 0x9a3412], stepCutaway: true,
+                itemInfo: {
+                    key: 'wet_clay_brick_z',
+                    name: 'Stepped Clay Brick Courses',
+                    badge: 'MAX 1.5m / DAY',
+                    detail: 'Staggered stretcher courses built ≤1.5m per day so base mortar cures without sagging.',
+                    secId: 'wet_kerb',
+                    glowHex: 0xfdba74
+                }
             });
 
             // 3. Interlocked Mixed Clay-to-Cement-Sand Partition Wall along X = -3.8 (Toilet | Kitchen wall, Pg 56 concurrent interlock!)
             addIndividualBrickCourses(g, {
                 startX: -3.8, startZ: -5.05, axis: 'z', length: 3.85, courses: 11,
                 baseY: 0.32, brickL: 0.25, brickH: 0.08, brickB: 0.13, joint: 0.014,
-                palette: [0x94a3b8, 0x64748b, 0xcbd5e1], mortarColor: 0x475569, stepCutaway: true
+                palette: [0x94a3b8, 0x64748b, 0xcbd5e1], mortarColor: 0x475569, stepCutaway: true,
+                itemInfo: {
+                    key: 'cement_sand_brick',
+                    name: 'Cement-Sand Brick (≥7 N/mm²)',
+                    badge: 'PARTITION UNIT',
+                    detail: 'Cement-sand partition brick (≥7 N/mm²) built concurrently & interlocked with clay brickwork.',
+                    secId: 'wet_kerb',
+                    glowHex: 0xe2e8f0
+                }
             });
             // Visible Interlocking Red Clay Toothing Bricks tying into the Grey Cement-Sand Partition at T-Junction!
             for (let c = 0; c < 11; c += 2) {
-                g.add(box(0.15, 0.08, 0.24, 0xc2410c, -3.8, 0.36 + c * 0.094, -5.02));
+                const toothM = box(0.15, 0.08, 0.24, 0xc2410c, -3.8, 0.36 + c * 0.094, -5.02);
+                g.add(toothM);
+                registerBrickItem(toothM, `corner_toothing_${c}`, 'Corner / Junction Toothing', 'INTERLOCKED BOND', 'Interlocked brickwork across corners & mixed clay/cement-sand junctions to prevent cracking.', 'wet_kerb', 0xfb923c, 0.025);
             }
 
             // 4. 1m Offset Red/Blue Setting-Out Control Line on Floor + Taut Orange Carpenter Twine & Plumb Bob!
-            g.add(box(0.035, 0.012, 3.6, 0xef4444, -4.8, 0.065, -3.1, { basic: true })); // 1m offset red laser/chalk control line
-            g.add(box(0.015, 0.015, 3.9, 0xf97316, -3.69, 0.98, -3.1, { basic: true })); // Taut horizontal carpenter twine
-            g.add(box(0.012, 1.25, 0.012, 0xfef08a, -3.68, 0.95, -1.35, { basic: true })); // Vertical plumb line
-            g.add(box(0.06, 0.09, 0.06, 0xfacc15, -3.68, 0.30, -1.35)); // Brass plumb bob weight
+            const offsetLineM = box(0.035, 0.012, 3.6, 0xef4444, -4.8, 0.065, -3.1, { basic: true });
+            const twineM = box(0.015, 0.015, 3.9, 0xf97316, -3.69, 0.98, -3.1, { basic: true });
+            const plumbLineM = box(0.012, 1.25, 0.012, 0xfef08a, -3.68, 0.95, -1.35, { basic: true });
+            const plumbBobM = box(0.06, 0.09, 0.06, 0xfacc15, -3.68, 0.30, -1.35);
+            g.add(offsetLineM, twineM, plumbLineM, plumbBobM);
+            registerBrickItem(offsetLineM, 'offset_line', '1m Offset Control Line', 'STEP 1 SETTING OUT', '1m offset line from grid/control line controls wall position & opening alignment.', 'wet_kerb', 0xf87171, 0.04);
+            registerBrickItem(twineM, 'carpenter_twine', 'Carpenter Twine (Horizontal)', 'STEP 2 ALIGNMENT', 'Taut horizontal carpenter twine keeps brick courses straight & level.', 'wet_kerb', 0xfb923c, 0.04);
+            [plumbLineM, plumbBobM].forEach(pm => {
+                registerBrickItem(pm, 'plumb_line', 'Plumb Line & Bob (Vertical)', 'STEP 2 VERTICALITY', 'Vertical plumb line checks wall verticality each course to prevent leaning.', 'wet_kerb', 0xfef08a, 0.035);
+            });
 
             registerBrickSectionHitbox('wet_kerb', 3.1, 2.0, 4.3, -5.2, 1.05, -3.1);
 
@@ -1880,54 +2016,100 @@
             // Location: Rear Kitchen Opening Wall X [-3.8 to +0.35], Z = -5.2
             // ========================================================================
             // 1. Vertical Cast-in-Situ RC Stiffener Column at X = -3.78, Z = -5.2 (Span > 3m / Junction stiffener with 4th-course dowels!)
-            g.add(box(0.24, 2.35, 0.24, 0x10b981, -3.75, 1.22, -5.2));
-            [4, 8, 12].forEach(cIdx => {
-                g.add(box(0.42, 0.022, 0.022, 0xfbbf24, -3.50, 0.19 + cIdx * 0.094, -5.08)); // Dowel bars every 4th course!
+            const stiffenerM = box(0.24, 2.35, 0.24, 0x10b981, -3.75, 1.22, -5.2);
+            g.add(stiffenerM);
+            registerBrickItem(stiffenerM, 'vert_stiffener', 'Vertical Stiffener (Span >3m)', 'RESTRAINT & DOWELS', 'Vertical stiffener for spans >3.0m (≤3m c/c perimeter), corners & jambs with 4th-course dowels.', 'lintel_stiff', 0x34d399, 0.025);
+            [4, 8, 12].forEach((cIdx, i) => {
+                const dowelM = box(0.42, 0.022, 0.022, 0xfbbf24, -3.50, 0.19 + cIdx * 0.094, -5.08);
+                g.add(dowelM);
+                registerBrickItem(dowelM, `stiff_dowel_${i}`, 'Stiffener Dowel Bar', 'EVERY 4TH COURSE', 'Dowel bar at every 4th course bonds brick wall cleanly to vertical stiffener.', 'lintel_stiff', 0xfbbf24, 0.03);
             });
 
             // 2. Left & Right Brick Jamb Piers + Sill Brickwork under Window Opening (Window clear span X [-2.75 to -1.15])
             addIndividualBrickCourses(g, {
                 startX: -3.62, startZ: -5.2, axis: 'x', length: 0.86, courses: 16,
                 baseY: 0.19, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
-                palette: [0xc2410c, 0xb45309, 0x9a3412]
+                palette: [0xc2410c, 0xb45309, 0x9a3412],
+                itemInfo: {
+                    key: 'jamb_brick_l',
+                    name: 'Brick Jamb Pier (Left)',
+                    badge: 'LINTEL BEARING',
+                    detail: 'Solid brick jamb supporting ≥150mm end bearing of RC lintel on full mortar bed.',
+                    secId: 'lintel_stiff',
+                    glowHex: 0xfdba74
+                }
             });
             addIndividualBrickCourses(g, {
                 startX: -1.15, startZ: -5.2, axis: 'x', length: 1.52, courses: 16,
                 baseY: 0.19, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
-                palette: [0xc2410c, 0xb45309, 0x9a3412]
+                palette: [0xc2410c, 0xb45309, 0x9a3412],
+                itemInfo: {
+                    key: 'jamb_brick_r',
+                    name: 'Brick Jamb Pier (Right)',
+                    badge: 'LINTEL BEARING',
+                    detail: 'Solid brick jamb supporting ≥150mm end bearing of RC lintel on full mortar bed.',
+                    secId: 'lintel_stiff',
+                    glowHex: 0xfdba74
+                }
             });
             // Brickwork below window sill (9 courses)
             addIndividualBrickCourses(g, {
                 startX: -2.75, startZ: -5.2, axis: 'x', length: 1.60, courses: 9,
                 baseY: 0.19, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
-                palette: [0xb45309, 0x9a3412, 0xc2410c]
+                palette: [0xb45309, 0x9a3412, 0xc2410c],
+                itemInfo: {
+                    key: 'sill_brick',
+                    name: 'Window Sill Masonry',
+                    badge: 'FULL MORTAR BED',
+                    detail: 'Full 10mm mortar joints below window frame to prevent cracking & moisture entry.',
+                    secId: 'lintel_stiff',
+                    glowHex: 0xfdba74
+                }
             });
 
             // 3. Window Subframe + Highlighted ≥12mm Mortar-Packed Subframe Gap (Cyan/Sky border!)
-            g.add(box(1.60, 0.035, 0.17, 0x38bdf8, -1.95, 1.05, -5.2, { emissive: 0x0284c7, emissiveIntensity: 0.45 })); // 12mm packed mortar bed
-            g.add(box(1.54, 0.66, 0.08, 0x1e293b, -1.95, 1.40, -5.2)); // Aluminium subframe
+            const winGapMortar = box(1.60, 0.035, 0.17, 0x38bdf8, -1.95, 1.05, -5.2, { emissive: 0x0284c7, emissiveIntensity: 0.45 });
+            const winFrame = box(1.54, 0.66, 0.08, 0x1e293b, -1.95, 1.40, -5.2);
+            g.add(winGapMortar, winFrame);
             g.add(box(1.42, 0.56, 0.03, 0x7dd3fc, -1.95, 1.40, -5.2, { transparent: true, opacity: 0.35, noShadow: true }));
+            registerBrickItem(winGapMortar, 'win_subframe_gap', 'Window Subframe Gap (≥12mm)', 'MORTAR PACKED', 'Minimum 12mm gap between brickwork & window subframe packed full with cement mortar.', 'lintel_stiff', 0x7dd3fc, 0.03);
+            registerBrickItem(winFrame, 'win_frame', 'Window Opening & Frame', 'OPENING DETAIL', 'Window frame set with ≥12mm mortar-filled perimeter gap and ≥150mm chase clearance.', 'lintel_stiff', 0x94a3b8, 0.02);
 
             // 4. RC Lintel Beam over Window with Glowing Green ≥150mm End-Bearing Pads on Both Brick Jambs!
-            // Clear opening = 1.60m [-2.75 to -1.15]; Lintel spans [-3.08 to -0.82] (330mm extra = scaled ≥150mm bearing each side!)
-            g.add(box(2.26, 0.18, 0.19, 0x94a3b8, -1.95, 1.82, -5.2));
+            const lintelBeamM = box(2.26, 0.18, 0.19, 0x94a3b8, -1.95, 1.82, -5.2);
+            g.add(lintelBeamM);
+            registerBrickItem(lintelBeamM, 'rc_lintel_beam', 'RC Lintel Beam', 'OVER OPENING • ~24h CURE', 'Reinforced concrete lintel spanning opening; cure ~24h before loading & wrap steel lintels in mesh.', 'lintel_stiff', 0x6ee7b7, 0.025);
             // Cutaway pocket on RC lintel exposing internal steel rebar & stirrups
             g.add(box(0.65, 0.11, 0.06, 0x334155, -1.95, 1.82, -5.09));
-            g.add(box(0.62, 0.02, 0.02, 0xfbbf24, -1.95, 1.85, -5.08));
-            g.add(box(0.62, 0.02, 0.02, 0xfbbf24, -1.95, 1.79, -5.08));
+            const rebarTop = box(0.62, 0.02, 0.02, 0xfbbf24, -1.95, 1.85, -5.08);
+            const rebarBot = box(0.62, 0.02, 0.02, 0xfbbf24, -1.95, 1.79, -5.08);
+            g.add(rebarTop, rebarBot);
+            [rebarTop, rebarBot].forEach(rm => {
+                registerBrickItem(rm, 'lintel_rebar', 'Lintel Internal Steel Rebar', 'REINFORCEMENT', 'Internal steel reinforcement bars inside RC lintel beam resisting bending.', 'lintel_stiff', 0xfde047, 0.03);
+            });
             // Highlighted Green ≥150mm Jamb Bearing Callout Blocks on Left & Right Ends
-            g.add(box(0.33, 0.19, 0.21, 0x10b981, -2.915, 1.82, -5.2, { emissive: 0x059669, emissiveIntensity: 0.5 }));
-            g.add(box(0.33, 0.19, 0.21, 0x10b981, -0.985, 1.82, -5.2, { emissive: 0x059669, emissiveIntensity: 0.5 }));
+            const bearL = box(0.33, 0.19, 0.21, 0x10b981, -2.915, 1.82, -5.2, { emissive: 0x059669, emissiveIntensity: 0.5 });
+            const bearR = box(0.33, 0.19, 0.21, 0x10b981, -0.985, 1.82, -5.2, { emissive: 0x059669, emissiveIntensity: 0.5 });
+            g.add(bearL, bearR);
+            [bearL, bearR].forEach(bm => {
+                registerBrickItem(bm, 'lintel_bearing', 'Lintel End Bearing (≥150mm)', 'MIN 150mm / JAMB', 'Minimum 150mm end bearing on each brick jamb over full mortar bed prevents diagonal cracks.', 'lintel_stiff', 0x34d399, 0.03);
+            });
 
             // 5. Top Soldier Course Bricks (Vertical upright bricks above lintel/ceiling line) + Protective Undercoat Plaster Strip!
             for (let sx = -3.55; sx <= 0.25; sx += 0.11) {
-                g.add(box(0.085, 0.24, 0.15, 0x9a3412, sx, 2.06, -5.2));
+                const solM = box(0.085, 0.24, 0.15, 0x9a3412, sx, 2.06, -5.2);
+                g.add(solM);
                 g.add(box(0.025, 0.24, 0.14, 0x94a3b8, sx + 0.055, 2.06, -5.2));
+                registerBrickItem(solM, 'soldier_course', 'Soldier Course Bricks', 'ABOVE CEILING / TOP', 'Upright soldier bricks; compact joints full & apply undercoat plaster above ceiling so bricks never fall.', 'lintel_stiff', 0xf59e0b, 0.022);
             }
             // Undercoat safety plaster over half of top soldier course (Pg 53 Good Practice!)
-            plasterPeelGroup.add(box(1.9, 0.26, 0.03, 0xcbd5e1, -1.0, 2.06, -5.10));
+            const soldierPlasterM = box(1.9, 0.26, 0.03, 0xcbd5e1, -1.0, 2.06, -5.10);
+            plasterPeelGroup.add(soldierPlasterM);
+            registerBrickItem(soldierPlasterM, 'soldier_undercoat', 'Soldier Undercoat Plaster', 'CEILING SAFETY', 'Protective undercoat plaster on brickwork above ceiling prevents loose bricks from falling.', 'lintel_stiff', 0xe2e8f0, 0.02);
             // Top RC Coping / Tie Beam Capping
-            g.add(box(4.15, 0.14, 0.22, 0x64748b, -1.75, 2.26, -5.2));
+            const topTieBeamM = box(4.15, 0.14, 0.22, 0x64748b, -1.75, 2.26, -5.2);
+            g.add(topTieBeamM);
+            registerBrickItem(topTieBeamM, 'tie_beam_top', 'Tie Beam / Top Coping', 'HEIGHT >3m / PARAPET', 'Horizontal tie beam / RC cap restrains walls >3.0m tall or top of parapets & prevents water ponding.', 'lintel_stiff', 0x93c5fd, 0.025);
 
             registerBrickSectionHitbox('lintel_stiff', 4.1, 2.35, 0.55, -1.75, 1.20, -5.15);
 
@@ -1939,29 +2121,51 @@
             addIndividualBrickCourses(g, {
                 startX: -0.4, startZ: 0.15, axis: 'z', length: 3.3, courses: 14,
                 baseY: 0.12, brickL: 0.25, brickH: 0.08, brickB: 0.14, joint: 0.014,
-                palette: [0x94a3b8, 0x78716c, 0xa8a29e], mortarColor: 0x475569, stepCutaway: false
+                palette: [0x94a3b8, 0x78716c, 0xa8a29e], mortarColor: 0x475569, stepCutaway: false,
+                itemInfo: {
+                    key: 'part_brick_d',
+                    name: '112mm Half-Brick Partition',
+                    badge: 'CEMENT-SAND ≥7N/mm²',
+                    detail: '112mm partition wall cured ≥24h before diamond-cutting M&E chases (max chase width 100mm).',
+                    secId: 'me_chase',
+                    glowHex: 0xe2e8f0
+                }
             });
 
             // 2. Vertical Diamond-Cut M&E Chase Groove on Living Room face of partition (Z = 1.65, Depth ≤ 1/3t, Width ≤ 100mm)
-            g.add(box(0.055, 1.22, 0.22, 0x1e293b, -0.315, 0.78, 1.65)); // Clean twin diamond-cut chase channel
+            const chaseSlotM = box(0.055, 1.22, 0.22, 0x1e293b, -0.315, 0.78, 1.65);
+            g.add(chaseSlotM);
+            registerBrickItem(chaseSlotM, 'me_chase_cut', 'M&E Conduit Chase', 'DEPTH ≤1/3t • ≤100mm W', 'Twin diamond-cut + vibration-free hacked chase (depth ≤1/3t; width ≤100mm in 112w; ≥150mm fr window).', 'me_chase', 0xfbbf24, 0.025);
             // Twin M&E Conduits (Blue Water/Data & Orange Power PVC Conduits) + Saddle Clips
-            g.add(box(0.032, 1.18, 0.032, 0x38bdf8, -0.32, 0.78, 1.60, { emissive: 0x0284c7, emissiveIntensity: 0.35 }));
-            g.add(box(0.032, 1.18, 0.032, 0xf97316, -0.32, 0.78, 1.70, { emissive: 0xea580c, emissiveIntensity: 0.35 }));
-            // Twin Wall Socket Box at bottom of chase
-            g.add(box(0.06, 0.14, 0.24, 0xfacc15, -0.30, 0.32, 1.65));
+            const condBlueM = box(0.032, 1.18, 0.032, 0x38bdf8, -0.32, 0.78, 1.60, { emissive: 0x0284c7, emissiveIntensity: 0.35 });
+            const condOrgM = box(0.032, 1.18, 0.032, 0xf97316, -0.32, 0.78, 1.70, { emissive: 0xea580c, emissiveIntensity: 0.35 });
+            const socketBoxM = box(0.06, 0.14, 0.24, 0xfacc15, -0.30, 0.32, 1.65);
+            g.add(condBlueM, condOrgM, socketBoxM);
+            [condBlueM, condOrgM].forEach(cm => {
+                registerBrickItem(cm, 'me_conduit', 'M&E Service Conduit', 'NO LINTEL/TIE CUT', 'Concealed M&E conduit routed clear of RC columns, lintels & wall ties.', 'me_chase', 0x38bdf8, 0.03);
+            });
+            registerBrickItem(socketBoxM, 'me_socket', 'M&E Outlet Box', 'CHASES & HOLES', 'Flush electrical box seated within ≤1/3 wall thickness chase.', 'me_chase', 0xfef08a, 0.025);
 
             // 3. Stepped Patch Build-Up on lower half of chase: 1:4 Mortar Patch (≥10mm) + Overlapping Reinforcement Mesh!
-            g.add(box(0.025, 0.56, 0.24, 0xcbd5e1, -0.30, 0.68, 1.65)); // 1:4 cement-sand mortar patch
-            g.add(box(0.015, 0.64, 0.42, 0xffffff, -0.285, 0.68, 1.65, {
+            const patchMortarM = box(0.025, 0.56, 0.24, 0xcbd5e1, -0.30, 0.68, 1.65);
+            const patchMeshM = box(0.015, 0.64, 0.42, 0xffffff, -0.285, 0.68, 1.65, {
                 map: wireMeshTex,
                 transparent: true,
                 opacity: 0.95
-            })); // Overlapping reinforcement mesh (>100mm chase rule)
+            });
+            g.add(patchMortarM, patchMeshM);
+            registerBrickItem(patchMortarM, 'chase_patch', '1:4 Mortar Chase Patch', 'MIN 10mm • ≥24h CURE', 'Patched with 1:4 cement-sand mortar (no lime, ≥10mm thick), cured ≥24h & tap-tested for hollowness.', 'me_chase', 0xe2e8f0, 0.025);
+            registerBrickItem(patchMeshM, 'chase_mesh', 'Chase Reinforcement Mesh', 'WIDTH >100mm RULE', 'Reinforcement mesh bonds patch mortar to brick & controls cracking on chases >100mm wide.', 'me_chase', 0x22d3ee, 0.03);
 
             // 4. Stepped Finish Plaster Coat + Red-Painted Level Pegs on Partition
-            plasterPeelGroup.add(box(0.025, 1.32, 0.95, 0xf1f5f9, -0.28, 0.78, 2.75));
-            [[0.65, 0.55], [2.35, 0.55], [2.35, 1.25]].forEach(([pz, py]) => {
-                g.add(box(0.05, 0.05, 0.05, 0xef4444, -0.27, py, pz, { emissive: 0xdc2626, emissiveIntensity: 0.55 }));
+            const partPlasterM = box(0.025, 1.32, 0.95, 0xf1f5f9, -0.28, 0.78, 2.75);
+            plasterPeelGroup.add(partPlasterM);
+            registerBrickItem(partPlasterM, 'part_plaster', 'Partition Plaster Coat', 'APPLIED ≥24h POST-PATCH', 'Plaster coat applied only after chase patch mortar cures ≥24h and passes tap-test.', 'me_chase', 0xffffff, 0.02);
+
+            [[0.65, 0.55], [2.35, 0.55], [2.35, 1.25]].forEach(([pz, py], i) => {
+                const pPeg = box(0.05, 0.05, 0.05, 0xef4444, -0.27, py, pz, { emissive: 0xdc2626, emissiveIntensity: 0.55 });
+                g.add(pPeg);
+                registerBrickItem(pPeg, `part_peg_${i}`, 'Red Level Peg', 'MAX 1.2m SPACING', 'Min 3 red-sprayed level pegs per wall at ≤1.2m spacing for alignment verification.', 'me_chase', 0xf87171, 0.03);
             });
 
             registerBrickSectionHitbox('me_chase', 0.48, 1.55, 3.4, -0.36, 0.85, 1.8);
@@ -2697,6 +2901,7 @@
             if (!hitObj) {
                 hoveredRoomId = null;
                 hoveredBrickSecId = null;
+                hoveredBrickItem = null;
                 canvas.style.cursor = 'grab';
                 tt.classList.add('hidden');
                 return;
@@ -2704,56 +2909,88 @@
 
             canvas.style.cursor = 'pointer';
 
-            // Brickwall 3D Cross-Section Tooltip
-            if (activeStructure === 'brickwall' && hitObj.userData.brickSecId) {
+            // Brickwall Mode: Individual Item Hover vs Section Cutaway Hover
+            if (activeStructure === 'brickwall') {
                 hoveredRoomId = null;
-                const secId = hitObj.userData.brickSecId;
-                const s = BRICK_SECTIONS[secId];
-                hoveredBrickSecId = secId;
 
-                tt.className = 'fixed z-30 pointer-events-none w-68 px-3 py-2.5 rounded-lg bg-[#0f172a] border-2 border-orange-400 text-slate-100 shadow-2xl';
-                document.getElementById('tt-zone').textContent = s.name.split(':')[0] + ' — ' + s.badge;
-                document.getElementById('tt-zone').className = 'font-bold text-xs text-orange-300 uppercase tracking-wide';
-                const badge = document.getElementById('tt-badge');
-                badge.textContent = '3D CUTAWAY';
-                badge.className = 'text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-orange-950 text-orange-300 border border-orange-500';
+                if (hitObj.userData.brickItemKey) {
+                    const item = brickItemRegistry.find(it => it.key === hitObj.userData.brickItemKey);
+                    if (item) {
+                        hoveredBrickItem = item.key;
+                        hoveredBrickSecId = item.secId;
 
-                document.getElementById('tt-specs').innerHTML = `
-                    <div class="text-slate-200 font-semibold">${s.location}</div>
-                    <div class="text-orange-200/90 text-[11px] mt-0.5">${s.brickUnit}</div>
-                `;
-                document.getElementById('tt-cta-text').textContent = 'Click to zoom into 3D brick layers';
+                        tt.className = 'fixed z-30 pointer-events-none w-72 px-3 py-2.5 rounded-lg bg-[#0f172a] border-2 border-amber-300 text-slate-100 shadow-2xl';
+                        document.getElementById('tt-zone').textContent = item.name;
+                        document.getElementById('tt-zone').className = 'font-bold text-xs text-amber-300 uppercase tracking-wide';
+                        const badge = document.getElementById('tt-badge');
+                        badge.textContent = item.badge;
+                        badge.className = 'text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-amber-950 text-amber-200 border border-amber-400';
 
-                tt.style.left = `${Math.min(window.innerWidth - 280, clientX + 16)}px`;
-                tt.style.top = `${Math.max(92, clientY - 30)}px`;
-                tt.classList.remove('hidden');
-                return;
+                        document.getElementById('tt-specs').innerHTML = `
+                            <div class="text-slate-100 text-[11px] leading-snug">${item.detail}</div>
+                        `;
+                        document.getElementById('tt-cta-text').textContent = 'Click to zoom in & inspect section';
+
+                        tt.style.left = `${Math.min(window.innerWidth - 300, clientX + 16)}px`;
+                        tt.style.top = `${Math.max(92, clientY - 30)}px`;
+                        tt.classList.remove('hidden');
+                        return;
+                    }
+                }
+
+                if (hitObj.userData.brickSecId) {
+                    hoveredBrickItem = null;
+                    const secId = hitObj.userData.brickSecId;
+                    const s = BRICK_SECTIONS[secId];
+                    hoveredBrickSecId = secId;
+
+                    tt.className = 'fixed z-30 pointer-events-none w-68 px-3 py-2.5 rounded-lg bg-[#0f172a] border-2 border-orange-400 text-slate-100 shadow-2xl';
+                    document.getElementById('tt-zone').textContent = s.name.split(':')[0] + ' — ' + s.badge;
+                    document.getElementById('tt-zone').className = 'font-bold text-xs text-orange-300 uppercase tracking-wide';
+                    const badge = document.getElementById('tt-badge');
+                    badge.textContent = '3D CUTAWAY';
+                    badge.className = 'text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-orange-950 text-orange-300 border border-orange-500';
+
+                    document.getElementById('tt-specs').innerHTML = `
+                        <div class="text-slate-200 font-semibold">${s.location}</div>
+                        <div class="text-orange-200/90 text-[11px] mt-0.5">${s.brickUnit}</div>
+                    `;
+                    document.getElementById('tt-cta-text').textContent = 'Click to zoom into 3D brick layers';
+
+                    tt.style.left = `${Math.min(window.innerWidth - 280, clientX + 16)}px`;
+                    tt.style.top = `${Math.max(92, clientY - 30)}px`;
+                    tt.classList.remove('hidden');
+                    return;
+                }
             }
 
             // Tiling Room Floor Tooltip
             hoveredBrickSecId = null;
-            const rId = hitObj.userData.roomId;
-            const r = ROOM_DATA[rId];
-            hoveredRoomId = rId;
+            hoveredBrickItem = null;
+            const rData = ROOM_DATA[hitObj.userData.roomId] || ROOM_DATA.living;
+            hoveredRoomId = rData.id;
 
-            tt.className = 'fixed z-30 pointer-events-none w-64 px-3 py-2.5 rounded-lg bg-[#0f172a] border-2 border-teal-400 text-slate-100 shadow-2xl';
-            document.getElementById('tt-zone').textContent = r.name;
-            document.getElementById('tt-zone').className = 'font-bold text-xs text-teal-300 uppercase tracking-wide';
+            tt.className = rData.isTiled
+                ? 'fixed z-30 pointer-events-none w-64 px-3 py-2.5 rounded-lg bg-[#0f172a] border-2 border-teal-400 text-slate-100 shadow-2xl'
+                : 'fixed z-30 pointer-events-none w-64 px-3 py-2.5 rounded-lg bg-[#0f172a] border-2 border-amber-400 text-slate-100 shadow-2xl';
+
+            document.getElementById('tt-zone').textContent = rData.name;
+            document.getElementById('tt-zone').className = rData.isTiled
+                ? 'font-bold text-xs text-teal-300 uppercase tracking-wide'
+                : 'font-bold text-xs text-amber-300 uppercase tracking-wide';
+
             const badge = document.getElementById('tt-badge');
-            badge.textContent = r.isTiled ? 'TILED ZONE' : 'TIMBER REF';
-            badge.className = r.isTiled
+            badge.textContent = rData.isTiled ? 'TILED' : 'TIMBER REF';
+            badge.className = rData.isTiled
                 ? 'text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-teal-950 text-teal-300 border border-teal-500'
                 : 'text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500';
 
-            document.getElementById('tt-specs').innerHTML = r.isTiled
-                ? `<div><b class="text-teal-300">Tile:</b> ${r.sizeFinish.split('•')[0]}</div>
-                   <div><b class="text-sky-300">Slip:</b> ${r.slipPei.split('•')[0]}</div>
-                   <div><b class="text-amber-300">Adhesive:</b> ${r.adhesiveClass.split('(')[0]}</div>`
-                : `<div>Non-tiled laminate flooring zone for residential zoning contrast.</div>`;
-
-            document.getElementById('tt-cta-text').textContent = r.isTiled
-                ? 'Click to zoom in & inspect PQU spec'
-                : 'Click to zoom in & view contrast notes';
+            document.getElementById('tt-specs').innerHTML = `
+                <div><b class="text-teal-200">Grade:</b> ${rData.tileCategory.split('(')[0].trim()}</div>
+                <div><b class="text-sky-200">Slip:</b> ${rData.slipPei.split('•')[0].trim()}</div>
+                <div><b class="text-amber-200">Adhesive:</b> ${rData.adhesiveClass.split('(')[0].trim()}</div>
+            `;
+            document.getElementById('tt-cta-text').textContent = 'Click to zoom in & inspect PQU spec';
 
             tt.style.left = `${Math.min(window.innerWidth - 270, clientX + 16)}px`;
             tt.style.top = `${Math.max(92, clientY - 30)}px`;
@@ -2762,7 +2999,6 @@
 
         function bindUIEvents() {
             const canvas = document.getElementById('voxel-canvas');
-
             canvas.addEventListener('pointerdown', (e) => {
                 downPos.x = e.clientX;
                 downPos.y = e.clientY;
@@ -2784,8 +3020,17 @@
                 if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) < 6) {
                     const hit = raycastActiveTarget(e.clientX, e.clientY);
                     if (hit) {
-                        if (activeStructure === 'brickwall' && hit.userData.brickSecId) {
-                            openBrickCutawayGuide(hit.userData.brickSecId);
+                        if (activeStructure === 'brickwall') {
+                            if (hit.userData.brickItemKey) {
+                                const item = brickItemRegistry.find(it => it.key === hit.userData.brickItemKey);
+                                if (item) {
+                                    openBrickCutawayGuide(item.secId);
+                                    return;
+                                }
+                            }
+                            if (hit.userData.brickSecId) {
+                                openBrickCutawayGuide(hit.userData.brickSecId);
+                            }
                         } else if (hit.userData.roomId) {
                             openFieldGuide(hit.userData.roomId, 'tab-rooms', true);
                         }
@@ -2953,13 +3198,28 @@
             const activeBrickHover = (activeStructure === 'brickwall') ? (pillHoveredBrickSecId || hoveredBrickSecId) : null;
             Object.keys(brickHighlightOverlays).forEach(secId => {
                 const ov = brickHighlightOverlays[secId];
-                const isSelectedSec = (activeStructure === 'brickwall' && selectedBrickSecId === secId && !activeBrickHover);
-                const on = (activeBrickHover === secId) || isSelectedSec;
-                const targetFill = (activeBrickHover === secId) ? 0.16 : (isSelectedSec ? 0.05 : 0.0);
-                const targetEdge = on ? 0.88 : 0.0;
+                const isSelectedSec = (activeStructure === 'brickwall' && selectedBrickSecId === secId && !activeBrickHover && !hoveredBrickItem);
+                const on = (!hoveredBrickItem && ((activeBrickHover === secId) || isSelectedSec));
+                const targetFill = (!hoveredBrickItem && activeBrickHover === secId) ? 0.14 : (isSelectedSec ? 0.04 : 0.0);
+                const targetEdge = on ? 0.85 : 0.0;
                 ov.fillMat.opacity += (targetFill - ov.fillMat.opacity) * 0.22;
                 ov.edgeMat.opacity += (targetEdge - ov.edgeMat.opacity) * 0.22;
             });
+
+            // Bright Component Highlight when hovering individual brickwall items (Exmet, Bonding Ties, DPC, etc.)
+            const activeItemKey = (activeStructure === 'brickwall') ? hoveredBrickItem : null;
+            for (let i = 0; i < brickItemRegistry.length; i++) {
+                const entry = brickItemRegistry[i];
+                const lit = !!activeItemKey && entry.key === activeItemKey;
+                entry.fillMat.opacity += ((lit ? 0.42 : 0.0) - entry.fillMat.opacity) * 0.30;
+                entry.edgeMat.opacity += ((lit ? 1.0 : 0.0) - entry.edgeMat.opacity) * 0.30;
+                if (entry.mat && entry.mat.emissive) {
+                    const goalEm = lit ? entry.glowColor : entry.origEmissive;
+                    const goalInt = lit ? 0.78 : entry.origEmissiveIntensity;
+                    entry.mat.emissive.lerp(goalEm, 0.30);
+                    entry.mat.emissiveIntensity += (goalInt - entry.mat.emissiveIntensity) * 0.30;
+                }
+            }
 
             // Subtle Pixel TV Chart Animation
             if (tvCanvasObj && t - tvTick > 0.15) {
