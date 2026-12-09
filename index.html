@@ -1886,11 +1886,11 @@
                     emissiveIntensity: 0.35
                 });
                 g.add(exmetM);
-                registerBrickItem(exmetM, `exmet_${i}`, 'Exmet (Bed-Joint Mesh)', '62mm • MIN 22G', 'Galvanised expanded metal (min 22G / 0.71mm) every 4th course (~300mm) in 112mm walls; 150mm lap.', 'dpc_ties', 0x22d3ee, 0.035);
+                registerBrickItem(exmetM, 'exmet_mesh', 'Exmet (Bed-Joint Mesh)', '62mm • MIN 22G', 'Galvanised expanded metal (min 22G / 0.71mm) every 4th course (~300mm) in 112mm walls; 150mm lap.', 'dpc_ties', 0x22d3ee, 0.035);
             });
 
             // 6. Ø6mm × 300mm Double-Hooked Mild Steel Bonding Ties at every 6th Course (450mm c/c: Courses 6 & 12)
-            [6, 12].forEach((cIdx, i) => {
+            [6, 12].forEach((cIdx) => {
                 const ty = cBaseY + cIdx * cPitch + 0.005;
                 const tieGroup = new THREE.Group();
                 const barM = box(0.68, 0.024, 0.024, 0xfbbf24, 0.88, ty, -5.06, { emissive: 0xd97706, emissiveIntensity: 0.4 });
@@ -1899,9 +1899,9 @@
                 tieGroup.add(barM, hookL, hookR);
                 g.add(tieGroup);
 
-                // Register each part under shared key 'bonding_tie' so hovering any part highlights the whole tie!
+                // Register each part under shared key 'bonding_ties' so hovering any tie highlights all ties cleanly
                 [barM, hookL, hookR].forEach(part => {
-                    registerBrickItem(part, `bonding_tie_${i}`, 'Bonding Ties (RC Column)', 'Ø6×300mm • 450c/c', 'Ø6mm × 300mm double-hooked mild steel every 6th course (450mm c/c) cast into RC column.', 'dpc_ties', 0xfbbf24, 0.03);
+                    registerBrickItem(part, 'bonding_ties', 'Bonding Ties (RC Column)', 'Ø6×300mm • 450c/c', 'Ø6mm × 300mm double-hooked mild steel every 6th course (450mm c/c) cast into RC column.', 'dpc_ties', 0xfbbf24, 0.03);
                 });
             });
 
@@ -1912,22 +1912,22 @@
                 opacity: 0.9
             });
             g.add(wireMeshM);
-            registerBrickItem(wireMeshM, 'plaster_mesh_a', 'Plaster Wire Mesh', 'RC/BRICK JUNCTION', 'Pressed into wet render base coat across RC/brick joint (never nailed dry; does not replace Exmet).', 'dpc_ties', 0xc084fc, 0.025);
+            registerBrickItem(wireMeshM, 'plaster_mesh', 'Plaster Wire Mesh', 'RC/BRICK JUNCTION', 'Pressed into wet render base coat across RC/brick joint (never nailed dry; does not replace Exmet).', 'dpc_ties', 0xc084fc, 0.025);
 
             // 3 Red-Painted Plaster Level Pegs (≤1.2m spacing, protruding & visible!)
-            [[1.55, 0.55], [2.75, 0.55], [3.95, 0.55], [1.55, 1.55], [2.75, 1.55]].forEach(([px, py], i) => {
+            [[1.55, 0.55], [2.75, 0.55], [3.95, 0.55], [1.55, 1.55], [2.75, 1.55]].forEach(([px, py]) => {
                 g.add(box(0.09, 0.07, 0.05, 0x94a3b8, px, py, -5.09)); // Mortar gob
                 const pegM = box(0.05, 0.05, 0.065, 0xef4444, px, py, -5.075, { emissive: 0xdc2626, emissiveIntensity: 0.55 });
                 g.add(pegM);
-                registerBrickItem(pegM, `level_peg_${i}`, 'Red Level Peg', 'MAX 1.2m SPACING', 'Min 3 red-sprayed level pegs per wall at ≤1.2m spacing; remains visible after plastering.', 'dpc_ties', 0xf87171, 0.03);
+                registerBrickItem(pegM, 'level_pegs', 'Level Pegs (Red Sprayed)', 'MAX 1.2m SPACING', 'Min 3 red-sprayed level pegs per wall at ≤1.2m spacing; remains visible after plastering.', 'dpc_ties', 0xf87171, 0.03);
             });
 
             // Toggleable Stepped Plaster Render Layers (Peelable via Top Bar button!)
             const basePlasterM = box(1.45, 1.95, 0.025, 0xcbd5e1, 1.48, 1.17, -5.08);
             const finishPlasterM = box(0.95, 1.95, 0.032, 0xf1f5f9, 1.22, 1.17, -5.07);
             plasterPeelGroup.add(basePlasterM, finishPlasterM);
-            registerBrickItem(basePlasterM, 'plaster_base_a', 'Plaster Base Render Coat', 'STEPPED RENDER', 'Cement-sand render coat applied over clean, pre-wet brickwork & embedded wire mesh.', 'dpc_ties', 0xe2e8f0, 0.02);
-            registerBrickItem(finishPlasterM, 'plaster_fin_a', 'Plaster Finish Coat', 'SURFACE FINISH', 'Smooth stepped finish plaster layer shown in cutaway for layer inspection.', 'dpc_ties', 0xffffff, 0.02);
+            registerBrickItem(basePlasterM, 'plaster_mesh', 'Plaster & Mesh Layer', 'STEPPED RENDER', 'Cement-sand render coat & wire mesh at RC/brick junction; never nails dry mesh.', 'dpc_ties', 0xc084fc, 0.02);
+            registerBrickItem(finishPlasterM, 'plaster_mesh', 'Plaster & Mesh Layer', 'FINISH RENDER', 'Smooth stepped finish plaster coat shown in cutaway for layer inspection.', 'dpc_ties', 0xc084fc, 0.02);
 
             // Right-end RC Column at X = 5.55
             const rcColRight = box(0.34, 2.35, 0.30, 0x64748b, 5.55, 1.22, -5.2);
@@ -1994,10 +1994,10 @@
             for (let c = 0; c < 11; c += 2) {
                 const toothM = box(0.15, 0.08, 0.24, 0xc2410c, -3.8, 0.36 + c * 0.094, -5.02);
                 g.add(toothM);
-                registerBrickItem(toothM, `corner_toothing_${c}`, 'Corner / Junction Toothing', 'INTERLOCKED BOND', 'Interlocked brickwork across corners & mixed clay/cement-sand junctions to prevent cracking.', 'wet_kerb', 0xfb923c, 0.025);
+                registerBrickItem(toothM, 'brick_courses', 'Brick Courses & Interlock', 'STRETCHER + BOND', 'Interlocked clay (>25 N/mm²) & cement-sand (≥7 N/mm²) brick courses with 10mm mortar joints.', 'wet_kerb', 0xfb923c, 0.025);
             }
 
-            // 4. 1m Offset Red/Blue Setting-Out Control Line on Floor + Taut Orange Carpenter Twine & Plumb Bob!
+            // 1m Offset Red/Blue Setting-Out Control Line on Floor + Taut Orange Carpenter Twine & Plumb Bob!
             const offsetLineM = box(0.035, 0.012, 3.6, 0xef4444, -4.8, 0.065, -3.1, { basic: true });
             const twineM = box(0.015, 0.015, 3.9, 0xf97316, -3.69, 0.98, -3.1, { basic: true });
             const plumbLineM = box(0.012, 1.25, 0.012, 0xfef08a, -3.68, 0.95, -1.35, { basic: true });
@@ -2018,11 +2018,11 @@
             // 1. Vertical Cast-in-Situ RC Stiffener Column at X = -3.78, Z = -5.2 (Span > 3m / Junction stiffener with 4th-course dowels!)
             const stiffenerM = box(0.24, 2.35, 0.24, 0x10b981, -3.75, 1.22, -5.2);
             g.add(stiffenerM);
-            registerBrickItem(stiffenerM, 'vert_stiffener', 'Vertical Stiffener (Span >3m)', 'RESTRAINT & DOWELS', 'Vertical stiffener for spans >3.0m (≤3m c/c perimeter), corners & jambs with 4th-course dowels.', 'lintel_stiff', 0x34d399, 0.025);
-            [4, 8, 12].forEach((cIdx, i) => {
+            registerBrickItem(stiffenerM, 'stiffener_dowels', 'Stiffener & Dowels', 'SPAN >3m • 4th COURSE', 'Vertical stiffener for spans >3.0m (≤3m c/c perimeter), corners & jambs with dowels every 4th course.', 'lintel_stiff', 0x34d399, 0.025);
+            [4, 8, 12].forEach((cIdx) => {
                 const dowelM = box(0.42, 0.022, 0.022, 0xfbbf24, -3.50, 0.19 + cIdx * 0.094, -5.08);
                 g.add(dowelM);
-                registerBrickItem(dowelM, `stiff_dowel_${i}`, 'Stiffener Dowel Bar', 'EVERY 4TH COURSE', 'Dowel bar at every 4th course bonds brick wall cleanly to vertical stiffener.', 'lintel_stiff', 0xfbbf24, 0.03);
+                registerBrickItem(dowelM, 'stiffener_dowels', 'Stiffener & Dowels', 'SPAN >3m • 4th COURSE', 'Dowel bar at every 4th course bonds brick wall cleanly to vertical stiffener.', 'lintel_stiff', 0x34d399, 0.03);
             });
 
             // 2. Left & Right Brick Jamb Piers + Sill Brickwork under Window Opening (Window clear span X [-2.75 to -1.15])
@@ -2078,21 +2078,21 @@
             // 4. RC Lintel Beam over Window with Glowing Green ≥150mm End-Bearing Pads on Both Brick Jambs!
             const lintelBeamM = box(2.26, 0.18, 0.19, 0x94a3b8, -1.95, 1.82, -5.2);
             g.add(lintelBeamM);
-            registerBrickItem(lintelBeamM, 'rc_lintel_beam', 'RC Lintel Beam', 'OVER OPENING • ~24h CURE', 'Reinforced concrete lintel spanning opening; cure ~24h before loading & wrap steel lintels in mesh.', 'lintel_stiff', 0x6ee7b7, 0.025);
+            registerBrickItem(lintelBeamM, 'rc_lintel_bearing', 'RC Lintel & Bearing', 'MIN 150mm • ~24h CURE', 'RC lintel with ≥150mm end bearing on each brick jamb over full mortar bed; cure ~24h before loading.', 'lintel_stiff', 0x34d399, 0.025);
             // Cutaway pocket on RC lintel exposing internal steel rebar & stirrups
             g.add(box(0.65, 0.11, 0.06, 0x334155, -1.95, 1.82, -5.09));
             const rebarTop = box(0.62, 0.02, 0.02, 0xfbbf24, -1.95, 1.85, -5.08);
             const rebarBot = box(0.62, 0.02, 0.02, 0xfbbf24, -1.95, 1.79, -5.08);
             g.add(rebarTop, rebarBot);
             [rebarTop, rebarBot].forEach(rm => {
-                registerBrickItem(rm, 'lintel_rebar', 'Lintel Internal Steel Rebar', 'REINFORCEMENT', 'Internal steel reinforcement bars inside RC lintel beam resisting bending.', 'lintel_stiff', 0xfde047, 0.03);
+                registerBrickItem(rm, 'rc_lintel_bearing', 'RC Lintel & Bearing', 'MIN 150mm • ~24h CURE', 'Internal steel rebar inside RC lintel supported by ≥150mm jamb end bearing.', 'lintel_stiff', 0x34d399, 0.03);
             });
             // Highlighted Green ≥150mm Jamb Bearing Callout Blocks on Left & Right Ends
             const bearL = box(0.33, 0.19, 0.21, 0x10b981, -2.915, 1.82, -5.2, { emissive: 0x059669, emissiveIntensity: 0.5 });
             const bearR = box(0.33, 0.19, 0.21, 0x10b981, -0.985, 1.82, -5.2, { emissive: 0x059669, emissiveIntensity: 0.5 });
             g.add(bearL, bearR);
             [bearL, bearR].forEach(bm => {
-                registerBrickItem(bm, 'lintel_bearing', 'Lintel End Bearing (≥150mm)', 'MIN 150mm / JAMB', 'Minimum 150mm end bearing on each brick jamb over full mortar bed prevents diagonal cracks.', 'lintel_stiff', 0x34d399, 0.03);
+                registerBrickItem(bm, 'rc_lintel_bearing', 'RC Lintel & Bearing', 'MIN 150mm • ~24h CURE', 'Minimum 150mm end bearing on each brick jamb over full mortar bed prevents diagonal cracks.', 'lintel_stiff', 0x34d399, 0.03);
             });
 
             // 5. Top Soldier Course Bricks (Vertical upright bricks above lintel/ceiling line) + Protective Undercoat Plaster Strip!
@@ -2135,16 +2135,16 @@
             // 2. Vertical Diamond-Cut M&E Chase Groove on Living Room face of partition (Z = 1.65, Depth ≤ 1/3t, Width ≤ 100mm)
             const chaseSlotM = box(0.055, 1.22, 0.22, 0x1e293b, -0.315, 0.78, 1.65);
             g.add(chaseSlotM);
-            registerBrickItem(chaseSlotM, 'me_chase_cut', 'M&E Conduit Chase', 'DEPTH ≤1/3t • ≤100mm W', 'Twin diamond-cut + vibration-free hacked chase (depth ≤1/3t; width ≤100mm in 112w; ≥150mm fr window).', 'me_chase', 0xfbbf24, 0.025);
+            registerBrickItem(chaseSlotM, 'me_chase', 'M&E Chase', 'DEPTH ≤1/3t • ≤100mm W', 'Twin diamond-cut + vibration-free hacked chase (depth ≤1/3t; width ≤100mm in 112w; ≥150mm fr window).', 'me_chase', 0xfbbf24, 0.025);
             // Twin M&E Conduits (Blue Water/Data & Orange Power PVC Conduits) + Saddle Clips
             const condBlueM = box(0.032, 1.18, 0.032, 0x38bdf8, -0.32, 0.78, 1.60, { emissive: 0x0284c7, emissiveIntensity: 0.35 });
             const condOrgM = box(0.032, 1.18, 0.032, 0xf97316, -0.32, 0.78, 1.70, { emissive: 0xea580c, emissiveIntensity: 0.35 });
             const socketBoxM = box(0.06, 0.14, 0.24, 0xfacc15, -0.30, 0.32, 1.65);
             g.add(condBlueM, condOrgM, socketBoxM);
             [condBlueM, condOrgM].forEach(cm => {
-                registerBrickItem(cm, 'me_conduit', 'M&E Service Conduit', 'NO LINTEL/TIE CUT', 'Concealed M&E conduit routed clear of RC columns, lintels & wall ties.', 'me_chase', 0x38bdf8, 0.03);
+                registerBrickItem(cm, 'me_chase', 'M&E Chase', 'DEPTH ≤1/3t • ≤100mm W', 'Concealed M&E conduit routed clear of RC columns, lintels & wall ties.', 'me_chase', 0xfbbf24, 0.03);
             });
-            registerBrickItem(socketBoxM, 'me_socket', 'M&E Outlet Box', 'CHASES & HOLES', 'Flush electrical box seated within ≤1/3 wall thickness chase.', 'me_chase', 0xfef08a, 0.025);
+            registerBrickItem(socketBoxM, 'me_chase', 'M&E Chase', 'DEPTH ≤1/3t • ≤100mm W', 'Flush outlet box seated within ≤1/3 wall thickness chase & patched with 1:4 mortar.', 'me_chase', 0xfbbf24, 0.025);
 
             // 3. Stepped Patch Build-Up on lower half of chase: 1:4 Mortar Patch (≥10mm) + Overlapping Reinforcement Mesh!
             const patchMortarM = box(0.025, 0.56, 0.24, 0xcbd5e1, -0.30, 0.68, 1.65);
@@ -2154,18 +2154,18 @@
                 opacity: 0.95
             });
             g.add(patchMortarM, patchMeshM);
-            registerBrickItem(patchMortarM, 'chase_patch', '1:4 Mortar Chase Patch', 'MIN 10mm • ≥24h CURE', 'Patched with 1:4 cement-sand mortar (no lime, ≥10mm thick), cured ≥24h & tap-tested for hollowness.', 'me_chase', 0xe2e8f0, 0.025);
-            registerBrickItem(patchMeshM, 'chase_mesh', 'Chase Reinforcement Mesh', 'WIDTH >100mm RULE', 'Reinforcement mesh bonds patch mortar to brick & controls cracking on chases >100mm wide.', 'me_chase', 0x22d3ee, 0.03);
+            registerBrickItem(patchMortarM, 'me_chase', 'M&E Chase Patch (1:4)', 'MIN 10mm • ≥24h CURE', 'Patched with 1:4 cement-sand mortar (no lime, ≥10mm thick), cured ≥24h & tap-tested for hollowness.', 'me_chase', 0xfbbf24, 0.025);
+            registerBrickItem(patchMeshM, 'plaster_mesh', 'Plaster & Reinforcement Mesh', 'WIDTH >100mm RULE', 'Reinforcement mesh bonds patch mortar to brick & reduces cracking across chases/interfaces.', 'me_chase', 0xc084fc, 0.03);
 
             // 4. Stepped Finish Plaster Coat + Red-Painted Level Pegs on Partition
             const partPlasterM = box(0.025, 1.32, 0.95, 0xf1f5f9, -0.28, 0.78, 2.75);
             plasterPeelGroup.add(partPlasterM);
-            registerBrickItem(partPlasterM, 'part_plaster', 'Partition Plaster Coat', 'APPLIED ≥24h POST-PATCH', 'Plaster coat applied only after chase patch mortar cures ≥24h and passes tap-test.', 'me_chase', 0xffffff, 0.02);
+            registerBrickItem(partPlasterM, 'plaster_mesh', 'Plaster & Mesh Layer', 'APPLIED ≥24h POST-PATCH', 'Plaster coat applied after patch mortar cures ≥24h & passes tap-test.', 'me_chase', 0xc084fc, 0.02);
 
-            [[0.65, 0.55], [2.35, 0.55], [2.35, 1.25]].forEach(([pz, py], i) => {
+            [[0.65, 0.55], [2.35, 0.55], [2.35, 1.25]].forEach(([pz, py]) => {
                 const pPeg = box(0.05, 0.05, 0.05, 0xef4444, -0.27, py, pz, { emissive: 0xdc2626, emissiveIntensity: 0.55 });
                 g.add(pPeg);
-                registerBrickItem(pPeg, `part_peg_${i}`, 'Red Level Peg', 'MAX 1.2m SPACING', 'Min 3 red-sprayed level pegs per wall at ≤1.2m spacing for alignment verification.', 'me_chase', 0xf87171, 0.03);
+                registerBrickItem(pPeg, 'level_pegs', 'Level Pegs (Red Sprayed)', 'MAX 1.2m SPACING', 'Min 3 red-sprayed level pegs per wall at ≤1.2m spacing; kept visible after plastering.', 'me_chase', 0xf87171, 0.03);
             });
 
             registerBrickSectionHitbox('me_chase', 0.48, 1.55, 3.4, -0.36, 0.85, 1.8);
@@ -2889,8 +2889,14 @@
             mouseNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
             mouseNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
             raycaster.setFromCamera(mouseNDC, camera);
-            const pool = activeStructure === 'brickwall' ? brickHitMeshes : floorHitMeshes;
-            const hits = raycaster.intersectObjects(pool, false);
+            if (activeStructure === 'brickwall') {
+                // Prioritize individual brickwall components first so hovering Exmet, Bonding Ties, DPC, etc. always wins
+                const itemHits = raycaster.intersectObjects(brickHitMeshes.filter(m => !!m.userData.brickItemKey), false);
+                if (itemHits.length > 0) return itemHits[0].object;
+                const secHits = raycaster.intersectObjects(brickHitMeshes.filter(m => !!m.userData.brickSecId), false);
+                return secHits.length > 0 ? secHits[0].object : null;
+            }
+            const hits = raycaster.intersectObjects(floorHitMeshes, false);
             return hits.length > 0 ? hits[0].object : null;
         }
 
@@ -3211,13 +3217,13 @@
             for (let i = 0; i < brickItemRegistry.length; i++) {
                 const entry = brickItemRegistry[i];
                 const lit = !!activeItemKey && entry.key === activeItemKey;
-                entry.fillMat.opacity += ((lit ? 0.42 : 0.0) - entry.fillMat.opacity) * 0.30;
-                entry.edgeMat.opacity += ((lit ? 1.0 : 0.0) - entry.edgeMat.opacity) * 0.30;
+                entry.fillMat.opacity += ((lit ? 0.55 : 0.0) - entry.fillMat.opacity) * 0.35;
+                entry.edgeMat.opacity += ((lit ? 1.0 : 0.0) - entry.edgeMat.opacity) * 0.35;
                 if (entry.mat && entry.mat.emissive) {
                     const goalEm = lit ? entry.glowColor : entry.origEmissive;
-                    const goalInt = lit ? 0.78 : entry.origEmissiveIntensity;
-                    entry.mat.emissive.lerp(goalEm, 0.30);
-                    entry.mat.emissiveIntensity += (goalInt - entry.mat.emissiveIntensity) * 0.30;
+                    const goalInt = lit ? 0.95 : entry.origEmissiveIntensity;
+                    entry.mat.emissive.lerp(goalEm, 0.35);
+                    entry.mat.emissiveIntensity += (goalInt - entry.mat.emissiveIntensity) * 0.35;
                 }
             }
 
