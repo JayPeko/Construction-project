@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GAMUDA LAND PQU // HD Voxel Site Inspection Trainer (Tiling &amp; Brickwall)</title>
+    <title>GAMUDA LAND PQU // HD Voxel Site Inspection Trainer (Tiling, Brickwall &amp; Ceiling)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fonts: Crisp UI Sans + Monospace Badges + Subtle Pixel Header Accent -->
@@ -152,6 +152,22 @@
                     </button>
                 </div>
 
+                <!-- Ceiling Cross-Section Cutaway Pills (Shown in Module 05) -->
+                <div id="ceiling-nav-pills" class="hidden items-center gap-1">
+                    <button data-clg-pill="clg_dry" class="clg-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-sky-950 hover:text-sky-200 border border-transparent hover:border-sky-500/60 transition-colors">
+                        Sec A: Dry &amp; 3-Coat
+                    </button>
+                    <button data-clg-pill="clg_wet" class="clg-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-sky-950 hover:text-sky-200 border border-transparent hover:border-sky-500/60 transition-colors">
+                        Sec B: Wet &amp; Manhole
+                    </button>
+                    <button data-clg-pill="clg_porch" class="clg-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-sky-950 hover:text-sky-200 border border-transparent hover:border-sky-500/60 transition-colors">
+                        Sec C: Porch Wind-Load
+                    </button>
+                    <button data-clg-pill="clg_grid" class="clg-nav-pill px-2 py-1 rounded text-[11.5px] font-semibold text-slate-200 hover:bg-sky-950 hover:text-sky-200 border border-transparent hover:border-sky-500/60 transition-colors">
+                        Sec D: Tee Grid &amp; Bracing
+                    </button>
+                </div>
+
                 <span class="w-[1px] h-4 bg-slate-700 mx-0.5"></span>
                 <button id="btn-reset-view" class="px-2 py-1 rounded text-[11px] font-bold text-sky-300 bg-[#162033] hover:bg-sky-950 border border-slate-700 hover:border-sky-400 flex items-center gap-1 transition-colors" title="Zoom back out to full 1-storey house overview">
                     <i class="ph-bold ph-arrows-out-simple"></i>
@@ -169,6 +185,11 @@
                 <button id="btn-toggle-plaster-peel" class="hidden px-2.5 py-1 rounded-lg bg-orange-950 hover:bg-orange-900 border border-orange-400 text-xs font-semibold text-orange-200 flex items-center gap-1.5 transition-colors" title="Toggle Stepped Plaster Render Skin on 3D Brick Cutaways">
                     <i class="ph-fill ph-stack text-orange-300 text-sm"></i>
                     <span id="lbl-plaster-peel" class="hidden sm:inline">Plaster Skin: Stepped</span>
+                </button>
+
+                <button id="btn-toggle-ceiling-board" class="hidden px-2.5 py-1 rounded-lg bg-sky-950 hover:bg-sky-900 border border-sky-400 text-xs font-semibold text-sky-200 flex items-center gap-1.5 transition-colors" title="Peel Stepped Ceiling Boards to Inspect Full Overhead Framing Grid">
+                    <i class="ph-fill ph-layers text-sky-300 text-sm"></i>
+                    <span id="lbl-ceiling-peel" class="hidden sm:inline">Board Skin: Cutaway</span>
                 </button>
 
                 <button id="btn-open-guide" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow transition-colors">
@@ -201,9 +222,10 @@
                     <i class="ph-fill ph-Selection-background ph-bounding-box"></i>
                     <span>04 Wall &amp; Skim</span>
                 </button>
-                <button data-structure="ceiling" class="structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-[#1c2942] text-slate-300 border border-slate-800 font-semibold text-[11px] flex items-center gap-1 transition-colors">
+                <button data-structure="ceiling" class="structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-sky-950 text-sky-200 border border-sky-500/50 font-bold text-[11px] flex items-center gap-1.5 transition-colors">
                     <i class="ph-fill ph-Exclude ph-rows"></i>
                     <span>05 Ceiling</span>
+                    <span class="px-1 rounded bg-sky-950 text-sky-300 font-mono-code text-[9px]">READY</span>
                 </button>
                 <button data-structure="rooftruss" class="structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-[#1c2942] text-slate-300 border border-slate-800 font-semibold text-[11px] flex items-center gap-1 transition-colors">
                     <i class="ph-fill ph-house-line"></i>
@@ -843,7 +865,294 @@
             </div>
         </div>
 
-        <!-- UPCOMING STRUCTURE MODULE PREVIEW VIEW (03 Plastering – 06 Roof Truss) -->
+        <!-- ==================== CEILING WORKSPACE (MODULE 05: CEILING BASE SPEC REV 3) ==================== -->
+        <div id="ceiling-module-view" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden">
+            <!-- 5 Side-by-Side Ceiling Tabs (Zero Horizontal Scroll) -->
+            <div class="grid grid-cols-5 gap-1 p-1.5 bg-[#0b1120] border-b border-[#26344d] shrink-0">
+                <button data-clg-tab="clg-cutaways" class="clg-tab px-1.5 py-1.5 rounded bg-sky-600 text-white font-bold text-[11px] flex items-center justify-center border border-sky-400 transition-colors truncate">
+                    <span>1. 3D Cutaways</span>
+                </button>
+                <button data-clg-tab="clg-boards" class="clg-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center border border-slate-700 transition-colors truncate">
+                    <span>2. Boards/Zones</span>
+                </button>
+                <button data-clg-tab="clg-framing" class="clg-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center border border-slate-700 transition-colors truncate">
+                    <span>3. Grid &amp; Wind</span>
+                </button>
+                <button data-clg-tab="clg-jointing" class="clg-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center border border-slate-700 transition-colors truncate">
+                    <span>4. Screw &amp; Tape</span>
+                </button>
+                <button data-clg-tab="clg-qc" class="clg-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center gap-1 border border-slate-700 transition-colors truncate">
+                    <span>5. QC</span>
+                    <span id="clg-tab-qc-count" class="px-1 rounded bg-slate-900 text-amber-300 font-mono-code text-[9.5px]">0/12</span>
+                </button>
+            </div>
+
+            <!-- Ceiling Bento Content Area -->
+            <div class="flex-1 min-h-0 p-2.5 overflow-y-auto bg-[#0f172a]">
+
+                <!-- CLG TAB 1: 1. 3D CEILING CROSS-SECTIONS -->
+                <div id="clg-cutaways" class="clg-pane h-full flex flex-col gap-2">
+                    <!-- 4 Clickable 3D Ceiling Section Buttons -->
+                    <div class="grid grid-cols-4 gap-1.5 shrink-0">
+                        <button data-clg-sec="clg_dry" class="clg-sec-btn px-2 py-1.5 rounded-lg border-2 border-sky-400 bg-[#14283c] text-left transition-colors">
+                            <div class="font-bold text-[11px] text-white truncate">🏠 Sec A: Dry</div>
+                            <div class="font-mono-code text-[9.5px] text-sky-300">900/610 &amp; TAPE</div>
+                        </button>
+                        <button data-clg-sec="clg_wet" class="clg-sec-btn px-2 py-1.5 rounded-lg border border-slate-700 bg-[#162033] hover:border-sky-400 text-left transition-colors">
+                            <div class="font-bold text-[11px] text-white truncate">🚿 Sec B: Wet</div>
+                            <div class="font-mono-code text-[9.5px] text-emerald-300">MR &amp; MANHOLE</div>
+                        </button>
+                        <button data-clg-sec="clg_porch" class="clg-sec-btn px-2 py-1.5 rounded-lg border border-slate-700 bg-[#162033] hover:border-sky-400 text-left transition-colors">
+                            <div class="font-bold text-[11px] text-white truncate">🌬️ Sec C: Porch</div>
+                            <div class="font-mono-code text-[9.5px] text-amber-300">1.2kPa &amp; EAVE</div>
+                        </button>
+                        <button data-clg-sec="clg_grid" class="clg-sec-btn px-2 py-1.5 rounded-lg border border-slate-700 bg-[#162033] hover:border-sky-400 text-left transition-colors">
+                            <div class="font-bold text-[11px] text-white truncate">▦ Sec D: Tee</div>
+                            <div class="font-mono-code text-[9.5px] text-purple-300">GRID &amp; &gt;1.5m</div>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic 3D Ceiling Cross-Section Bento -->
+                    <div id="clg-section-bento" class="flex-1 min-h-0 flex flex-col gap-2">
+                        <!-- Populated by renderCeilingSectionBento() -->
+                    </div>
+                </div>
+
+                <!-- CLG TAB 2: 2. APPROVED SUPPLIERS, BOARDS & ORIENTATION -->
+                <div id="clg-boards" class="clg-pane hidden h-full flex flex-col justify-between gap-2">
+                    <!-- Approved 10-Year Full System Suppliers -->
+                    <div class="bento-card p-2.5 flex flex-col gap-1.5">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                            <h3 class="font-bold text-[11px] uppercase tracking-wider text-sky-300">Approved Full-System Suppliers (Pg 14–18)</h3>
+                            <span class="font-mono-code text-[9.5px] px-1.5 rounded bg-amber-950 text-amber-300 border border-amber-500/50">10-YR SYSTEM WARRANTY</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5 text-[10px]">
+                            <div class="bento-sub p-1.5 border-sky-500/40">
+                                <div class="font-bold text-sky-300">KNAUF Sdn Bhd</div>
+                                <div class="text-slate-300 leading-tight mt-0.5">Unispan 9.5mm (Dry), Wetstop 9.5mm (Wet), Securock 12.7mm (Portal).</div>
+                            </div>
+                            <div class="bento-sub p-1.5 border-emerald-500/40">
+                                <div class="font-bold text-emerald-300">GYPROC (Saint-Gobain)</div>
+                                <div class="text-slate-300 leading-tight mt-0.5">TopLine 9mm (Dry), AquaLine 9mm (Wet), Glasroc H 12.5mm (Ext).</div>
+                            </div>
+                            <div class="bento-sub p-1.5 border-amber-500/40">
+                                <div class="font-bold text-amber-300">AGP (Asia Gypsum)</div>
+                                <div class="text-slate-300 leading-tight mt-0.5">Standard 9.5mm, MR 9.5mm, Glass-Mat 9.5mm (AZ150 Battens).</div>
+                            </div>
+                        </div>
+                        <div class="text-[10px] text-slate-300 leading-tight">
+                            <b class="text-amber-300">Mandatory Full System:</b> Must use single manufacturer's full system (board + batten + screw + tape + compound) by Gamuda Land Approved Installer.
+                        </div>
+                    </div>
+
+                    <!-- Zone Board Selection Matrix -->
+                    <div class="bento-card p-2.5 flex flex-col gap-1.5">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                            <span class="font-bold text-[11px] uppercase text-sky-300">Zone Board &amp; Screw Coating Matrix (Pg 15, 20–71)</span>
+                            <span class="font-mono-code text-[9.5px] text-slate-400">Min 9.0 / 9.5mm</span>
+                        </div>
+                        <table class="w-full text-left text-[10px] border-collapse">
+                            <thead>
+                                <tr class="text-slate-400 border-b border-slate-700 text-[9.5px]">
+                                    <th class="py-0.5">Location</th>
+                                    <th class="py-0.5">Required Board</th>
+                                    <th class="py-0.5">Framing / Screw</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 text-slate-200">
+                                <tr>
+                                    <td class="py-1 font-bold text-sky-300">Internal Dry</td>
+                                    <td class="py-1">9.0–9.5mm Standard Gypsum</td>
+                                    <td class="py-1">AZ100/150 Batten + <b>Yellow Zinc</b></td>
+                                </tr>
+                                <tr class="bg-emerald-950/30">
+                                    <td class="py-1 font-bold text-emerald-300">Bathroom / Wet Kit</td>
+                                    <td class="py-1"><b>9.0–9.5mm Moisture-Resistant (Green)</b></td>
+                                    <td class="py-1">AZ100/150 (406/610) + <b>Yellow Zinc</b></td>
+                                </tr>
+                                <tr class="bg-amber-950/30">
+                                    <td class="py-1 font-bold text-amber-300">Porch / Eave / Yard</td>
+                                    <td class="py-1"><b>MR Board</b> or <b>12.5/12.7mm Glass-Mat</b></td>
+                                    <td class="py-1">AZ150 Wind Stud/Clip + <b>Grey Phos / Ruspert</b></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1 font-bold text-purple-300">Shop Office</td>
+                                    <td class="py-1">600×1200×9.5mm Press-Engraved Tile</td>
+                                    <td class="py-1">Exposed Tee Grid + Ø3mm/M4 Rod &amp; Clip</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Orientation & Staggering Rule -->
+                    <div class="bento-card p-2 grid grid-cols-2 gap-2 items-center text-[10px]">
+                        <svg viewBox="0 0 210 64" class="w-full h-14 rounded bg-[#090e1a] border border-slate-800">
+                            <rect x="12" y="8" width="186" height="48" fill="none" stroke="#64748b" stroke-width="1.2"/>
+                            <!-- Main tees along shorter room direction -->
+                            <line x1="58" y1="8" x2="58" y2="56" stroke="#38bdf8" stroke-width="2"/>
+                            <line x1="105" y1="8" x2="105" y2="56" stroke="#38bdf8" stroke-width="2"/>
+                            <line x1="152" y1="8" x2="152" y2="56" stroke="#38bdf8" stroke-width="2"/>
+                            <!-- Staggered Boards 90 deg perpendicular -->
+                            <rect x="14" y="10" width="89" height="21" fill="#e2e8f0" fill-opacity="0.22" stroke="#facc15" stroke-width="1"/>
+                            <rect x="105" y="10" width="91" height="21" fill="#e2e8f0" fill-opacity="0.22" stroke="#facc15" stroke-width="1"/>
+                            <rect x="58" y="32" width="93" height="22" fill="#e2e8f0" fill-opacity="0.22" stroke="#facc15" stroke-width="1"/>
+                            <text x="105" y="62" fill="#7dd3fc" font-size="6.8" text-anchor="middle">Main Tee &parallel; Shorter Span • Boards 90° Staggered</text>
+                        </svg>
+                        <div class="text-slate-200 space-y-0.5 leading-tight">
+                            <div class="font-bold text-sky-300">Orientation &amp; Staggering (Pg 12, 91)</div>
+                            <div>&bull; Run <b>Main Tees along SHORTER room side</b>.</div>
+                            <div>&bull; Fix gypsum boards <b>90° perpendicular</b> to furring channels with <b>staggered end joints</b> &amp; <b>0mm board gaps</b>!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLG TAB 3: 3. FRAMING GRID, WIND-LOAD & BRACING -->
+                <div id="clg-framing" class="clg-pane hidden h-full flex flex-col justify-between gap-2">
+                    <!-- Top SVG + Spacing Rules -->
+                    <div class="bento-card p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+                        <svg viewBox="0 0 245 122" class="w-full h-28 rounded bg-[#090e1a] border border-slate-800">
+                            <!-- RC Slab Soffit -->
+                            <rect x="8" y="8" width="229" height="14" fill="#475569"/>
+                            <text x="122" y="18" fill="#e2e8f0" font-size="7" font-weight="bold" text-anchor="middle">RC SOFFIT (M6 Anchor / M8 Wind Anchor • Deflection L/360 &le;12mm)</text>
+                            <!-- Wall on left -->
+                            <rect x="8" y="22" width="14" height="92" fill="#64748b"/>
+                            <!-- First hanger <=200mm from wall (vertical upwards, NOT slanted!) -->
+                            <rect x="40" y="22" width="4" height="58" fill="#38bdf8"/>
+                            <rect x="38" y="22" width="10" height="3" fill="#facc15"/>
+                            <text x="31" y="34" fill="#7dd3fc" font-size="6.5" text-anchor="middle">&le;200</text>
+                            <!-- Hangers @ 1200mm c/c -->
+                            <rect x="130" y="22" width="4" height="58" fill="#38bdf8"/>
+                            <rect x="216" y="22" width="4" height="58" fill="#38bdf8"/>
+                            <text x="86" y="35" fill="#7dd3fc" font-size="7" font-weight="bold" text-anchor="middle">&larr; Hanger &le;1200 c/c &rarr;</text>
+                            <!-- Horizontal / Diagonal Bracing when drop >1500mm -->
+                            <line x1="42" y1="50" x2="218" y2="50" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,2"/>
+                            <line x1="44" y1="76" x2="130" y2="26" stroke="#fbbf24" stroke-width="1.5"/>
+                            <text x="175" y="46" fill="#fde68a" font-size="6.8" font-weight="bold">Drop &gt;1500mm Bracing</text>
+                            <!-- Primary Channel @ 900mm c/c -->
+                            <rect x="22" y="77" width="210" height="5" fill="#a855f7"/>
+                            <!-- Secondary Battens @ 610mm (406mm wet/porch) -->
+                            <rect x="38" y="82" width="10" height="4" fill="#22d3ee"/>
+                            <rect x="92" y="82" width="10" height="4" fill="#22d3ee"/>
+                            <rect x="146" y="82" width="10" height="4" fill="#22d3ee"/>
+                            <rect x="200" y="82" width="10" height="4" fill="#22d3ee"/>
+                            <!-- Gypsum Board -->
+                            <rect x="24" y="86" width="208" height="5" fill="#f8fafc"/>
+                            <text x="128" y="103" fill="#c084fc" font-size="7" font-weight="bold" text-anchor="middle">Primary &le;900 c/c • Secondary &le;610 c/c (406 Wet/Porch)</text>
+                            <text x="128" y="114" fill="#6ee7b7" font-size="6.8" text-anchor="middle">Back-to-Back 2 Wafer Screws • Vertical Edge Support (Never Slanted!)</text>
+                        </svg>
+
+                        <div class="space-y-1 text-[10px] text-slate-200 leading-tight">
+                            <div class="bento-sub p-1.5 border-sky-500/40">
+                                <b class="text-sky-300">Standard Concealed Grid (Pg 20–37):</b><br>
+                                Hangers <b>&le;1200mm c/c</b> (1st hanger <b>&le;200mm</b> fr wall) &bull; Primary <b>&le;900mm c/c</b> &bull; Secondary <b>&le;610mm c/c</b> (Knauf Wet / Porch: <b>406mm c/c</b>).
+                            </div>
+                            <div class="bento-sub p-1.5 border-amber-500/40">
+                                <b class="text-amber-300">Drop &gt;1,500 mm Bracing (Pg 20, 24, 98):</b><br>
+                                Max unbraced drop <b>1,500mm</b>. Add horizontal &amp; diagonal mid-height bracing for drops <b>&gt;1.5m – 5.0m</b>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Card: Semi-External Wind-Load & Roof Eave Direct Clip -->
+                    <div class="bento-card p-2.5 grid grid-cols-2 gap-2 text-[10px]">
+                        <div class="bento-sub p-2 border-amber-500/50 leading-tight space-y-0.5">
+                            <div class="font-bold text-amber-300">Semi-Ext Wind-Load (&plusmn;0.9–1.2 kPa)</div>
+                            <div class="text-slate-200">Porch/Drop-off: <b>AZ150 C-Stud (45–51mm, 0.50–0.75 BMT)</b> + Top-Hat @ 406–610 c/c, <b>4× 10g/12g wafer/hex screws</b> back-to-back, <b>M8 soffit anchor</b>, lateral U-track @ <b>3000mm c/c</b> (Portal: 12.5/12.7mm Glass-Mat + 2–3mm full skim).</div>
+                        </div>
+                        <div class="bento-sub p-2 border-sky-500/40 leading-tight space-y-0.5">
+                            <div class="font-bold text-sky-300">Roof Eave &amp; Batten Good Practice</div>
+                            <div class="text-slate-200">&bull; <b>Roof Eave (Pg 42):</b> Furring channel @ <b>305mm c/c</b> on <b>DFC 90</b> clip to purlin.<br>&bull; <b>Pg 96–100:</b> Screw battens <b>back-to-back</b> (double screw on A-support); edge hanger <b>straight UP</b> (never slanted); fix <b>ABOVE waterproofing</b>!</div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Card: Access Manhole & Expansion Joint -->
+                    <div class="bento-card p-2 grid grid-cols-2 gap-2 text-[10px]">
+                        <div class="bento-sub p-1.5 leading-tight">
+                            <b class="text-emerald-300">Manhole Access Panel (Pg 15, 78, 107):</b> Only <b>450×450</b> or <b>600×600mm</b> w/ extruded aluminium trim, steel support framing &amp; <b>Approved Supplier Chop/Initial</b>!
+                        </div>
+                        <div class="bento-sub p-1.5 leading-tight">
+                            <b class="text-purple-300">Expansion &amp; Bulkheads (Pg 78, 81–85):</b> <b>66mm</b> PVC expansion joint every <b>&le;9.0m</b>; Cassette AC hung independently + casing bead.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLG TAB 4: 4. SCREWS, PAPER TAPE BAN ON MESH & 3-COAT STOPPING -->
+                <div id="clg-jointing" class="clg-pane hidden h-full flex flex-col justify-between gap-2">
+                    <!-- Top Red-Flag Alert: Fiber Mesh BANNED & Never Pre-Wet Paper Tape -->
+                    <div class="bento-card p-2.5 space-y-1.5">
+                        <div class="p-2 rounded bg-rose-950/75 border border-rose-500 text-[10px] leading-tight text-rose-100">
+                            <b class="text-rose-200">🚫 PQU BANS: NO FIBER MESH TAPE (PG 11) &amp; NEVER SOAK PAPER TAPE (PG 102)!</b><br>
+                            &bull; <b>Fiber Mesh Deteriorates:</b> Polymer fiberglass mesh degrades &amp; cracks &mdash; strictly use <b>50mm Perforated Paper Tape</b> on all board &amp; wall joints.<br>
+                            &bull; <b>Dry Paper Tape Only:</b> Pre-wetting paper tape causes expansion/shrinkage blisters &amp; lifting edges. Embed dry tape (hair-side) into <b>2:1</b> compound:water paste (pour water first!).
+                        </div>
+
+                        <!-- 3-Coat Tapered vs Butt Joint Widths + Perimeter Detail -->
+                        <div class="grid grid-cols-2 gap-2 text-[10px]">
+                            <div class="bento-sub p-2 border-sky-500/40 leading-tight">
+                                <div class="font-bold text-sky-300 mb-0.5">3-Coat Compound Widths (Pg 10, 20)</div>
+                                <div>&bull; <b>Tapered Edge:</b> 1st <b>150mm</b> &rarr; 2nd <b>200mm</b> &rarr; 3rd <b>250–275mm</b> (~15m dry/coat).</div>
+                                <div>&bull; <b>Butt (Cut) Joint:</b> 1st <b>150mm</b> &rarr; 2nd <b>250mm</b> &rarr; 3rd <b>550mm</b> wide feather!</div>
+                            </div>
+                            <div class="bento-sub p-2 border-emerald-500/40 leading-tight">
+                                <div class="font-bold text-emerald-300 mb-0.5">Wall / Tile / Beam Junctions (Pg 23, 103, 106)</div>
+                                <div>&bull; <b>Min 5mm wall gap</b> w/ flexible sealant + folded 50mm paper tape (2 coats: <b>100/150mm</b>) or <b>10×20mm Shadowline</b>.</div>
+                                <div>&bull; Plaster wall <b>10–50mm above ceiling</b> over wall tiles for L-bracket; flush beam-ceiling level.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Card: Screw Depth SVG & Spacing / Coating Rules -->
+                    <div class="bento-card p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+                        <svg viewBox="0 0 240 88" class="w-full h-22 rounded bg-[#090e1a] border border-slate-800">
+                            <!-- Board cross-section -->
+                            <rect x="8" y="34" width="224" height="28" fill="#cbd5e1"/>
+                            <rect x="8" y="60" width="224" height="3" fill="#94a3b8"/>
+                            <!-- 1. Too Deep (Tears paper) -->
+                            <rect x="39" y="18" width="4" height="36" fill="#fb7185"/>
+                            <polygon points="33,52 49,52 44,47 38,47" fill="#fb7185"/>
+                            <text x="41" y="14" fill="#fda4af" font-size="7" font-weight="bold" text-anchor="middle">❌ Too Deep</text>
+                            <text x="41" y="76" fill="#fda4af" font-size="6.5" text-anchor="middle">Tears Paper!</text>
+                            <!-- 2. Proud / Not Deep Enough -->
+                            <rect x="118" y="24" width="4" height="42" fill="#fbbf24"/>
+                            <polygon points="112,70 128,70 123,65 117,65" fill="#fbbf24"/>
+                            <text x="120" y="14" fill="#fde68a" font-size="7" font-weight="bold" text-anchor="middle">❌ Proud</text>
+                            <text x="120" y="82" fill="#fde68a" font-size="6.5" text-anchor="middle">Blocks Scraper</text>
+                            <!-- 3. Properly Set Bugle Dimple -->
+                            <rect x="196" y="20" width="4" height="40" fill="#34d399"/>
+                            <polygon points="190,62 206,62 201,58 195,58" fill="#34d399"/>
+                            <text x="198" y="14" fill="#6ee7b7" font-size="7" font-weight="bold" text-anchor="middle">✓ Proper Dimple</text>
+                            <text x="198" y="76" fill="#6ee7b7" font-size="6.5" text-anchor="middle">Paper Intact</text>
+                        </svg>
+
+                        <div class="text-[10px] text-slate-200 space-y-1 leading-tight">
+                            <div class="font-bold text-amber-300">Ceiling Screw Specs (Pg 15, 21, 29, 87–91)</div>
+                            <div>&bull; <b>Coating:</b> <b>Yellow Zinc</b> Bugle Type 'S' (#6×25–30mm) indoor; <b>Grey Phosphate / Ruspert</b> exterior/porch (stops rust stains!).</div>
+                            <div>&bull; <b>Spacing:</b> <b>150–200mm c/c</b> at staggered end joints; <b>200–300mm c/c</b> in board field; <b>10–12mm</b> from edges.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLG TAB 5: 5. CEILING QC CHECKLIST (12-ITEM BENTO) -->
+                <div id="clg-qc" class="clg-pane hidden h-full flex flex-col gap-2">
+                    <div class="bento-card px-3 py-2 flex items-center justify-between gap-2 shrink-0">
+                        <span id="clg-qc-status-text" class="font-mono-code text-xs px-2 py-0.5 rounded bg-slate-900 text-amber-300 border border-slate-700">0 / 12 Verified</span>
+                        <div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
+                            <div id="clg-qc-progress-bar" class="h-full bg-sky-400 transition-all duration-200" style="width: 0%"></div>
+                        </div>
+                        <button id="btn-reset-clg-qc" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-700 text-[10.5px] font-semibold text-slate-200 border border-slate-600 transition-colors">
+                            Reset
+                        </button>
+                    </div>
+
+                    <div id="clg-qc-bento-columns" class="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        <!-- Populated by renderCeilingQCBoard() -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- UPCOMING STRUCTURE MODULE PREVIEW VIEW (03 Plastering, 04 Wall & Skim, 06 Roof Truss) -->
         <div id="future-module-view" class="hidden flex-1 min-h-0 p-3.5 bg-[#0f172a] flex flex-col justify-between gap-3">
             <div id="future-module-content" class="space-y-3">
                 <!-- Populated dynamically when clicking 02..06 -->
@@ -1192,7 +1501,126 @@
             ]}
         ];
 
-        // Camera Zoom Presets for Rooms, 3D Brickwall Cross-Sections & Structure Modules
+        // ============================================================================
+        // 1C. GAMUDA LAND PQU CEILING BASE SPECIFICATION DATA (REV 3, NOV 2026)
+        // ============================================================================
+        const CEILING_SECTIONS = {
+            clg_dry: {
+                id: 'clg_dry',
+                name: 'Section A: Internal Dry Suspended Ceiling & L-Box Bulkhead',
+                badge: '900/610 + PAPER TAPE',
+                location: 'Living & Dining Hall Concealed Gypsum System + Curtain/Light Trough L-Box',
+                systemSpec: '9.0–9.5mm Standard Gypsum (Knauf Unispan / Gyproc TopLine / AGP) on AZ100/AZ150 Battens (10-Yr Warranty)',
+                keySpecs: [
+                    'Framing Grid (Pg 20–29): Hangers ≤1200mm c/c (1st ≤200mm fr wall, vertical UP — never slanted!), Primary ≤900mm c/c (back-to-back 2 diagonal wafer screws), Secondary ≤610mm c/c.',
+                    'Screws & Orientation (Pg 12, 21, 88): Boards 90° perpendicular w/ staggered joints & 0mm gap; Yellow Zinc Bugle Type "S" screws @ 150–200mm end joints & 200–300mm field (10–12mm fr edge, dimpled without tearing paper).',
+                    'Jointing & L-Box (Pg 10–11, 23, 81–83): 50mm DRY Perforated Paper Tape (NO Fiber Mesh, NO Pre-soaking!) + 3-coat 2:1 compound (150 / 200 / 250–275mm); ≥5mm sealant perimeter + folded tape; L-Box finished w/ metal casing bead.'
+                ],
+                layers: [
+                    { name: 'RC Slab Soffit + M6 Expansion Anchor + Vertical R203/SL35Z Hanger (≤1200 c/c)', color: '#475569', text: '#f8fafc' },
+                    { name: 'Primary Batten (≤900 c/c, Back-to-Back 2 Screws) + Secondary Furring (≤610 c/c)', color: '#38bdf8', text: '#082f49' },
+                    { name: '9.5mm Standard Gypsum Board (90° Perpendicular, Staggered, Yellow Zinc Screws)', color: '#f1f5f9', text: '#0f172a' },
+                    { name: '50mm Dry Perforated Paper Tape + 3-Coat Stopping Compound (150/200/250mm)', color: '#fde047', text: '#0f172a' },
+                    { name: 'L-Box Light Trough w/ Metal Casing Bead + Perimeter 5mm Sealant & Folded Tape', color: '#a855f7', text: '#ffffff' }
+                ],
+                redFlags: [
+                    'REJECT self-adhesive fiberglass mesh tape on board/wall joints (polymer degrades & cracks over time — Pg 11).',
+                    'NEVER soak or pre-wet perforated paper tape in water (causes shrinkage blisters & lifting edges — Pg 102).',
+                    'Check edge hanger battens are fixed straight UPWARDS to soffit, never slanted (Pg 97), and no 4-corner cross joints.'
+                ]
+            },
+            clg_wet: {
+                id: 'clg_wet',
+                name: 'Section B: Wet Bathroom MR Ceiling, Tile Junction & Access Manhole',
+                badge: 'MR GREEN + MANHOLE',
+                location: 'Bathroom & Wet Kitchen Moisture-Resistant Ceiling + 600×600mm Service Hatch',
+                systemSpec: '9.0–9.5mm Moisture-Resistant Green Board (Knauf Wetstop / Gyproc AquaLine / AGP MR) + Aluminium Manhole',
+                keySpecs: [
+                    'Wet-Area Board & Grid (Pg 15, 30–37): Moisture-Resistant Green Gypsum Board on AZ100/AZ150 battens (Secondary @ 406mm Knauf / 610mm Gyproc & AGP; Primary @ 900mm; Hangers @ 1200mm) w/ Yellow Zinc screws.',
+                    'Waterproofing & Tile-Top Plaster Band (Pg 99, 106): Fix perimeter ceiling batten ABOVE waterproofing membrane (never puncture WP!), and plaster wall 10–50mm above finished ceiling level above wall tiles for L-bracket support.',
+                    'Manhole Access Panel (Pg 15, 78–79, 107): Only 450×450mm or 600×600mm w/ extruded aluminium frame & steel framing support — cover MUST carry Approved Supplier Chop/Initial!'
+                ],
+                layers: [
+                    { name: 'Dedicated Steel Trimmer Framing Around 600×600 / 450×450mm Manhole Opening', color: '#64748b', text: '#ffffff' },
+                    { name: 'Perimeter L-Bracket Fixed ABOVE Waterproofing onto 10–50mm Plaster Band Above Tiles', color: '#f59e0b', text: '#0f172a' },
+                    { name: '9.5mm Green Moisture-Resistant Board (Wetstop / AquaLine) on 406–610mm Battens', color: '#10b981', text: '#022c22' },
+                    { name: 'Extruded Aluminium Access Frame + MR Hatch Cover w/ Approved Supplier Chop', color: '#38bdf8', text: '#082f49' }
+                ],
+                redFlags: [
+                    'NEVER screw ceiling wall tracks through bathroom waterproofing membrane (Pg 99).',
+                    'Missing 10–50mm plaster band above wall tiles leaves uneven gap & cracks at L-bracket ceiling junction (Pg 106).',
+                    'Unstamped factory-cut manhole covers without Gamuda Land Approved Supplier chop/initial must be rejected (Pg 107).'
+                ]
+            },
+            clg_porch: {
+                id: 'clg_porch',
+                name: 'Section C: Car Porch Wind-Load Soffit, Roof Eave & Shadowline',
+                badge: '±1.2kPa + GREY/RUSPERT',
+                location: 'Covered Car Porch / Semi-External Drop-Off Soffit & Sloped Roof Eave',
+                systemSpec: 'MR Board or 12.5/12.7mm Glass-Mat (Glasroc H / Securock) on AZ150 Wind-Load Studs + Grey Phosphate / Ruspert Screws',
+                keySpecs: [
+                    'Wind-Load Framing (Pg 38–66): Resists ±0.90 to ±1.20 kPa wind uplift/downlift (L/360 ≤12mm). Uses SL40Z (500/406 c/c) or 45–51mm AZ150 C-Studs & Top-Hat (406–610 c/c), L-bracket w/ M8 soffit anchor, 4× 10g/12g screws per intersection, & lateral bracing track @ 3000mm c/c.',
+                    'Roof Eave Direct Clip (Pg 42–44): Furring channel (38×28×0.50 BMT) @ 305mm c/c clipped to roof purlins via Direct Fixed Clip (DFC 90) w/ 2 hex self-drilling screws.',
+                    'Anti-Rust Screws & Shadowline (Pg 15, 46, 80, 87): Grey Phosphate or Ruspert corrosion-resistant screws mandatory outdoors; 10×20mm Shadowline Stopping Angle (2-coat flush) & mastic sealant at perimeter.'
+                ],
+                layers: [
+                    { name: 'M8 Wedge Anchor + Heavy L-Bracket + AZ150 Vertical C-Stud Struts (@ 1200 c/c)', color: '#475569', text: '#ffffff' },
+                    { name: 'Lateral Bracing U-Track (@ 3000 c/c) + Primary C-Stud & Top-Hat (@ 406–610 c/c)', color: '#f59e0b', text: '#0f172a' },
+                    { name: 'Roof Eave Direct-Fixed Clip (DFC 90) + Furring Channel (@ 305mm c/c on Purlin)', color: '#38bdf8', text: '#082f49' },
+                    { name: 'MR / 12.5mm Glass-Mat Board Fixed w/ Grey Phosphate / Ruspert Anti-Rust Screws', color: '#2dd4bf', text: '#042f2e' },
+                    { name: '10×20mm Shadowline Stopping Angle + Mastic Sealant (& 2–3mm Full Skim on Portal)', color: '#cbd5e1', text: '#0f172a' }
+                ],
+                redFlags: [
+                    'NEVER use indoor yellow-zinc or black uncoated screws in car porch/exterior soffits (rust bleeds through paint — Pg 87)!',
+                    'Missing lateral bracing track (@ 3000mm c/c) or missing 4-screw back-to-back stud fixings risks wind-uplift collapse.',
+                    'On Podium / Guard Portal Glass-Mat boards, entire board face requires 2–3mm Durabond 90 / R3 skim coat (Pg 60–66).'
+                ]
+            },
+            clg_grid: {
+                id: 'clg_grid',
+                name: 'Section D: Exposed Tee Grid, >1.5m Drop Bracing & Expansion Joint',
+                badge: '600×1200 + BRACING',
+                location: 'Study / Shop-Office Reference Bay: Exposed Grid, Butterfly Clips & High-Drop Bracing',
+                systemSpec: '600×1200×9.5mm Press-Engraved / Casoprano Tile on Main/Cross Tees + >1500mm Drop Bracing Demo',
+                keySpecs: [
+                    'Exposed Tee Grid (Pg 15, 67–77): Main Tee (24×38mm) @ 1200mm c/c along shorter room span + interlocking Cross Tee (24×28mm) @ 600mm c/c + Perimeter L or W Wall Angle.',
+                    'Eye Anchor & Butterfly Clip (Pg 69–77): M6 × 60mm Eye Anchor drilled ~50mm into RC soffit (min 35mm embed, claw-hammer locked) + Ø3mm GI / M4 continuous suspension rod (≤1200×1200 c/c, ≤200mm fr wall) + Adjustable Butterfly Clip.',
+                    'Drop >1.5m Bracing & Expansion Joint (Pg 20, 24, 78, 98, 103): Diagonal & horizontal bracing mandatory when drop >1500mm; 66mm PVC Ceiling Expansion Joint every ≤9.0m; terminate RC beam & ceiling flush w/ paper tape.'
+                ],
+                layers: [
+                    { name: 'M6 Eye Anchor (≥35–50mm Soffit Embed) + Ø3mm / M4 Rod + Adjustable Butterfly Clip', color: '#facc15', text: '#0f172a' },
+                    { name: 'Diagonal & Horizontal Mid-Height Bracing Struts (Mandatory for Drop > 1,500mm)', color: '#f97316', text: '#ffffff' },
+                    { name: 'Main Tee (@ 1200 c/c Shorter Side) + Interlocked Cross Tee (@ 600 c/c) + W-Angle', color: '#94a3b8', text: '#0f172a' },
+                    { name: '600×1200×9.5mm Press-Engraved Gypsum Tile + 66mm Expansion Joint (≤9.0m Span)', color: '#e2e8f0', text: '#0f172a' }
+                ],
+                redFlags: [
+                    'Suspension drops >1,500mm without mid-height horizontal/diagonal bracing will sway and crack perimeter joints (Pg 98).',
+                    'Never splice/hook bent scrap wires in place of continuous Ø3mm/M4 rods + proper butterfly clips & M6 eye anchors.',
+                    'Rectify all staircase ceiling defects BEFORE dismantling scaffolding (handrails block re-scaffolding later — Pg 105).'
+                ]
+            }
+        };
+
+        const CEILING_QC_ITEMS = [
+            { col: 'A. System, Framing & Suspension', items: [
+                { title: '1. Approved 10-Yr Full System & Installer', desc: 'Knauf / Gyproc / AGP full matched system by GL Approved Installer.' },
+                { title: '2. Board Type Matches Dry / Wet / Ext Zone', desc: '9.0–9.5mm Std (Dry), MR Green (Toilet/Wet Kit), MR/Glass-Mat (Porch).' },
+                { title: '3. Grid Spacing & Straight-Up Edge Hanger', desc: 'Hanger ≤1200 (1st ≤200 fr wall, straight UP), Pri ≤900, Sec ≤610/406.' },
+                { title: '4. Back-to-Back 2 Screws & >1.5m Bracing', desc: 'Battens screwed back-to-back (2 screws); horiz/diag bracing if drop >1.5m.' },
+                { title: '5. Porch Wind-Load (1.2kPa) & Eave DFC 90', desc: 'AZ150 studs, M8 anchor, 4 screws/node, 3m lateral track; Eave @ 305 c/c.' },
+                { title: '6. Above Waterproofing & 10–50mm Plaster', desc: 'Track fixed ABOVE WP; wall plastered 10–50mm above ceiling over tiles.' }
+            ]},
+            { col: 'B. Screws, Paper Tape, Joints & Manhole', items: [
+                { title: '7. Screw Coating (Yellow Zinc vs Grey/Ruspert)', desc: 'Yellow Zinc Type S indoor; Grey Phosphate / Ruspert anti-rust outdoors.' },
+                { title: '8. Screw Spacing & Proper Bugle Dimple', desc: '150–200mm ends, 200–300mm field, 10–12mm edge; dimpled (no torn paper).' },
+                { title: '9. 90° Staggered Boards & 0mm Panel Gap', desc: 'Main tee ∥ short span; boards 90° staggered, tight joints, damaged out.' },
+                { title: '10. 50mm DRY Paper Tape (NO Fiber Mesh!)', desc: 'Fiber mesh BANNED; paper tape NOT pre-wet/soaked; zero air bubbles.' },
+                { title: '11. 2:1 Compound (150/200/250) & Sealant', desc: 'Water first 2:1 mix; 3 coats (550mm butt); ≥5mm wall sealant + folded tape.' },
+                { title: '12. Manhole (450/600) Trim & Supplier Chop', desc: 'Aluminium trim + steel frame; Approved Supplier chop/initial on hatch cover.' }
+            ]}
+        ];
+
+        // Camera Zoom Presets for Rooms, 3D Brickwall Cross-Sections & 3D Ceiling Cross-Sections
         const CAMERA_VIEWS = {
             overview:     { pos: [11.8, 13.5, 15.2], target: [0.3, 0.5, 0.7] },
             living:       { pos: [9.4, 7.6, 8.2],    target: [3.1, 0.25, -0.8] },
@@ -1206,27 +1634,20 @@
             wet_kerb:     { pos: [-1.8, 3.4, 1.2],   target: [-5.3, 0.85, -3.5] },
             lintel_stiff: { pos: [0.8, 3.1, 0.6],    target: [-1.8, 1.35, -4.9] },
             me_chase:     { pos: [3.4, 2.8, 3.6],    target: [-0.35, 0.95, 1.6] },
-            // Future Modules 03–06
+            // Module 05 Ceiling Overview & 4 Close-Up 3D Overhead Cutaway Zooms
+            ceiling:      { pos: [11.6, 10.8, 14.2], target: [0.2, 2.25, 0.6] },
+            clg_dry:      { pos: [7.6, 4.9, 4.8],    target: [3.1, 2.45, -1.8] },
+            clg_wet:      { pos: [-0.8, 4.7, 1.9],   target: [-4.6, 2.45, -3.1] },
+            clg_porch:    { pos: [8.4, 4.6, 10.6],   target: [3.1, 2.42, 5.5] },
+            clg_grid:     { pos: [1.5, 5.0, 6.8],    target: [-3.5, 2.55, 1.3] },
+            // Future Modules 03, 04, 06
             plastering:   { pos: [8.2, 7.5, 6.8],    target: [0.0, 1.1, -3.5] },
             wallskim:     { pos: [7.6, 5.5, 2.2],    target: [3.2, 0.7, -4.6] },
-            ceiling:      { pos: [10.5, 11.2, 12.0], target: [0.0, 1.8, -1.0] },
             rooftruss:    { pos: [12.8, 14.5, 14.2], target: [0.3, 2.2, 0.2] }
         };
 
-        // Structure / Trade Module Definitions (02–06 Ready for Future PDF Specs)
+        // Structure / Trade Module Definitions (03, 04, 06 Ready for Future PDF Specs)
         const STRUCTURE_MODULES = {
-            brickwall: {
-                badge: 'MOD 02: BRICKWALL',
-                title: 'MODULE 02: BRICKWALL WORKMANSHIP',
-                icon: 'ph-wall',
-                summary: 'Inspect clay/cement brick bonding, mortar joint thickness, stiffener columns, lintels, and damp-proof courses on this 1-storey house.',
-                zones: [
-                    'Mortar bed & perpends (10mm nominal full mortar fill, no daylight gaps)',
-                    'Exmet brick reinforcement mesh every 4th course & wall-to-column starter bars',
-                    'Precast RC lintel minimum bearing length over Kitchen, Toilet & Bedroom openings',
-                    'Damp Proof Course (DPC) membrane along ground-floor perimeter walls'
-                ]
-            },
             plastering: {
                 badge: 'MOD 03: PLASTERING',
                 title: 'MODULE 03: INTERNAL & EXTERNAL PLASTERING',
@@ -1249,18 +1670,6 @@
                     'Glancing-light check for sanding marks, pinholes, and undulations prior to sealer',
                     'Wall substrate moisture & pH alkalinity check before 1 coat sealer + 2 coats finish',
                     'Wet-area cement-board / plaster preparation where non-tiled upper walls meet ceiling'
-                ]
-            },
-            ceiling: {
-                badge: 'MOD 05: CEILING',
-                title: 'MODULE 05: FIBROUS / GYPSUM CEILING BOARD',
-                icon: 'ph-rows',
-                summary: 'Inspect galvanized suspension framing, hanger rod spacing, moisture-resistant boards in Toilet/Porch, and shadowline joints.',
-                zones: [
-                    'Moisture-resistant green gypsum / cement board in Toilet & Exterior Car Porch soffit',
-                    'Main channel, furring channel & rod hanger pitch + perimeter wall angle fixing',
-                    'Flush jointing tape & compound (zero visible board seams under grazing light)',
-                    'Access manhole panel framing & M&E downlight cut-out reinforcement'
                 ]
             },
             rooftruss: {
@@ -1318,7 +1727,7 @@
             return tex;
         }
 
-        function createTileTexture(baseHex, groutHex, fleckHex, px, repX, repY, groutPx = 1, expEvery = 0) {
+        function createTileTexture(baseHex, groutHex, fleckHex, px, repX, repY, groutPx = 1) {
             return makePixelCanvasTex(px, px, (ctx, w, h) => {
                 ctx.fillStyle = baseHex;
                 ctx.fillRect(0, 0, w, h);
@@ -1353,8 +1762,13 @@
         const highlightOverlays = {};
         const brickHitMeshes = [];
         const brickHighlightOverlays = {};
+        const ceilingHitMeshes = [];
+        const ceilingHighlightOverlays = {};
         let dollhouseWallsGroup = null;
         let brickwallShowcaseGroup = null;
+        let ceilingShowcaseGroup = null;
+        let ceilingBoardPeelGroup = null;
+        let ceilingBoardSteppedVisible = true;
         let plasterPeelGroup = null;
         let kitchenUpperGroup = null;
         let plasterSteppedVisible = true;
@@ -1366,6 +1780,12 @@
         const brickItemRegistry = [];
         let selectedBrickSecId = 'dpc_ties';
         const checkedBrickQC = new Set();
+        let hoveredCeilingSecId = null;
+        let pillHoveredCeilingSecId = null;
+        let hoveredCeilingItem = null;
+        const ceilingItemRegistry = [];
+        let selectedCeilingSecId = 'clg_dry';
+        const checkedCeilingQC = new Set();
         let guideOpen = false;
         let activeStructure = 'tiling';
         let activeSurfaceCode = 'POL';
@@ -1414,7 +1834,6 @@
             scene.background = new THREE.Color(0x131c2e);
 
             camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 140);
-            // Optimal Isometric Dollhouse Angle: Every single room floor is unobstructed & visible at once
             camera.position.set(11.8, 13.5, 15.2);
 
             renderer = new THREE.WebGLRenderer({
@@ -1433,7 +1852,6 @@
             controls.maxDistance = 30;
             controls.maxPolarAngle = Math.PI / 2.08;
             controls.addEventListener('start', () => {
-                // Stop automatic camera lerp immediately if user grabs/orbits manually
                 camAnimActive = false;
             });
             controls.update();
@@ -1442,6 +1860,7 @@
             buildHouseFloors();
             buildDollhouseWalls();
             buildBrickwallCutawayShowcase();
+            buildCeilingCutawayShowcase();
             buildLivingDiningFurniture();
             buildKitchenFurniture();
             buildBathroomFurniture();
@@ -1451,7 +1870,6 @@
             resizeHDVoxelBuffer();
         }
 
-        // Permanent HD Voxel Buffer: Math.floor(w / 1.35) x Math.floor(h / 1.35)
         function resizeHDVoxelBuffer() {
             const w = window.innerWidth;
             const h = window.innerHeight;
@@ -1461,7 +1879,6 @@
             renderer.setSize(Math.max(320, Math.floor(w / 1.35)), Math.max(240, Math.floor(h / 1.35)), false);
         }
 
-        // Smoothly shifts projection center to the visible left 3D viewport when right side panel is open
         function applySidePanelViewOffset(immediate = false) {
             const fullW = window.innerWidth;
             const fullH = window.innerHeight;
@@ -1504,28 +1921,17 @@
             }, 16, 16);
             g.add(box(20.5, 0.36, 19.5, 0xffffff, 0, -0.28, 1.0, { map: grassTex }));
 
-            // Concrete House Plinth & Driveway Apron
             g.add(box(14.0, 0.2, 10.2, 0x3b495e, 0, -0.08, -0.5));
             g.add(box(7.4, 0.16, 4.4, 0x334155, 3.1, -0.10, 5.5));
-            // Asphalt Road Strip in front
             g.add(box(20.5, 0.06, 2.2, 0x1e293b, 0, -0.08, 8.7));
             g.add(box(2.2, 0.07, 0.16, 0xfacc15, -4.5, -0.04, 8.7));
             g.add(box(2.2, 0.07, 0.16, 0xfacc15, 2.5, -0.04, 8.7));
 
-            // Trimmed Tropical Garden Hedges
             g.add(box(5.4, 0.42, 0.65, 0x166534, -3.5, 0.16, 4.35));
             g.add(box(5.1, 0.25, 0.48, 0x22c55e, -3.5, 0.42, 4.35));
             scene.add(g);
         }
 
-        /*
-          CLEAN 1-STOREY FLOORPLAN (All 5 rooms open & unobstructed from front-right isometric camera):
-          - Bathroom / Toilet (Wet Recessed -0.05m): X [-6.6 to -3.8] (2.8m), Z [-5.2 to -1.0] (4.2m) -> Center (-5.2, -3.1)
-          - Kitchen (Tiled):                         X [-3.8 to -0.4] (3.4m), Z [-5.2 to -1.0] (4.2m) -> Center (-2.1, -3.1)
-          - Master Bedroom (Timber Laminate Ref):    X [-6.6 to -0.4] (6.2m), Z [-1.0 to +3.6] (4.6m) -> Center (-3.5, +1.3)
-          - Living & Dining Room (Tiled):            X [-0.4 to +6.6] (7.0m), Z [-5.2 to +3.6] (8.8m) -> Center (+3.1, -0.8)
-          - Covered Car Porch (Exterior Tiled):      X [-0.4 to +6.6] (7.0m), Z [+3.6 to +7.4] (3.8m) -> Center (+3.1, +5.5)
-        */
         function registerRoomFloor(id, w, d, cx, cz, yTop, tex, isTiled) {
             const slabH = 0.10;
             const mesh = box(w, slabH, d, 0xffffff, cx, yTop - slabH / 2, cz, {
@@ -1537,7 +1943,6 @@
             scene.add(mesh);
             floorHitMeshes.push(mesh);
 
-            // Faint Translucent Fill + Crisp Glowing Perimeter Border Line
             const group = new THREE.Group();
             const fillGeo = new THREE.PlaneGeometry(w - 0.08, d - 0.08);
             const hlColor = isTiled ? 0x2dd4bf : 0xf59e0b;
@@ -1567,27 +1972,20 @@
         }
 
         function buildHouseFloors() {
-            // 1. Toilet (Wet Area): Recessed -0.05m drop (yTop = 0.05 vs main house 0.10), 300x300 P3 textured grid
             const toiletTex = createTileTexture('#94a3b8', '#475569', '#cbd5e1', 12, 9, 13, 1);
             registerRoomFloor('toilet', 2.8, 4.2, -5.2, -3.1, 0.05, toiletTex, true);
-            // Visible 50mm kerb/threshold step between Toilet and Bedroom/Corridor
             scene.add(box(2.8, 0.06, 0.12, 0xe2e8f0, -5.2, 0.08, -1.0));
 
-            // 2. Kitchen: 600x600 Warm Grey Matt Porcelain
             const kitchenTex = createTileTexture('#d6d3d1', '#78716c', '#e7e5e4', 16, 6, 7, 1);
             registerRoomFloor('kitchen', 3.4, 4.2, -2.1, -3.1, 0.10, kitchenTex, true);
 
-            // 3. Living & Dining: 600x600 Ivory Homogeneous Porcelain (3mm thin non-sanded grout)
             const livingTex = createTileTexture('#efeae1', '#a8a29e', '#fafaf9', 18, 10, 13, 1);
             registerRoomFloor('living', 7.0, 8.8, 3.1, -0.8, 0.10, livingTex, true);
 
-            // 4. Covered Car Porch: 600x600 Dark Stone Exterior Porcelain with wider 5mm Sanded Grout (2px)
             const porchTex = createTileTexture('#64748b', '#1e293b', '#94a3b8', 16, 11, 6, 2);
             registerRoomFloor('porch', 7.0, 3.8, 3.1, 5.5, 0.06, porchTex, true);
-            // Visible Exterior Movement Control Joint across middle of Car Porch (≤9.0 m² rule!)
             scene.add(box(0.07, 0.015, 3.75, 0xf59e0b, 3.1, 0.068, 5.5));
 
-            // 5. Master Bedroom: Warm Timber Laminate Plank Floor (Non-Tiled Reference)
             const bedTex = createTimberTexture(6, 5);
             registerRoomFloor('bedroom', 6.2, 4.6, -3.5, 1.3, 0.10, bedTex, false);
         }
@@ -1599,46 +1997,34 @@
             const partCol = 0xcbd5e1;
             const brickCap = 0xb45309;
 
-            // Rear Exterior Wall (2.3m tall backdrop)
             g.add(box(13.42, 2.3, 0.22, extCol, 0, 1.20, -5.2));
-            // Left Exterior Wall (2.3m along Toilet, stepping down to 1.25m along Bedroom for clear view)
             g.add(box(0.22, 2.3, 4.3, extCol, -6.6, 1.20, -3.1));
             g.add(box(0.22, 1.25, 4.6, extCol, -6.6, 0.68, 1.3));
             g.add(box(0.14, 0.03, 4.55, brickCap, -6.6, 1.31, 1.3));
 
-            // Right Exterior Cutaway Wall (0.55m low wall so Living & TV Console are 100% unobstructed from isometric camera)
             g.add(box(0.22, 0.55, 8.8, extCol, 6.6, 0.33, -0.8));
             g.add(box(0.14, 0.03, 8.7, brickCap, 6.6, 0.61, -0.8));
 
-            // Front Cutaway Wall (0.40m height across Bedroom & Living Front, leaving Main Door opening at X [1.3 to 2.4])
             g.add(box(7.9, 0.40, 0.22, extCol, -2.65, 0.25, 3.6));
             g.add(box(7.8, 0.03, 0.14, brickCap, -2.65, 0.46, 3.6));
             g.add(box(4.2, 0.40, 0.22, extCol, 4.5, 0.25, 3.6));
             g.add(box(4.1, 0.03, 0.14, brickCap, 4.5, 0.46, 3.6));
-            // Timber Door Threshold at Main Entrance
             g.add(box(1.15, 0.05, 0.24, 0x78350f, 1.85, 0.12, 3.6));
 
-            // Mid-Low Interior Partitions (1.25m height)
-            // Toilet | Kitchen partition (X = -3.8, Z [-5.2 to -1.0])
             g.add(box(0.16, 1.25, 4.2, partCol, -3.8, 0.68, -3.1));
-            // Toilet/Kitchen | Bedroom partition (Z = -1.0, doorway to Toilet at X [-5.0 to -4.2])
             g.add(box(1.6, 1.25, 0.16, partCol, -5.8, 0.68, -1.0));
             g.add(box(3.8, 1.25, 0.16, partCol, -2.3, 0.68, -1.0));
-            // Kitchen/Bedroom | Living/Dining partition (X = -0.4, wide open kitchen arch Z [-3.2 to -1.4], bedroom door Z [0.4 to 1.3])
             g.add(box(0.16, 1.25, 1.9, partCol, -0.4, 0.68, -4.15));
             g.add(box(0.16, 1.25, 1.8, partCol, -0.4, 0.68, -0.5));
             g.add(box(0.16, 1.25, 2.3, partCol, -0.4, 0.68, 2.45));
 
-            // Living/Dining Perimeter Tile Skirting + Pink 8mm Polystyrene Foam Cutaway Callout at Back-Right Corner!
             g.add(box(6.1, 0.13, 0.04, 0xd6d3d1, 2.7, 0.165, -5.07));
-            g.add(box(0.75, 0.08, 0.06, 0xec4899, 6.15, 0.13, -5.06)); // Visible 8mm pink foam cutaway detail!
+            g.add(box(0.75, 0.08, 0.06, 0xec4899, 6.15, 0.13, -5.06));
 
-            // Tiled Bathroom Wet Walls (Rear & Left Shower Wall)
             const wetWallTex = createTileTexture('#bae6fd', '#64748b', '#e0f2fe', 12, 7, 5, 1);
             g.add(box(2.65, 2.1, 0.04, 0xffffff, -5.2, 1.12, -5.07, { map: wetWallTex }));
             g.add(box(0.04, 2.1, 4.05, 0xffffff, -6.47, 1.12, -3.1, { map: wetWallTex }));
 
-            // Kitchen Glazed Subway Tile Backsplash
             const bsTex = createTileTexture('#f1f5f9', '#94a3b8', '#ffffff', 10, 9, 3, 1);
             g.add(box(3.15, 0.72, 0.04, 0xffffff, -2.1, 1.38, -5.07, { map: bsTex }));
 
@@ -1656,7 +2042,6 @@
             brickwallShowcaseGroup.add(hitMesh);
             brickHitMeshes.push(hitMesh);
 
-            // Faint Translucent Volume Glow + Crisp Highlight Outline Box
             const hlGroup = new THREE.Group();
             const fillMat = new THREE.MeshBasicMaterial({
                 color: 0xf97316,
@@ -1678,7 +2063,6 @@
             brickHighlightOverlays[secId] = { fillMat, edgeMat };
         }
 
-        // Registers an individual 3D brickwall component so hovering lights it up brightly & shows its name
         function registerBrickItem(mesh, key, name, badge, detail, secId, glowHex = 0xfef08a, pad = 0.025) {
             if (!mesh || !mesh.geometry) return;
             mesh.userData.brickItemKey = key;
@@ -1704,36 +2088,22 @@
                 opacity: 0.0,
                 depthWrite: false
             });
-            const fillMesh = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), fillMat);
-            hlGroup.add(fillMesh);
+            hlGroup.add(new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), fillMat));
 
             const edgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(sx + 0.012, sy + 0.012, sz + 0.012));
-            const edgeMat = new THREE.LineBasicMaterial({
-                color: glowHex,
-                transparent: true,
-                opacity: 0.0
-            });
-            const edgeLine = new THREE.LineSegments(edgeGeo, edgeMat);
-            hlGroup.add(edgeLine);
+            const edgeMat = new THREE.LineBasicMaterial({ color: glowHex, transparent: true, opacity: 0.0 });
+            hlGroup.add(new THREE.LineSegments(edgeGeo, edgeMat));
 
             brickwallShowcaseGroup.add(hlGroup);
 
             brickItemRegistry.push({
-                key,
-                name,
-                badge,
-                detail,
-                secId,
-                mat,
-                origEmissive,
-                origEmissiveIntensity,
+                key, name, badge, detail, secId, mat,
+                origEmissive, origEmissiveIntensity,
                 glowColor: new THREE.Color(glowHex),
-                fillMat,
-                edgeMat
+                fillMat, edgeMat
             });
         }
 
-        // Helper to lay true individual 3D Stretcher-Bond Voxel Bricks with visible 10mm mortar bed & head joints
         function addIndividualBrickCourses(targetGroup, opts) {
             const {
                 startX, startZ, axis = 'x', length = 2.0, courses = 12, baseY = 0.12,
@@ -1742,17 +2112,14 @@
                 stepCutaway = false, itemInfo = null
             } = opts;
 
-            const pitch = brickL + joint;
             const coursePitch = brickH + joint;
 
             for (let c = 0; c < courses; c++) {
                 const cy = baseY + c * coursePitch + brickH / 2;
-                // Stepped cross-section profile so higher courses peel back cleanly to expose Exmet, DPC & Ties!
                 const activeLen = stepCutaway
                     ? Math.max(brickL * 1.4, length - Math.max(0, c - 2) * 0.16)
                     : length;
 
-                // Continuous 10mm Horizontal Mortar Bed underneath course
                 if (axis === 'x') {
                     const bedM = box(activeLen, joint, brickB - 0.015, mortarColor, startX + activeLen / 2, cy - (brickH + joint) / 2, startZ);
                     targetGroup.add(bedM);
@@ -1763,7 +2130,6 @@
                     if (itemInfo) registerBrickItem(bedM, itemInfo.key + '_mortar', 'Mortar Joint (10mm Bed)', '1:4 OPC MORTAR', 'Full 10mm mortar bed & perpend joints with zero daylight voids.', itemInfo.secId, 0xfef08a, 0.015);
                 }
 
-                // Staggered Stretcher Bond with Half-Bat Closure at alternating courses
                 let cursor = 0;
                 const isOdd = c % 2 === 1;
                 let idx = 0;
@@ -1778,7 +2144,6 @@
                         const brM = box(actualL, brickH, brickB, col, startX + cursor + actualL / 2, cy, startZ);
                         targetGroup.add(brM);
                         if (itemInfo) registerBrickItem(brM, itemInfo.key, itemInfo.name, itemInfo.badge, itemInfo.detail, itemInfo.secId, itemInfo.glowHex || 0xfdba74, 0.018);
-                        // 10mm Vertical Perpend Head Joint
                         if (cursor + actualL + joint <= activeLen + 0.005) {
                             targetGroup.add(box(joint, brickH, brickB - 0.015, mortarColor, startX + cursor + actualL + joint / 2, cy, startZ));
                         }
@@ -1802,7 +2167,6 @@
             plasterPeelGroup = new THREE.Group();
             g.add(plasterPeelGroup);
 
-            // Pixel Expanded-Metal Exmet Texture (Cyan-Silver Diamond Lattice)
             const exmetTex = makePixelCanvasTex(16, 8, (ctx, w, h) => {
                 ctx.fillStyle = '#083344';
                 ctx.fillRect(0, 0, w, h);
@@ -1813,7 +2177,6 @@
                 }
             }, 6, 1);
 
-            // Pixel Galvanised Wire Mesh Texture (for RC/Brick Plaster Interface & Chase Patch)
             const wireMeshTex = makePixelCanvasTex(16, 16, (ctx, w, h) => {
                 ctx.fillStyle = 'rgba(15,23,42,0.25)';
                 ctx.fillRect(0, 0, w, h);
@@ -1824,33 +2187,26 @@
                 }
             }, 4, 4);
 
-            // Low Base Reference Perimeter Walls so entire 1-storey house footprint stays grounded
             const clayWallTex = createTileTexture('#b45309', '#94a3b8', '#9a3412', 16, 14, 3, 2);
             g.add(box(0.18, 0.48, 8.8, 0xffffff, 6.6, 0.29, -0.8, { map: clayWallTex }));
             g.add(box(7.9, 0.36, 0.18, 0xffffff, -2.65, 0.23, 3.6, { map: clayWallTex }));
             g.add(box(4.2, 0.36, 0.18, 0xffffff, 4.5, 0.23, 3.6, { map: clayWallTex }));
             g.add(box(0.18, 0.95, 4.5, 0xffffff, -6.6, 0.52, 1.3, { map: clayWallTex }));
 
-            // ========================================================================
-            // SECTION A: PERIMETER WALL CROSS-SECTION (DPC + 22G EXMET + Ø6mm COLUMN TIES)
-            // Location: Rear Living/Dining Wall X [0.35 to 5.6], Z = -5.2
-            // ========================================================================
-            // 1. Sliced RC Structural Column at X = 0.55, Z = -5.2 (Cutaway reveals internal rebar cage!)
+            // SECTION A: DPC, EXMET & COLUMN TIES
             const rcColA = box(0.38, 2.35, 0.32, 0x64748b, 0.55, 1.22, -5.2);
             g.add(rcColA);
             registerBrickItem(rcColA, 'rc_col_a', 'RC Column (Sliced Cutaway)', 'STRUCTURAL RC', 'Reinforced concrete column restraining brick wall end with starter/tie anchors.', 'dpc_ties', 0xe2e8f0, 0.02);
-            g.add(box(0.22, 1.65, 0.10, 0x334155, 0.58, 1.18, -5.03)); // Cutaway pocket revealing column rebar
+            g.add(box(0.22, 1.65, 0.10, 0x334155, 0.58, 1.18, -5.03));
             [0.50, 0.66].forEach(rx => {
                 g.add(box(0.025, 2.15, 0.025, 0xcbd5e1, rx, 1.20, -5.02));
             });
 
-            // 2. Ground Beam / RC Plinth Kerb beneath Course 1
             const plinthA = box(4.75, 0.14, 0.24, 0x475569, 3.12, 0.12, -5.2);
             g.add(plinthA);
             registerBrickItem(plinthA, 'plinth_a', 'Ground Beam / RC Plinth', 'FOUNDATION BASE', 'Level, swept & pre-wet supporting base below Course C1 and DPC.', 'dpc_ties', 0x93c5fd, 0.02);
 
-            // 3. Individual Stepped 3D Clay Brick Courses (16 courses, stepped cutaway from right to left!)
-            const cPitch = 0.096; // 0.082 brick + 0.014 mortar
+            const cPitch = 0.096;
             const cBaseY = 0.19;
             addIndividualBrickCourses(g, {
                 startX: 0.74, startZ: -5.2, axis: 'x', length: 4.55, courses: 17,
@@ -1866,19 +2222,16 @@
                 }
             });
 
-            // 4. BS 743 Hessian Lead-Foil DPC Sheet above Course 1 (≥150mm above external ground, protruding slightly with yellow lap edge!)
             const dpcY = cBaseY + cPitch;
             const dpcSheet = box(4.62, 0.022, 0.21, 0x090d16, 3.05, dpcY, -5.2);
             g.add(dpcSheet);
             registerBrickItem(dpcSheet, 'dpc_sheet', 'DPC — Damp Proof Course', 'BS 743 TYPE 5D', 'Hessian lead-foil DPC (≥4.34 kg/m²) on 20mm (1:1) mortar above C1, ≥150mm above ground.', 'dpc_ties', 0xfacc15, 0.03);
-            // Highlighted 225mm DPC Lap Splice Demo Pad in bright yellow/black hazard trim
             const dpcLap = box(0.45, 0.032, 0.23, 0xfacc15, 4.35, dpcY + 0.004, -5.19);
             g.add(dpcLap);
             g.add(box(0.41, 0.036, 0.21, 0x0f172a, 4.35, dpcY + 0.006, -5.19));
             registerBrickItem(dpcLap, 'dpc_lap', 'DPC Joint Lap (≥225mm)', 'MIN 225mm LAP', 'DPC joint lap ≥225mm (corner lap ≥112mm) with zero bridging or mortar voids.', 'dpc_ties', 0xfef08a, 0.03);
 
-            // 5. 62mm Wide 22-Gauge Exmet Expanded Metal Strips protruding out of every 4th Course! (Courses 4, 8, 12, 16)
-            [4, 8, 12, 16].forEach((cIdx, i) => {
+            [4, 8, 12, 16].forEach((cIdx) => {
                 const ey = cBaseY + cIdx * cPitch;
                 const stripLen = Math.max(1.3, 4.85 - Math.max(0, cIdx - 2) * 0.14);
                 const exmetM = box(stripLen, 0.016, 0.11, 0xffffff, 0.74 + stripLen / 2, ey, -5.16, {
@@ -1890,23 +2243,17 @@
                 registerBrickItem(exmetM, 'exmet_mesh', 'Exmet (Bed-Joint Mesh)', '62mm • MIN 22G', 'Galvanised expanded metal (min 22G / 0.71mm) every 4th course (~300mm) in 112mm walls; 150mm lap.', 'dpc_ties', 0x22d3ee, 0.035);
             });
 
-            // 6. Ø6mm × 300mm Double-Hooked Mild Steel Bonding Ties at every 6th Course (450mm c/c: Courses 6 & 12)
             [6, 12].forEach((cIdx) => {
                 const ty = cBaseY + cIdx * cPitch + 0.005;
-                const tieGroup = new THREE.Group();
                 const barM = box(0.68, 0.024, 0.024, 0xfbbf24, 0.88, ty, -5.06, { emissive: 0xd97706, emissiveIntensity: 0.4 });
                 const hookL = box(0.024, 0.09, 0.024, 0xfbbf24, 0.55, ty + 0.035, -5.06);
                 const hookR = box(0.024, 0.09, 0.024, 0xfbbf24, 1.21, ty + 0.035, -5.06);
-                tieGroup.add(barM, hookL, hookR);
-                g.add(tieGroup);
-
-                // Register each part under shared key 'bonding_ties' so hovering any tie highlights all ties cleanly
+                g.add(barM, hookL, hookR);
                 [barM, hookL, hookR].forEach(part => {
                     registerBrickItem(part, 'bonding_ties', 'Bonding Ties (RC Column)', 'Ø6×300mm • 450c/c', 'Ø6mm × 300mm double-hooked mild steel every 6th course (450mm c/c) cast into RC column.', 'dpc_ties', 0xfbbf24, 0.03);
                 });
             });
 
-            // 7. Stepped Plaster Skin + Plaster Wire Mesh at RC Column / Brick Junction + 3 Red Level Pegs (≤1.2m apart)
             const wireMeshM = box(0.32, 1.85, 0.015, 0xffffff, 0.74, 1.15, -5.09, {
                 map: wireMeshTex,
                 transparent: true,
@@ -1915,32 +2262,25 @@
             g.add(wireMeshM);
             registerBrickItem(wireMeshM, 'plaster_mesh', 'Plaster Wire Mesh', 'RC/BRICK JUNCTION', 'Pressed into wet render base coat across RC/brick joint (never nailed dry; does not replace Exmet).', 'dpc_ties', 0xc084fc, 0.025);
 
-            // 3 Red-Painted Plaster Level Pegs (≤1.2m spacing, protruding & visible!)
             [[1.55, 0.55], [2.75, 0.55], [3.95, 0.55], [1.55, 1.55], [2.75, 1.55]].forEach(([px, py]) => {
-                g.add(box(0.09, 0.07, 0.05, 0x94a3b8, px, py, -5.09)); // Mortar gob
+                g.add(box(0.09, 0.07, 0.05, 0x94a3b8, px, py, -5.09));
                 const pegM = box(0.05, 0.05, 0.065, 0xef4444, px, py, -5.075, { emissive: 0xdc2626, emissiveIntensity: 0.55 });
                 g.add(pegM);
                 registerBrickItem(pegM, 'level_pegs', 'Level Pegs (Red Sprayed)', 'MAX 1.2m SPACING', 'Min 3 red-sprayed level pegs per wall at ≤1.2m spacing; remains visible after plastering.', 'dpc_ties', 0xf87171, 0.03);
             });
 
-            // Toggleable Stepped Plaster Render Layers (Peelable via Top Bar button!)
             const basePlasterM = box(1.45, 1.95, 0.025, 0xcbd5e1, 1.48, 1.17, -5.08);
             const finishPlasterM = box(0.95, 1.95, 0.032, 0xf1f5f9, 1.22, 1.17, -5.07);
             plasterPeelGroup.add(basePlasterM, finishPlasterM);
             registerBrickItem(basePlasterM, 'plaster_mesh', 'Plaster & Mesh Layer', 'STEPPED RENDER', 'Cement-sand render coat & wire mesh at RC/brick junction; never nails dry mesh.', 'dpc_ties', 0xc084fc, 0.02);
             registerBrickItem(finishPlasterM, 'plaster_mesh', 'Plaster & Mesh Layer', 'FINISH RENDER', 'Smooth stepped finish plaster coat shown in cutaway for layer inspection.', 'dpc_ties', 0xc084fc, 0.02);
 
-            // Right-end RC Column at X = 5.55
             const rcColRight = box(0.34, 2.35, 0.30, 0x64748b, 5.55, 1.22, -5.2);
             g.add(rcColRight);
             registerBrickItem(rcColRight, 'rc_col_r', 'RC Column Restraint', 'STRUCTURAL RC', 'End RC column anchoring horizontal wall restraint and tie alignment.', 'dpc_ties', 0xe2e8f0, 0.02);
             registerBrickSectionHitbox('dpc_ties', 5.3, 2.35, 0.55, 3.05, 1.20, -5.15);
 
-            // ========================================================================
             // SECTION B: WET BATHROOM MASS CONCRETE KERB & CORNER INTERLOCK
-            // Location: Bathroom Corner X [-6.6 to -3.8], Z [-5.2 to -1.0]
-            // ========================================================================
-            // 1. Mass Concrete Upstand Kerb (Pg 47: mandatory under wet toilet walls so porous brick doesn't absorb water!)
             const kerbRear = box(2.85, 0.26, 0.22, 0x38bdf8, -5.2, 0.18, -5.2, { roughness: 0.6 });
             const kerbLeft = box(0.22, 0.26, 4.2, 0x38bdf8, -6.6, 0.18, -3.1, { roughness: 0.6 });
             const kerbRight = box(0.20, 0.26, 4.2, 0x38bdf8, -3.8, 0.18, -3.1, { roughness: 0.6 });
@@ -1949,7 +2289,6 @@
                 registerBrickItem(km, 'mass_concrete_kerb', 'Mass Concrete Kerb', 'WET AREA MANDATORY', 'Cast in-situ mass concrete base under wet bathroom/exposed walls so porous brick cannot wick water.', 'wet_kerb', 0x7dd3fc, 0.025);
             });
 
-            // 2. Exterior Clay Brick Courses above Mass Concrete Kerb (Rear & Left Toilet Wall)
             addIndividualBrickCourses(g, {
                 startX: -6.5, startZ: -5.2, axis: 'x', length: 2.6, courses: 14,
                 baseY: 0.32, brickL: 0.25, brickH: 0.08, brickB: 0.15, joint: 0.014,
@@ -1977,7 +2316,6 @@
                 }
             });
 
-            // 3. Interlocked Mixed Clay-to-Cement-Sand Partition Wall along X = -3.8 (Toilet | Kitchen wall, Pg 56 concurrent interlock!)
             addIndividualBrickCourses(g, {
                 startX: -3.8, startZ: -5.05, axis: 'z', length: 3.85, courses: 11,
                 baseY: 0.32, brickL: 0.25, brickH: 0.08, brickB: 0.13, joint: 0.014,
@@ -1991,14 +2329,12 @@
                     glowHex: 0xe2e8f0
                 }
             });
-            // Visible Interlocking Red Clay Toothing Bricks tying into the Grey Cement-Sand Partition at T-Junction!
             for (let c = 0; c < 11; c += 2) {
                 const toothM = box(0.15, 0.08, 0.24, 0xc2410c, -3.8, 0.36 + c * 0.094, -5.02);
                 g.add(toothM);
                 registerBrickItem(toothM, 'brick_courses', 'Brick Courses & Interlock', 'STRETCHER + BOND', 'Interlocked clay (>25 N/mm²) & cement-sand (≥7 N/mm²) brick courses with 10mm mortar joints.', 'wet_kerb', 0xfb923c, 0.025);
             }
 
-            // 1m Offset Red/Blue Setting-Out Control Line on Floor + Taut Orange Carpenter Twine & Plumb Bob!
             const offsetLineM = box(0.035, 0.012, 3.6, 0xef4444, -4.8, 0.065, -3.1, { basic: true });
             const twineM = box(0.015, 0.015, 3.9, 0xf97316, -3.69, 0.98, -3.1, { basic: true });
             const plumbLineM = box(0.012, 1.25, 0.012, 0xfef08a, -3.68, 0.95, -1.35, { basic: true });
@@ -2012,11 +2348,7 @@
 
             registerBrickSectionHitbox('wet_kerb', 3.1, 2.0, 4.3, -5.2, 1.05, -3.1);
 
-            // ========================================================================
             // SECTION C: ACTUAL 2-PANEL CASEMENT WINDOW, RC LINTEL (≥150mm BEARING), STIFFENER & SOLDIER COURSE
-            // Location: Rear Kitchen Opening Wall X [-3.8 to +0.35], Z = -5.2
-            // ========================================================================
-            // 1. Vertical Cast-in-Situ RC Stiffener Column at X = -3.75, Z = -5.2 (Span > 3m / Junction stiffener with 4th-course dowels!)
             const stiffenerM = box(0.24, 2.35, 0.24, 0x10b981, -3.75, 1.22, -5.2);
             g.add(stiffenerM);
             registerBrickItem(stiffenerM, 'stiffener_dowels', 'Stiffener & Dowels', 'SPAN >3m • 4th COURSE', 'Vertical stiffener for spans >3.0m (≤3m c/c perimeter), corners & jambs with dowels every 4th course.', 'lintel_stiff', 0x34d399, 0.025);
@@ -2026,7 +2358,7 @@
                 registerBrickItem(dowelM, 'stiffener_dowels', 'Stiffener & Dowels', 'SPAN >3m • 4th COURSE', 'Dowel bar at every 4th course bonds brick wall cleanly to vertical stiffener.', 'lintel_stiff', 0x34d399, 0.03);
             });
 
-            // 2. Left & Right Brick Jamb Piers + Outer Courses Beside Lintel + Sill Brickwork (Window clear structural opening X [-2.76 to -1.15])
+            // Left & Right Brick Jamb Piers up to Lintel Bearing Level (16 courses) + Flanking Courses beside Lintel
             addIndividualBrickCourses(g, {
                 startX: -3.62, startZ: -5.2, axis: 'x', length: 0.86, courses: 16,
                 baseY: 0.19, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
@@ -2041,6 +2373,11 @@
                 }
             });
             addIndividualBrickCourses(g, {
+                startX: -3.62, startZ: -5.2, axis: 'x', length: 0.54, courses: 2,
+                baseY: 1.71, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
+                palette: [0xb45309, 0xc2410c]
+            });
+            addIndividualBrickCourses(g, {
                 startX: -1.15, startZ: -5.2, axis: 'x', length: 1.52, courses: 16,
                 baseY: 0.19, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
                 palette: [0xc2410c, 0xb45309, 0x9a3412],
@@ -2053,34 +2390,13 @@
                     glowHex: 0xfdba74
                 }
             });
-            // Flanking brick courses flush alongside left & right ends of the RC lintel (Y = 1.69 to 1.91)
             addIndividualBrickCourses(g, {
-                startX: -3.62, startZ: -5.2, axis: 'x', length: 0.52, courses: 2,
-                baseY: 1.694, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
-                palette: [0xc2410c, 0xb45309],
-                itemInfo: {
-                    key: 'jamb_brick_l',
-                    name: 'Brickwork Flanking Lintel',
-                    badge: 'BONDED TO LINTEL',
-                    detail: 'Masonry courses built flush against the RC lintel ends with filled vertical mortar joints.',
-                    secId: 'lintel_stiff',
-                    glowHex: 0xfdba74
-                }
+                startX: -0.82, startZ: -5.2, axis: 'x', length: 1.18, courses: 2,
+                baseY: 1.71, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
+                palette: [0xc2410c, 0x9a3412]
             });
-            addIndividualBrickCourses(g, {
-                startX: -0.80, startZ: -5.2, axis: 'x', length: 1.17, courses: 2,
-                baseY: 1.694, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
-                palette: [0xc2410c, 0xb45309],
-                itemInfo: {
-                    key: 'jamb_brick_r',
-                    name: 'Brickwork Flanking Lintel',
-                    badge: 'BONDED TO LINTEL',
-                    detail: 'Masonry courses built flush against the RC lintel ends with filled vertical mortar joints.',
-                    secId: 'lintel_stiff',
-                    glowHex: 0xfdba74
-                }
-            });
-            // Brickwork below window sill (9 courses, top at Y = 1.022)
+
+            // Brickwork below Window Sill (9 courses) + Sloped Precast Concrete Window Sill
             addIndividualBrickCourses(g, {
                 startX: -2.75, startZ: -5.2, axis: 'x', length: 1.60, courses: 9,
                 baseY: 0.19, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
@@ -2089,144 +2405,85 @@
                     key: 'sill_brick',
                     name: 'Window Sill Masonry',
                     badge: 'FULL MORTAR BED',
-                    detail: 'Full 10mm mortar joints below window sill to prevent cracking & moisture entry.',
+                    detail: 'Full 10mm mortar joints below window sill & frame to prevent cracking & moisture entry.',
                     secId: 'lintel_stiff',
                     glowHex: 0xfdba74
                 }
             });
-
-            // 3. Actual Open-Frame 2-Panel Casement Window + Precast Sill + 4-Sided ≥12mm Mortar-Packed Subframe Gap!
-            // 3a. Sloped Precast Concrete Window Sill (Pg 35 Section Detail)
-            const winSillM = box(1.70, 0.045, 0.22, 0xcbd5e1, -1.955, 1.045, -5.20);
+            const winSillM = box(1.68, 0.045, 0.23, 0xcbd5e1, -1.95, 1.055, -5.20);
             g.add(winSillM);
-            registerBrickItem(winSillM, 'win_sill', 'Precast Concrete Window Sill', 'WEATHERING DRIP SILL', 'Sloped sill bedded on full mortar at base of window opening to shed rainwater away from brickwork.', 'lintel_stiff', 0xe2e8f0, 0.025);
+            registerBrickItem(winSillM, 'win_frame', 'Precast Concrete Window Sill', 'WEATHER DRIP SILL', 'Sloped window sill sheds rainwater away from brickwork below the window opening.', 'lintel_stiff', 0xe2e8f0, 0.02);
 
-            // 3b. 4-Sided Highlighted ≥12mm Mortar-Packed Subframe Gap (Pg 44: min 12mm gap around window subframe packed with mortar)
-            const gapBot = box(1.61, 0.024, 0.14, 0x38bdf8, -1.955, 1.08, -5.20, { emissive: 0x0284c7, emissiveIntensity: 0.48 });
-            const gapTop = box(1.61, 0.024, 0.14, 0x38bdf8, -1.955, 1.718, -5.20, { emissive: 0x0284c7, emissiveIntensity: 0.48 });
-            const gapL   = box(0.026, 0.614, 0.14, 0x38bdf8, -2.747, 1.399, -5.20, { emissive: 0x0284c7, emissiveIntensity: 0.48 });
-            const gapR   = box(0.026, 0.614, 0.14, 0x38bdf8, -1.163, 1.399, -5.20, { emissive: 0x0284c7, emissiveIntensity: 0.48 });
+            // 4-Sided ≥12mm Mortar-Packed Window Subframe Gap (Pg 44)
+            const gapBot = box(1.60, 0.024, 0.15, 0x38bdf8, -1.95, 1.09, -5.2, { emissive: 0x0284c7, emissiveIntensity: 0.45 });
+            const gapTop = box(1.60, 0.024, 0.15, 0x38bdf8, -1.95, 1.71, -5.2, { emissive: 0x0284c7, emissiveIntensity: 0.45 });
+            const gapL   = box(0.026, 0.60, 0.15, 0x38bdf8, -2.74, 1.40, -5.2, { emissive: 0x0284c7, emissiveIntensity: 0.45 });
+            const gapR   = box(0.026, 0.60, 0.15, 0x38bdf8, -1.16, 1.40, -5.2, { emissive: 0x0284c7, emissiveIntensity: 0.45 });
             g.add(gapBot, gapTop, gapL, gapR);
             [gapBot, gapTop, gapL, gapR].forEach(gm => {
-                registerBrickItem(gm, 'win_subframe_gap', 'Window Subframe Gap (≥12mm)', 'MORTAR PACKED (PG 44)', 'Maintain ≥12mm perimeter gap between brickwork/lintel & window subframe so it is packed solid with cement mortar.', 'lintel_stiff', 0x7dd3fc, 0.025);
+                registerBrickItem(gm, 'win_subframe_gap', 'Window Subframe Gap (≥12mm)', 'MORTAR PACKED • PG 44', 'Minimum 12mm perimeter gap between brickwork & window subframe packed full with cement mortar.', 'lintel_stiff', 0x7dd3fc, 0.025);
             });
 
-            // 3c. Hollow 4-Bar Aluminium Outer Subframe + Central Vertical Mullion (carries ZERO structural load — lintel carries all load above!)
-            const wfHead    = box(1.558, 0.038, 0.095, 0x1e293b, -1.955, 1.687, -5.20);
-            const wfSill    = box(1.558, 0.038, 0.095, 0x1e293b, -1.955, 1.111, -5.20);
-            const wfJambL   = box(0.038, 0.538, 0.095, 0x1e293b, -2.715, 1.399, -5.20);
-            const wfJambR   = box(0.038, 0.538, 0.095, 0x1e293b, -1.195, 1.399, -5.20);
-            const wfMullion = box(0.036, 0.538, 0.088, 0x334155, -1.955, 1.399, -5.20);
-            g.add(wfHead, wfSill, wfJambL, wfJambR, wfMullion);
-            [wfHead, wfSill, wfJambL, wfJambR, wfMullion].forEach(fm => {
-                registerBrickItem(fm, 'win_frame', 'Hollow Aluminium Window Subframe', 'NON-LOAD-BEARING', 'Window frame sits inside opening without taking brick weight — the RC lintel above bridges the entire masonry load.', 'lintel_stiff', 0x94a3b8, 0.02);
+            // Hollow 2-Panel Aluminium Casement Window (Closed Left Sash + Slightly Open Right Sash)
+            const wfTop = box(1.54, 0.042, 0.09, 0x1e293b, -1.95, 1.678, -5.2);
+            const wfBot = box(1.54, 0.042, 0.09, 0x1e293b, -1.95, 1.122, -5.2);
+            const wfL   = box(0.045, 0.52, 0.09, 0x1e293b, -2.70, 1.40, -5.2);
+            const wfR   = box(0.045, 0.52, 0.09, 0x1e293b, -1.20, 1.40, -5.2);
+            const wfMul = box(0.04, 0.52, 0.085, 0x1e293b, -1.95, 1.40, -5.2);
+            const glassL = box(0.69, 0.50, 0.022, 0x7dd3fc, -2.325, 1.40, -5.2, { transparent: true, opacity: 0.34, noShadow: true });
+            const handleL = box(0.025, 0.09, 0.04, 0xe2e8f0, -2.01, 1.40, -5.14);
+
+            // Right Casement Sash Swung Open Outward (~24 degrees) so opening under lintel is unmistakably hollow!
+            const openSashPivot = new THREE.Group();
+            openSashPivot.position.set(-1.22, 1.40, -5.22);
+            openSashPivot.rotation.y = 0.42;
+            const sashFrameR = box(0.68, 0.50, 0.045, 0x334155, -0.34, 0, 0);
+            const sashGlassR = box(0.60, 0.43, 0.02, 0xbae6fd, -0.34, 0, 0, { transparent: true, opacity: 0.38, noShadow: true });
+            openSashPivot.add(sashFrameR, sashGlassR);
+            g.add(wfTop, wfBot, wfL, wfR, wfMul, glassL, handleL, openSashPivot);
+            [wfTop, wfBot, wfL, wfR, wfMul, glassL].forEach(wm => {
+                registerBrickItem(wm, 'win_frame', '2-Panel Casement Window', 'HOLLOW OPENING BELOW LINTEL', 'Actual window frame carries zero masonry load — the RC lintel above bridges the clear span onto both brick jambs.', 'lintel_stiff', 0x93c5fd, 0.02);
             });
 
-            // Pixel Glass Texture with Crisp Diagonal Specular Highlights
-            const winGlassTex = makePixelCanvasTex(16, 16, (ctx, w, h) => {
-                ctx.fillStyle = '#38bdf8';
-                ctx.fillRect(0, 0, w, h);
-                ctx.fillStyle = '#e0f2fe';
-                ctx.fillRect(2, 2, 3, 2);
-                ctx.fillRect(4, 4, 3, 2);
-                ctx.fillRect(6, 6, 2, 2);
-                ctx.fillRect(10, 10, 3, 2);
-            }, 1, 1);
-
-            // 3d. Left Casement Window Sash (Closed inside left bay X [-2.696 to -1.973])
-            const sashLTop  = box(0.71, 0.028, 0.052, 0x475569, -2.335, 1.652, -5.20);
-            const sashLBot  = box(0.71, 0.028, 0.052, 0x475569, -2.335, 1.146, -5.20);
-            const sashLStL  = box(0.028, 0.478, 0.052, 0x475569, -2.676, 1.399, -5.20);
-            const sashLStR  = box(0.028, 0.478, 0.052, 0x475569, -1.994, 1.399, -5.20);
-            const glassLPane = box(0.654, 0.478, 0.016, 0xffffff, -2.335, 1.399, -5.20, {
-                map: winGlassTex,
-                transparent: true,
-                opacity: 0.38,
-                noShadow: true
-            });
-            const handleL = box(0.018, 0.075, 0.035, 0xe2e8f0, -2.01, 1.39, -5.165);
-            g.add(sashLTop, sashLBot, sashLStL, sashLStR, glassLPane, handleL);
-            [sashLTop, sashLBot, sashLStL, sashLStR, glassLPane, handleL].forEach(sm => {
-                registerBrickItem(sm, 'win_frame', 'Casement Window Sash (Closed)', 'GLAZED CASEMENT', 'Left glazed casement leaf seated cleanly within the aluminium window frame beneath the RC lintel.', 'lintel_stiff', 0xbae6fd, 0.02);
-            });
-
-            // 3e. Right Casement Window Sash (Hinged at right jamb & swung open outward ~26° so you see straight through the opening!)
-            const cosA = Math.cos(0.45);
-            const sinA = Math.sin(0.45);
-            const leafW = 0.71;
-            const halfLeaf = leafW / 2;
-            const hingeX = -1.215;
-            const hingeZ = -5.22;
-            const openCx = hingeX - halfLeaf * cosA;
-            const openCz = hingeZ - halfLeaf * sinA;
-
-            const sashRTop = box(leafW, 0.028, 0.052, 0x475569, openCx, 1.652, openCz);
-            const sashRBot = box(leafW, 0.028, 0.052, 0x475569, openCx, 1.146, openCz);
-            const sashRGlass = box(0.654, 0.478, 0.016, 0xffffff, openCx, 1.399, openCz, {
-                map: winGlassTex,
-                transparent: true,
-                opacity: 0.38,
-                noShadow: true
-            });
-            const sashRStHinge = box(0.028, 0.478, 0.052, 0x475569, hingeX - 0.015 * cosA, 1.399, hingeZ - 0.015 * sinA);
-            const sashRStLead  = box(0.028, 0.478, 0.052, 0x475569, hingeX - (leafW - 0.015) * cosA, 1.399, hingeZ - (leafW - 0.015) * sinA);
-            const handleR = box(0.018, 0.075, 0.035, 0xe2e8f0, hingeX - (leafW - 0.03) * cosA, 1.39, hingeZ - (leafW - 0.03) * sinA + 0.03);
-            [sashRTop, sashRBot, sashRGlass, sashRStHinge, sashRStLead, handleR].forEach(m => {
-                m.rotation.y = -0.45;
-                g.add(m);
-                registerBrickItem(m, 'win_frame', 'Open Casement Sash (Through-View)', 'CLEAR OPENING SPAN', 'Swung open so you can clearly see the hollow window opening, soffit clearance & RC lintel end bearings.', 'lintel_stiff', 0xbae6fd, 0.02);
-            });
-
-            // 4. Full Mortar Bedding Pads + RC Lintel Beam over Window with Glowing Green ≥150mm End-Bearing Pads on Both Brick Jambs!
-            const lintelBedL = box(0.34, 0.036, 0.17, 0xe2e8f0, -2.92, 1.712, -5.20);
-            const lintelBedR = box(0.34, 0.036, 0.17, 0xe2e8f0, -0.985, 1.712, -5.20);
-            g.add(lintelBedL, lintelBedR);
-            [lintelBedL, lintelBedR].forEach(mb => {
-                registerBrickItem(mb, 'lintel_mortar_bed', 'Full Mortar Bedding Under Lintel', 'SOLID JAMB BEDDING', 'Full, even bricklaying mortar bedding under both lintel ends (Pg 35 & 37) to distribute masonry loads evenly.', 'lintel_stiff', 0xfef08a, 0.025);
-            });
-
+            // Full Mortar Bedding Pads on Both Jambs + RC Lintel Beam w/ Glowing Green ≥150mm End-Bearing Zones!
+            const bedMortarL = box(0.34, 0.022, 0.19, 0xe2e8f0, -2.915, 1.72, -5.2);
+            const bedMortarR = box(0.34, 0.022, 0.19, 0xe2e8f0, -0.985, 1.72, -5.2);
             const lintelBeamM = box(2.26, 0.18, 0.19, 0x94a3b8, -1.95, 1.82, -5.2);
-            g.add(lintelBeamM);
-            registerBrickItem(lintelBeamM, 'rc_lintel_bearing', 'RC Lintel & Bearing', 'MIN 150mm • ~24h CURE', 'RC lintel with ≥150mm end bearing on each brick jamb over full mortar bed; cure ~24h before loading.', 'lintel_stiff', 0x34d399, 0.025);
-            // Cutaway pocket on RC lintel exposing internal steel rebar & stirrups
+            g.add(bedMortarL, bedMortarR, lintelBeamM);
+            [bedMortarL, bedMortarR, lintelBeamM].forEach(lm => {
+                registerBrickItem(lm, 'rc_lintel_bearing', 'RC Lintel & ≥150mm Jamb Bearing', 'MIN 150mm • ~24h CURE', 'RC lintel spans cleanly over window opening with ≥150mm end bearing on each brick jamb over full mortar bedding.', 'lintel_stiff', 0x34d399, 0.025);
+            });
             g.add(box(0.65, 0.11, 0.06, 0x334155, -1.95, 1.82, -5.09));
             const rebarTop = box(0.62, 0.02, 0.02, 0xfbbf24, -1.95, 1.85, -5.08);
             const rebarBot = box(0.62, 0.02, 0.02, 0xfbbf24, -1.95, 1.79, -5.08);
             g.add(rebarTop, rebarBot);
             [rebarTop, rebarBot].forEach(rm => {
-                registerBrickItem(rm, 'rc_lintel_bearing', 'RC Lintel & Bearing', 'MIN 150mm • ~24h CURE', 'Internal steel rebar inside RC lintel supported by ≥150mm jamb end bearing.', 'lintel_stiff', 0x34d399, 0.03);
+                registerBrickItem(rm, 'rc_lintel_bearing', 'RC Lintel Rebar Cage', 'INTERNAL STEEL REBAR', 'Internal steel rebar & stirrups carry masonry weight above the window without stressing the window frame.', 'lintel_stiff', 0x34d399, 0.03);
             });
-            // Highlighted Green ≥150mm Jamb Bearing Callout Blocks on Left & Right Ends
-            const bearL = box(0.33, 0.19, 0.21, 0x10b981, -2.915, 1.82, -5.2, { emissive: 0x059669, emissiveIntensity: 0.5 });
-            const bearR = box(0.33, 0.19, 0.21, 0x10b981, -0.985, 1.82, -5.2, { emissive: 0x059669, emissiveIntensity: 0.5 });
+            const bearL = box(0.33, 0.18, 0.21, 0x10b981, -2.915, 1.82, -5.2, { emissive: 0x059669, emissiveIntensity: 0.5 });
+            const bearR = box(0.33, 0.18, 0.21, 0x10b981, -0.985, 1.82, -5.2, { emissive: 0x059669, emissiveIntensity: 0.5 });
             g.add(bearL, bearR);
             [bearL, bearR].forEach(bm => {
-                registerBrickItem(bm, 'rc_lintel_bearing', 'RC Lintel & Bearing', 'MIN 150mm • ~24h CURE', 'Minimum 150mm end bearing on each brick jamb over full mortar bed prevents diagonal cracks.', 'lintel_stiff', 0x34d399, 0.03);
+                registerBrickItem(bm, 'rc_lintel_bearing', '≥150mm Lintel End Bearing', 'PREVENT 45° CRACKS', 'Minimum 150mm end bearing on each brick jamb transfers load safely and prevents diagonal corner shear cracks.', 'lintel_stiff', 0x34d399, 0.03);
             });
 
-            // 5. Top Soldier Course Bricks (Vertical upright bricks above lintel/ceiling line) + Protective Undercoat Plaster Strip!
+            // Top Soldier Course + Undercoat Plaster + Top Coping
             for (let sx = -3.55; sx <= 0.25; sx += 0.11) {
                 const solM = box(0.085, 0.24, 0.15, 0x9a3412, sx, 2.06, -5.2);
                 g.add(solM);
                 g.add(box(0.025, 0.24, 0.14, 0x94a3b8, sx + 0.055, 2.06, -5.2));
                 registerBrickItem(solM, 'soldier_course', 'Soldier Course Bricks', 'ABOVE CEILING / TOP', 'Upright soldier bricks; compact joints full & apply undercoat plaster above ceiling so bricks never fall.', 'lintel_stiff', 0xf59e0b, 0.022);
             }
-            // Undercoat safety plaster over half of top soldier course (Pg 53 Good Practice!)
             const soldierPlasterM = box(1.9, 0.26, 0.03, 0xcbd5e1, -1.0, 2.06, -5.10);
             plasterPeelGroup.add(soldierPlasterM);
             registerBrickItem(soldierPlasterM, 'soldier_undercoat', 'Soldier Undercoat Plaster', 'CEILING SAFETY', 'Protective undercoat plaster on brickwork above ceiling prevents loose bricks from falling.', 'lintel_stiff', 0xe2e8f0, 0.02);
-            // Top RC Coping / Tie Beam Capping
             const topTieBeamM = box(4.15, 0.14, 0.22, 0x64748b, -1.75, 2.26, -5.2);
             g.add(topTieBeamM);
             registerBrickItem(topTieBeamM, 'tie_beam_top', 'Tie Beam / Top Coping', 'HEIGHT >3m / PARAPET', 'Horizontal tie beam / RC cap restrains walls >3.0m tall or top of parapets & prevents water ponding.', 'lintel_stiff', 0x93c5fd, 0.025);
 
             registerBrickSectionHitbox('lintel_stiff', 4.1, 2.35, 0.55, -1.75, 1.20, -5.15);
 
-            // ========================================================================
-            // SECTION D: M&E CONDUIT CHASE CROSS-SECTION (≤1/3 DEPTH, ≤100mm WIDTH & MESH)
-            // Location: Internal 112mm Partition Wall X = -0.4, Z [0.0 to 3.45]
-            // ========================================================================
-            // 1. 112mm Half-Brick Cement-Sand Partition Wall laid in individual courses
+            // SECTION D: M&E CONDUIT CHASE CROSS-SECTION
             addIndividualBrickCourses(g, {
                 startX: -0.4, startZ: 0.15, axis: 'z', length: 3.3, courses: 14,
                 baseY: 0.12, brickL: 0.25, brickH: 0.08, brickB: 0.14, joint: 0.014,
@@ -2241,11 +2498,9 @@
                 }
             });
 
-            // 2. Vertical Diamond-Cut M&E Chase Groove on Living Room face of partition (Z = 1.65, Depth ≤ 1/3t, Width ≤ 100mm)
             const chaseSlotM = box(0.055, 1.22, 0.22, 0x1e293b, -0.315, 0.78, 1.65);
             g.add(chaseSlotM);
             registerBrickItem(chaseSlotM, 'me_chase', 'M&E Chase', 'DEPTH ≤1/3t • ≤100mm W', 'Twin diamond-cut + vibration-free hacked chase (depth ≤1/3t; width ≤100mm in 112w; ≥150mm fr window).', 'me_chase', 0xfbbf24, 0.025);
-            // Twin M&E Conduits (Blue Water/Data & Orange Power PVC Conduits) + Saddle Clips
             const condBlueM = box(0.032, 1.18, 0.032, 0x38bdf8, -0.32, 0.78, 1.60, { emissive: 0x0284c7, emissiveIntensity: 0.35 });
             const condOrgM = box(0.032, 1.18, 0.032, 0xf97316, -0.32, 0.78, 1.70, { emissive: 0xea580c, emissiveIntensity: 0.35 });
             const socketBoxM = box(0.06, 0.14, 0.24, 0xfacc15, -0.30, 0.32, 1.65);
@@ -2255,7 +2510,6 @@
             });
             registerBrickItem(socketBoxM, 'me_chase', 'M&E Chase', 'DEPTH ≤1/3t • ≤100mm W', 'Flush outlet box seated within ≤1/3 wall thickness chase & patched with 1:4 mortar.', 'me_chase', 0xfbbf24, 0.025);
 
-            // 3. Stepped Patch Build-Up on lower half of chase: 1:4 Mortar Patch (≥10mm) + Overlapping Reinforcement Mesh!
             const patchMortarM = box(0.025, 0.56, 0.24, 0xcbd5e1, -0.30, 0.68, 1.65);
             const patchMeshM = box(0.015, 0.64, 0.42, 0xffffff, -0.285, 0.68, 1.65, {
                 map: wireMeshTex,
@@ -2266,7 +2520,6 @@
             registerBrickItem(patchMortarM, 'me_chase', 'M&E Chase Patch (1:4)', 'MIN 10mm • ≥24h CURE', 'Patched with 1:4 cement-sand mortar (no lime, ≥10mm thick), cured ≥24h & tap-tested for hollowness.', 'me_chase', 0xfbbf24, 0.025);
             registerBrickItem(patchMeshM, 'plaster_mesh', 'Plaster & Reinforcement Mesh', 'WIDTH >100mm RULE', 'Reinforcement mesh bonds patch mortar to brick & reduces cracking across chases/interfaces.', 'me_chase', 0xc084fc, 0.03);
 
-            // 4. Stepped Finish Plaster Coat + Red-Painted Level Pegs on Partition
             const partPlasterM = box(0.025, 1.32, 0.95, 0xf1f5f9, -0.28, 0.78, 2.75);
             plasterPeelGroup.add(partPlasterM);
             registerBrickItem(partPlasterM, 'plaster_mesh', 'Plaster & Mesh Layer', 'APPLIED ≥24h POST-PATCH', 'Plaster coat applied after patch mortar cures ≥24h & passes tap-test.', 'me_chase', 0xc084fc, 0.02);
@@ -2284,21 +2537,445 @@
             scene.add(g);
         }
 
+        // ============================================================================
+        // 3C. MODULE 05: 3D CEILING OVERHEAD CROSS-SECTION CUTAWAY SHOWCASE
+        // ============================================================================
+        function registerCeilingSectionHitbox(secId, w, h, d, cx, cy, cz) {
+            const hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.0, depthWrite: false });
+            const hitMesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), hitMat);
+            hitMesh.position.set(cx, cy, cz);
+            hitMesh.userData.ceilingSecId = secId;
+            ceilingShowcaseGroup.add(hitMesh);
+            ceilingHitMeshes.push(hitMesh);
+
+            const hlGroup = new THREE.Group();
+            const fillMat = new THREE.MeshBasicMaterial({
+                color: 0x38bdf8,
+                transparent: true,
+                opacity: 0.0,
+                depthWrite: false
+            });
+            const fillMesh = new THREE.Mesh(new THREE.BoxGeometry(w + 0.04, h + 0.04, d + 0.04), fillMat);
+            fillMesh.position.set(cx, cy, cz);
+            hlGroup.add(fillMesh);
+
+            const edgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.06, h + 0.06, d + 0.06));
+            const edgeMat = new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.0 });
+            const edgeLine = new THREE.LineSegments(edgeGeo, edgeMat);
+            edgeLine.position.set(cx, cy, cz);
+            hlGroup.add(edgeLine);
+
+            ceilingShowcaseGroup.add(hlGroup);
+            ceilingHighlightOverlays[secId] = { fillMat, edgeMat };
+        }
+
+        function registerCeilingItem(mesh, key, name, badge, detail, secId, glowHex = 0x7dd3fc, pad = 0.022, peelable = false) {
+            if (!mesh || !mesh.geometry) return;
+            mesh.userData.ceilingItemKey = key;
+            mesh.userData.isPeelableBoard = peelable;
+            ceilingHitMeshes.push(mesh);
+
+            const mat = mesh.material;
+            const origEmissive = (mat && mat.emissive) ? mat.emissive.clone() : new THREE.Color(0x000000);
+            const origEmissiveIntensity = (mat && typeof mat.emissiveIntensity === 'number') ? mat.emissiveIntensity : 0;
+
+            if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+            const bb = mesh.geometry.boundingBox;
+            const sx = (bb.max.x - bb.min.x) + pad * 2;
+            const sy = (bb.max.y - bb.min.y) + pad * 2;
+            const sz = (bb.max.z - bb.min.z) + pad * 2;
+
+            const hlGroup = new THREE.Group();
+            hlGroup.position.copy(mesh.position);
+            hlGroup.rotation.copy(mesh.rotation);
+
+            const fillMat = new THREE.MeshBasicMaterial({
+                color: glowHex,
+                transparent: true,
+                opacity: 0.0,
+                depthWrite: false
+            });
+            hlGroup.add(new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), fillMat));
+
+            const edgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(sx + 0.01, sy + 0.01, sz + 0.01));
+            const edgeMat = new THREE.LineBasicMaterial({ color: glowHex, transparent: true, opacity: 0.0 });
+            hlGroup.add(new THREE.LineSegments(edgeGeo, edgeMat));
+
+            ceilingShowcaseGroup.add(hlGroup);
+
+            ceilingItemRegistry.push({
+                key, name, badge, detail, secId, mat,
+                origEmissive, origEmissiveIntensity,
+                glowColor: new THREE.Color(glowHex),
+                fillMat, edgeMat, hlGroup, peelable
+            });
+        }
+
+        function buildCeilingCutawayShowcase() {
+            const g = new THREE.Group();
+            ceilingShowcaseGroup = g;
+            ceilingBoardPeelGroup = new THREE.Group();
+            g.add(ceilingBoardPeelGroup);
+
+            // Perforated Paper Tape Pixel Texture (Cream white tape with micro-perforation dots)
+            const paperTapeTex = makePixelCanvasTex(16, 8, (ctx, w, h) => {
+                ctx.fillStyle = '#fef9c3';
+                ctx.fillRect(0, 0, w, h);
+                ctx.fillStyle = '#ca8a04';
+                for (let x = 2; x < w; x += 4) {
+                    ctx.fillRect(x, 2, 1, 1);
+                    ctx.fillRect(x, 5, 1, 1);
+                }
+            }, 6, 1);
+
+            // Press-Engraved Gypsum Tile Texture for Section D Exposed Grid
+            const engravedTileTex = makePixelCanvasTex(16, 16, (ctx, w, h) => {
+                ctx.fillStyle = '#f1f5f9';
+                ctx.fillRect(0, 0, w, h);
+                ctx.fillStyle = '#94a3b8';
+                for (let y = 2; y < h; y += 4) {
+                    for (let x = 2; x < w; x += 4) ctx.fillRect(x, y, 1, 1);
+                }
+            }, 3, 2);
+
+            // ========================================================================
+            // SECTION A: INTERNAL DRY SUSPENDED CEILING, 3-COAT PAPER TAPE & L-BOX
+            // Location: Living & Dining Overhead Bay X [0.2 to 6.3], Z [-4.9 to +0.2]
+            // ========================================================================
+            // 1. Cutaway Translucent RC Soffit Slab at Y = 2.98 so hangers & M6 anchors are clearly visible from above & below
+            const rcSoffitA = box(6.0, 0.10, 4.9, 0x64748b, 3.2, 2.98, -2.45, { transparent: true, opacity: 0.34, noShadow: true });
+            g.add(rcSoffitA);
+            registerCeilingItem(rcSoffitA, 'clg_rc_soffit', 'RC Slab Soffit (Cutaway)', 'SUPPORTING STRUCTURE', 'Reinforced concrete slab soffit supporting M6 expansion anchors (max internal ceiling drop ≤1,500mm unbraced).', 'clg_dry', 0xcbd5e1, 0.02);
+
+            // 2. Perimeter Wall Track R203 / SL35Z along Rear & Partition Wall at Y = 2.34
+            const wallTrackA1 = box(6.0, 0.04, 0.05, 0x94a3b8, 3.2, 2.34, -4.92);
+            const wallTrackA2 = box(0.05, 0.04, 4.8, 0x94a3b8, 0.22, 2.34, -2.45);
+            g.add(wallTrackA1, wallTrackA2);
+            [wallTrackA1, wallTrackA2].forEach(wt => {
+                registerCeilingItem(wt, 'clg_wall_track', 'Perimeter Wall Track (R203 / SL35Z)', 'M6 WALL ANCHOR', 'Zincalume AZ100/AZ150 perimeter wall channel fixed straight & level with M6 anchors.', 'clg_dry', 0x7dd3fc, 0.025);
+            });
+
+            // 3. Primary Channels @ 900mm c/c (running along shorter span X) + Vertical Hangers @ 1200mm c/c (1st hanger ≤200mm from wall, straight UP!)
+            const priZList = [-4.72, -3.82, -2.92, -2.02, -1.12];
+            const hangXList = [0.42, 1.62, 2.82, 4.02, 5.22]; // 0.42 is ≤200mm from X=0.22 partition!
+            priZList.forEach((pz) => {
+                const priM = box(5.85, 0.045, 0.045, 0xa855f7, 3.18, 2.39, pz);
+                g.add(priM);
+                registerCeilingItem(priM, 'clg_primary_batten', 'Primary Batten / Channel (@ 900mm c/c)', '32×12×0.35 BMT AZ100/150', 'Primary support channel spaced max 900mm c/c (Main direction along shorter span), screwed back-to-back to hangers with 2 diagonal wafer screws.', 'clg_dry', 0xc084fc, 0.025);
+
+                hangXList.forEach((hx, hi) => {
+                    // Bent top flange + M6 anchor bolt + straight vertical hanger (Pg 97: never slanted!)
+                    const hRod = box(0.036, 0.56, 0.036, 0x38bdf8, hx, 2.67, pz);
+                    const hAnchor = box(0.09, 0.028, 0.05, 0xfacc15, hx + 0.025, 2.93, pz);
+                    // 2 diagonal wafer-head screws at back-to-back connection
+                    const b2bScrew = box(0.05, 0.05, 0.05, 0xfbbf24, hx, 2.40, pz);
+                    g.add(hRod, hAnchor, b2bScrew);
+                    const isEdgeHanger = (hi === 0 || pz === -4.72);
+                    registerCeilingItem(hRod, isEdgeHanger ? 'clg_edge_hanger' : 'clg_hanger_1200',
+                        isEdgeHanger ? 'Vertical Edge Hanger (≤200mm fr Wall)' : 'Ceiling Hanger (@ 1200mm c/c)',
+                        isEdgeHanger ? 'STRAIGHT UP • PG 97' : 'MAX 1200mm C/C',
+                        isEdgeHanger
+                            ? 'First hanger ≤200mm from wall installed straight UPWARDS below RC soffit (never slanted — Pg 97).'
+                            : 'Zincalume R203 / SL35Z vertical suspension hanger spaced max 1,200mm c/c.',
+                        'clg_dry', 0x38bdf8, 0.025);
+                    registerCeilingItem(hAnchor, 'clg_m6_anchor', 'M6 Soffit Expansion Anchor', '50–100mm BENT LEG', 'Bent top batten leg (50–100mm) fixed to RC slab soffit with M6 expansion anchor.', 'clg_dry', 0xfef08a, 0.025);
+                    registerCeilingItem(b2bScrew, 'clg_back_to_back', 'Back-to-Back 2 Diagonal Wafer Screws', 'PG 28 & 96 MANDATORY', 'Battens screwed back-to-back using min 2 nos. Gauge 10 / 4.2×13mm wafer-head screws fixed diagonally.', 'clg_dry', 0xfbbf24, 0.025);
+                });
+            });
+
+            // 4. Secondary Furring Battens @ 610mm c/c (running perpendicular along Z)
+            for (let sx = 0.45; sx <= 5.95; sx += 0.61) {
+                const secM = box(0.04, 0.032, 4.65, 0x22d3ee, sx, 2.35, -2.55);
+                g.add(secM);
+                registerCeilingItem(secM, 'clg_sec_batten', 'Secondary Furring Batten (@ 610mm c/c)', 'R203 / SL35Z • 610 C/C', 'Secondary ceiling batten at max 610mm centres directly supporting gypsum boards running 90° perpendicular.', 'clg_dry', 0x22d3ee, 0.02);
+            }
+
+            // 5. Stepped 9.5mm Standard Gypsum Boards (90° perpendicular to secondary battens, staggered end joints, cutaway on right to expose grid!)
+            const dryBoard1 = box(2.44, 0.024, 1.22, 0xf8fafc, 1.50, 2.322, -4.25);
+            const dryBoard2 = box(1.83, 0.024, 1.22, 0xf1f5f9, 3.64, 2.322, -4.25);
+            const dryBoard3 = box(1.22, 0.024, 1.22, 0xf1f5f9, 0.89, 2.322, -3.02);
+            const dryBoard4 = box(2.44, 0.024, 1.22, 0xf8fafc, 2.73, 2.322, -3.02); // Staggered joint!
+            [dryBoard1, dryBoard2, dryBoard3, dryBoard4].forEach(bm => {
+                ceilingBoardPeelGroup.add(bm);
+                registerCeilingItem(bm, 'clg_std_board', '9.5mm Standard Gypsum Plasterboard', 'STAGGERED • 90° TO BATTEN', 'Knauf Unispan 9.5mm / Gyproc TopLine 9mm / AGP 9.5mm laid 90° to secondary battens with staggered joints & 0mm gap.', 'clg_dry', 0xffffff, 0.018, true);
+            });
+
+            // 6. Yellow Zinc Bugle Head Type 'S' Drywall Screws (150–200mm at staggered end joints, 200–300mm in field, 10–12mm from edge)
+            [1.51, 2.72, 3.94].forEach(jx => {
+                for (let sz = -4.78; sz <= -2.50; sz += 0.24) {
+                    const scr = box(0.032, 0.03, 0.032, 0xfacc15, jx, 2.312, sz, { emissive: 0xca8a04, emissiveIntensity: 0.45 });
+                    ceilingBoardPeelGroup.add(scr);
+                    registerCeilingItem(scr, 'clg_yellow_screw', 'Yellow Zinc Bugle Type "S" Screw', '150–200mm END / 300mm FIELD', 'Yellow Zinc coated #6×25–30mm bugle-head screw set 10–12mm from edge, dimpled cleanly without tearing paper liner.', 'clg_dry', 0xfef08a, 0.025, true);
+                }
+            });
+
+            // 7. Stepped 50mm Dry Perforated Paper Tape + 3-Coat Stopping Compound (1st: 150mm, 2nd: 200mm, 3rd: 250–275mm!) along Z = -3.635 joint
+            const pTapeM = box(0.95, 0.012, 0.07, 0xffffff, 0.90, 2.307, -3.635, { map: paperTapeTex });
+            const coat1M = box(0.95, 0.013, 0.15, 0xe2e8f0, 1.85, 2.306, -3.635);
+            const coat2M = box(0.95, 0.014, 0.21, 0xf1f5f9, 2.80, 2.305, -3.635);
+            const coat3M = box(0.95, 0.015, 0.28, 0xffffff, 3.75, 2.304, -3.635);
+            [pTapeM, coat1M, coat2M, coat3M].forEach(cm => ceilingBoardPeelGroup.add(cm));
+            registerCeilingItem(pTapeM, 'clg_paper_tape', '50mm Perforated Paper Tape (DRY)', 'NO FIBER MESH • NO SOAKING', '50mm reinforced perforated paper tape embedded dry (hair-side) in compound — Fiber Mesh is BANNED & never soak tape in water!', 'clg_dry', 0xfde047, 0.03, true);
+            registerCeilingItem(coat1M, 'clg_3coat_compound', '1st Coat Stopping Compound (150mm)', '2:1 WATER-FIRST MIX', '1st tape-embedding coat (150mm wide) mixed 2 parts compound : 1 part clean water (pour water first!).', 'clg_dry', 0xbae6fd, 0.025, true);
+            registerCeilingItem(coat2M, 'clg_3coat_compound', '2nd Coat Filling Compound (200mm)', 'FEATHERED 8" SCRAPER', '2nd filling coat feathered to 200mm width (250mm on butt joints) after 1st coat dries (~15 mins).', 'clg_dry', 0xbae6fd, 0.025, true);
+            registerCeilingItem(coat3M, 'clg_3coat_compound', '3rd Final Finishing Coat (250–275mm)', 'ASTM C475 FLUSH FINISH', '3rd final coat feathered to 250–275mm width (550mm on butt joints) for seamless grazing-light finish.', 'clg_dry', 0xbae6fd, 0.025, true);
+
+            // 8. Perimeter ≥5mm Flexible Sealant + Folded 50mm Paper Tape + L-Box Light Trough Bulkhead w/ Casing Bead (Pg 23, 81–83)
+            const perimSealM = box(4.2, 0.028, 0.04, 0x34d399, 2.4, 2.315, -4.88, { emissive: 0x059669, emissiveIntensity: 0.4 });
+            g.add(perimSealM);
+            registerCeilingItem(perimSealM, 'clg_perim_sealant', 'Perimeter ≥5mm Sealant + Folded Paper Tape', '100/150mm 2-COAT ANGLE', 'Min 5mm perimeter wall gap filled with flexible mastic sealant + folded 50mm paper tape & 2 coats compound (100/150mm).', 'clg_dry', 0x6ee7b7, 0.03);
+
+            // L-Box / Curtain & Cove Light Trough along right side of Living bay (X = 5.45 to 6.25, Y = 2.02 to 2.34)
+            const lboxVertBatten = box(0.035, 0.92, 3.2, 0x38bdf8, 5.55, 2.50, -3.1);
+            const lboxFaceBoard  = box(0.025, 0.34, 3.2, 0xf8fafc, 5.52, 2.18, -3.1);
+            const lboxSoffitBrd  = box(0.78, 0.025, 3.2, 0xf1f5f9, 5.91, 2.02, -3.1);
+            const lboxCasingBead = box(0.045, 0.06, 3.22, 0xf59e0b, 5.51, 2.03, -3.1, { emissive: 0xd97706, emissiveIntensity: 0.45 });
+            g.add(lboxVertBatten, lboxFaceBoard, lboxSoffitBrd, lboxCasingBead);
+            [lboxVertBatten, lboxFaceBoard, lboxSoffitBrd].forEach(lm => {
+                registerCeilingItem(lm, 'clg_lbox_bulkhead', 'L-Box / Light Trough Bulkhead', '9.5mm BOARD + FRAMING', 'Suspended L-shaped ceiling box-up / light trough framed with R203/SL35Z battens at ≤1200/900/610mm c/c (Pg 32, 81–83).', 'clg_dry', 0xc084fc, 0.025);
+            });
+            registerCeilingItem(lboxCasingBead, 'clg_casing_bead', 'Metal Ceiling Casing / Corner Bead', '2-COAT FLUSH EDGE', 'Exposed bulkhead & light-trough edges reinforced with metal casing/corner bead & flush-finished with 2 coats compound.', 'clg_dry', 0xfbbf24, 0.03);
+
+            registerCeilingSectionHitbox('clg_dry', 6.1, 1.05, 4.9, 3.2, 2.50, -2.45);
+
+            // ========================================================================
+            // SECTION B: WET BATHROOM MR GREEN BOARD, TILE-TOP PLASTER BAND & MANHOLE
+            // Location: Bathroom & Kitchen Overhead Bay X [-6.5 to -0.6], Z [-5.0 to -1.1]
+            // ========================================================================
+            const rcSoffitB = box(5.8, 0.10, 3.9, 0x64748b, -3.55, 2.98, -3.05, { transparent: true, opacity: 0.32, noShadow: true });
+            g.add(rcSoffitB);
+
+            // 1. Pg 106 & Pg 99 Detail: 10–50mm Plaster Band ABOVE Finished Ceiling Level over Bathroom Wall Tiles + L-Bracket ABOVE Waterproofing!
+            const plasterBandRear = box(2.65, 0.14, 0.055, 0xfde047, -5.2, 2.34, -5.04, { emissive: 0xca8a04, emissiveIntensity: 0.38 });
+            const plasterBandLeft = box(0.055, 0.14, 3.95, 0xfde047, -6.45, 2.34, -3.08, { emissive: 0xca8a04, emissiveIntensity: 0.38 });
+            const wpSafeTrack     = box(2.65, 0.04, 0.065, 0xf97316, -5.2, 2.33, -5.01, { emissive: 0xea580c, emissiveIntensity: 0.45 });
+            g.add(plasterBandRear, plasterBandLeft, wpSafeTrack);
+            [plasterBandRear, plasterBandLeft].forEach(pb => {
+                registerCeilingItem(pb, 'clg_plaster_band', '10–50mm Plaster Band Above Ceiling Level', 'ABOVE WALL TILES • PG 106', 'Plaster bathroom wall 10–50mm above finished ceiling level above wall tiles so L-bracket sits flush and prevents junction cracks.', 'clg_wet', 0xfef08a, 0.03);
+            });
+            registerCeilingItem(wpSafeTrack, 'clg_above_wp', 'L-Bracket / Track Fixed ABOVE Waterproofing', 'ZERO WP PUNCTURE • PG 99', 'Ceiling perimeter batten/L-bracket screwed above the waterproofing membrane line so waterproofing is never damaged.', 'clg_wet', 0xfb923c, 0.03);
+
+            // 2. Wet-Area Framing: Primary @ 900mm c/c + Tighter Secondary Battens @ 406mm c/c (Knauf Wetstop spec!) + Vertical Hangers @ 1200mm
+            [-4.75, -3.85, -2.95, -2.05, -1.25].forEach(pz => {
+                const priW = box(5.6, 0.042, 0.042, 0xa855f7, -3.55, 2.39, pz);
+                g.add(priW);
+                registerCeilingItem(priW, 'clg_wet_framing', 'Wet-Area Primary Batten (@ 900mm c/c)', 'AZ100 / AZ150 ZINCALUME', 'Corrosion-protected Zincalume primary channel at 900mm c/c supporting moisture-resistant ceiling.', 'clg_wet', 0xc084fc, 0.02);
+                [-6.25, -5.05, -3.85, -2.65, -1.45].forEach(hx => {
+                    const hw = box(0.034, 0.56, 0.034, 0x38bdf8, hx, 2.67, pz);
+                    g.add(hw);
+                    registerCeilingItem(hw, 'clg_wet_framing', 'Wet-Area Vertical Hanger (@ 1200mm c/c)', 'M6 SOFFIT ANCHOR', 'Vertical R203/SL35Z hanger spaced max 1200mm c/c anchored to RC slab soffit.', 'clg_wet', 0x38bdf8, 0.02);
+                });
+            });
+            for (let sx = -6.30; sx <= -0.85; sx += 0.41) {
+                if (sx > -5.55 && sx < -4.75) continue; // Clear opening framed around 600x600mm Manhole!
+                const secW = box(0.036, 0.03, 3.75, 0x22d3ee, sx, 2.35, -3.05);
+                g.add(secW);
+                registerCeilingItem(secW, 'clg_wet_sec_406', 'Wet-Area Secondary Batten (@ 406–610mm c/c)', 'TIGHT ANTI-SAG PITCH', 'Secondary battens spaced at 406mm c/c (Knauf Wetstop) to 610mm c/c (Gyproc/AGP) in high-humidity wet areas.', 'clg_wet', 0x22d3ee, 0.02);
+            }
+
+            // 3. Stepped 9.0–9.5mm Green Moisture-Resistant Gypsum Boards (Wetstop / AquaLine / AGP MR) leaving Manhole & Cutaway open!
+            const mrBoard1 = box(0.95, 0.024, 3.75, 0x34d399, -6.0, 2.322, -3.05);
+            const mrBoard2 = box(0.90, 0.024, 1.35, 0x10b981, -5.10, 2.322, -4.32);
+            const mrBoard3 = box(0.90, 0.024, 1.45, 0x10b981, -5.10, 2.322, -1.92);
+            const mrBoard4 = box(2.15, 0.024, 2.40, 0x34d399, -3.55, 2.322, -3.72);
+            [mrBoard1, mrBoard2, mrBoard3, mrBoard4].forEach(mb => {
+                ceilingBoardPeelGroup.add(mb);
+                registerCeilingItem(mb, 'clg_mr_board', '9.5mm Moisture-Resistant Green Gypsum Board', 'WETSTOP / AQUALINE / AGP MR', 'Mandatory moisture-resistant green plasterboard in Bathroom & Wet Kitchen to prevent humidity sag & mould.', 'clg_wet', 0x6ee7b7, 0.02, true);
+            });
+
+            // 4. 600×600mm Extruded Aluminium Ceiling Access Manhole Panel + Dedicated Steel Trimmer Frame + Approved Supplier Chop Stamp!
+            const mhSteelTrim1 = box(0.84, 0.055, 0.045, 0xf59e0b, -5.10, 2.37, -3.56);
+            const mhSteelTrim2 = box(0.84, 0.055, 0.045, 0xf59e0b, -5.10, 2.37, -2.72);
+            const mhSteelTrim3 = box(0.045, 0.055, 0.84, 0xf59e0b, -5.50, 2.37, -3.14);
+            const mhSteelTrim4 = box(0.045, 0.055, 0.84, 0xf59e0b, -4.70, 2.37, -3.14);
+            g.add(mhSteelTrim1, mhSteelTrim2, mhSteelTrim3, mhSteelTrim4);
+            [mhSteelTrim1, mhSteelTrim2, mhSteelTrim3, mhSteelTrim4].forEach(st => {
+                registerCeilingItem(st, 'clg_manhole_trimmer', 'Manhole Steel Perimeter Support Framing', 'DEDICATED TRIMMER FRAME', 'Dedicated steel framing around access panel perimeter (Pg 15 & 78) to carry hatch load without sagging board edges.', 'clg_wet', 0xfbbf24, 0.025);
+            });
+
+            // Extruded Aluminium Outer & Inner Manhole Edge Trimming + Tilted-Open MR Hatch Cover with Supplier Chop Stamp!
+            const mhAluFrame = box(0.76, 0.036, 0.76, 0xe2e8f0, -5.10, 2.322, -3.14);
+            const mhOpening  = box(0.66, 0.042, 0.66, 0x0f172a, -5.10, 2.322, -3.14);
+            g.add(mhAluFrame, mhOpening);
+            registerCeilingItem(mhAluFrame, 'clg_manhole_alu', 'Extruded Aluminium Manhole Edge Trimming', '450×450 OR 600×600mm ONLY', 'Extruded aluminium outer & inner hatch trimming flush-finished with stopping compound (standard rated sizes: 450×450 or 600×600mm).', 'clg_wet', 0xffffff, 0.025);
+
+            // Pixel Texture showing "GL APPROVED SUPPLIER CHOP" on the Manhole Cover (Pg 107 Lesson Learnt!)
+            const chopTex = makePixelCanvasTex(32, 32, (ctx, w, h) => {
+                ctx.fillStyle = '#34d399';
+                ctx.fillRect(0, 0, w, h);
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(1, 1, w - 2, h - 2);
+                // Red circular supplier verification chop/stamp
+                ctx.fillStyle = '#dc2626';
+                ctx.fillRect(9, 9, 14, 14);
+                ctx.fillStyle = '#fef08a';
+                ctx.fillRect(11, 13, 10, 2);
+                ctx.fillRect(13, 17, 6, 2);
+            }, 1, 1);
+            const mhCoverPanel = box(0.64, 0.026, 0.64, 0xffffff, -5.10, 2.46, -3.05, { map: chopTex });
+            mhCoverPanel.rotation.x = 0.38; // Hinged slightly upward into ceiling plenum for clear 3D visual!
+            g.add(mhCoverPanel);
+            registerCeilingItem(mhCoverPanel, 'clg_manhole_chop', 'MR Manhole Cover w/ Approved Supplier Chop', 'MANDATORY CHOP • PG 107', 'Factory-cut manhole covers may lack printed board text; MUST bear official Chop / Initial from Gamuda Land Approved Ceiling Supplier!', 'clg_wet', 0xf87171, 0.03);
+
+            registerCeilingSectionHitbox('clg_wet', 5.8, 1.05, 3.9, -3.55, 2.50, -3.05);
+
+            // ========================================================================
+            // SECTION C: CAR PORCH WIND-LOAD (±1.2 kPa), ROOF EAVE DFC-90 CLIP & SHADOWLINE
+            // Location: Covered Car Porch Overhead Bay X [-0.2 to 6.4], Z [3.7 to 7.3]
+            // ========================================================================
+            const porchSoffitC = box(6.6, 0.10, 3.0, 0x475569, 3.1, 2.96, 5.2, { transparent: true, opacity: 0.30, noShadow: true });
+            g.add(porchSoffitC);
+
+            // 1. Heavy-Duty AZ150 Vertical C-Stud Down-Struts (45–51mm × 0.50–0.75 BMT) + Heavy L-Brackets + M8 Wedge Anchors
+            const windX = [0.25, 1.45, 2.65, 3.85, 5.05, 6.15];
+            const windZ = [4.05, 5.05, 6.05];
+            windZ.forEach(wz => {
+                const priStud = box(6.3, 0.06, 0.05, 0xf59e0b, 3.1, 2.38, wz);
+                g.add(priStud);
+                registerCeilingItem(priStud, 'clg_wind_cstud', 'AZ150 Heavy C-Stud Primary Channel', '45–51mm • 0.50–0.75 BMT', 'Heavy-gauge AZ150 steel C-stud primary framing engineered for ±0.90 to ±1.20 kPa exterior wind uplift & downlift (L/360 ≤12mm).', 'clg_porch', 0xfbbf24, 0.025);
+
+                windX.forEach(wx => {
+                    const vStrut = box(0.05, 0.56, 0.05, 0x38bdf8, wx, 2.66, wz);
+                    const lBrk   = box(0.11, 0.08, 0.08, 0xef4444, wx + 0.03, 2.90, wz);
+                    const fourScr = box(0.07, 0.07, 0.07, 0xfef08a, wx, 2.39, wz);
+                    g.add(vStrut, lBrk, fourScr);
+                    registerCeilingItem(vStrut, 'clg_wind_strut', 'Vertical Rigid C-Stud Down-Strut (@ 1200 c/c)', 'RESISTS WIND UPLIFT', 'Rigid C-stud vertical strut (never thin wire!) prevents porch ceiling from lifting under ±1.2 kPa wind gusts.', 'clg_porch', 0x7dd3fc, 0.025);
+                    registerCeilingItem(lBrk, 'clg_m8_lbracket', 'Heavy L-Bracket + M8 Soffit Wedge Anchor', 'GLB-505050 / M8×75mm', '1.5mm BMT L-bracket fixed to RC slab with M8×75mm wedge anchor and 4 nos. Gauge 10/12 screws to vertical stud.', 'clg_porch', 0xf87171, 0.03);
+                    registerCeilingItem(fourScr, 'clg_4screw_node', '4× Wafer/Hex Screws Back-to-Back Node', '4 SCREWS / INTERSECTION', 'Every vertical-to-horizontal stud intersection fixed back-to-back with 4 nos. 10g/12g wafer or hex screws (Pg 48, 58).', 'clg_porch', 0xfef08a, 0.025);
+                });
+            });
+
+            // 2. Lateral Bracing U-Track @ 3,000mm centres across Primary Studs (Pg 48, 61) + Top-Hat Battens @ 406mm c/c
+            [1.85, 4.85].forEach(bx => {
+                const latTrack = box(0.065, 0.045, 2.5, 0xa855f7, bx, 2.43, 5.05);
+                g.add(latTrack);
+                registerCeilingItem(latTrack, 'clg_lateral_track', '51mm U-Track Lateral Bracing (@ 3000mm c/c)', 'ANTI-SWAY WIND BRACE', '51mm × 0.50–0.75 BMT U-Track fixed across primary C-studs every 3,000mm centres for lateral wind restraint.', 'clg_porch', 0xc084fc, 0.025);
+            });
+            for (let tx = 0.05; tx <= 6.25; tx += 0.41) {
+                const topHat = box(0.045, 0.034, 2.65, 0x22d3ee, tx, 2.335, 5.10);
+                g.add(topHat);
+                registerCeilingItem(topHat, 'clg_top_hat', 'Top-Hat / SL40Z Furring Batten (@ 406mm c/c)', '38×28×0.50 BMT • 2 SCREWS', 'Top-Hat / SL40Z batten spaced max 406mm c/c fixed with 2 self-drilling wafer screws per primary stud.', 'clg_porch', 0x22d3ee, 0.02);
+            }
+
+            // 3. Sloped Front Roof Eave Direct-Fixed Clip (DFC 90) + Furring Channel @ 305mm c/c along Z [6.55 to 7.35] (Pg 42–44)
+            const eavePurlin1 = box(6.5, 0.07, 0.07, 0x64748b, 3.1, 2.54, 6.72);
+            const eavePurlin2 = box(6.5, 0.07, 0.07, 0x64748b, 3.1, 2.42, 7.18);
+            g.add(eavePurlin1, eavePurlin2);
+            [0.6, 1.8, 3.0, 4.2, 5.4].forEach(cx => {
+                const dfcClip = box(0.09, 0.09, 0.09, 0xfacc15, cx, 2.47, 6.72, { emissive: 0xca8a04, emissiveIntensity: 0.4 });
+                g.add(dfcClip);
+                registerCeilingItem(dfcClip, 'clg_dfc90_clip', 'Direct Fixed Clip (P/N: DFC 90) on Roof Purlin', 'ROOF EAVE • 305mm C/C', 'AGP DFC 90 direct-fixed clip fastened to roof purlin with 2 nos. 10-16×6mm hex self-drilling screws supporting eave furring @ 305mm c/c.', 'clg_porch', 0xfef08a, 0.03);
+            });
+            [6.68, 6.98, 7.26].forEach((ez, ei) => {
+                const eaveFur = box(6.4, 0.035, 0.045, 0x38bdf8, 3.1, 2.45 - ei * 0.06, ez);
+                g.add(eaveFur);
+                registerCeilingItem(eaveFur, 'clg_dfc90_clip', 'Roof Eave Furring Channel (@ 305mm c/c)', '38×28×0.50 BMT AZ150', 'Roof eave furring channels spaced tightly at 305mm centres for ±0.90 kPa wind load.', 'clg_porch', 0x7dd3fc, 0.02);
+            });
+
+            // 4. Stepped Semi-External MR / Glass-Mat Ceiling Boards + Grey Phosphate / Ruspert Screws + 10×20mm Shadowline Stopping Angle
+            const porchBoard1 = box(3.4, 0.026, 1.35, 0x5eead4, 1.55, 2.305, 4.45);
+            const porchBoard2 = box(2.4, 0.026, 1.25, 0x99f6e4, 1.15, 2.305, 5.80);
+            [porchBoard1, porchBoard2].forEach(pb => {
+                ceilingBoardPeelGroup.add(pb);
+                registerCeilingItem(pb, 'clg_ext_board', 'Semi-External MR / 12.5mm Glass-Mat Board', 'WETSTOP / GLASROC H / SECUROCK', 'Moisture-resistant or 12.5/12.7mm Glass-Mat sheathing board for Car Porch & Drop-off (Portal requires 2–3mm full Durabond/R3 skim).', 'clg_porch', 0x5eead4, 0.02, true);
+            });
+            // Grey Phosphate / Ruspert Anti-Corrosion Screws
+            for (let gx = 0.25; gx <= 2.95; gx += 0.41) {
+                const rScr = box(0.036, 0.032, 0.036, 0x475569, gx, 2.292, 4.45, { emissive: 0x94a3b8, emissiveIntensity: 0.45 });
+                ceilingBoardPeelGroup.add(rScr);
+                registerCeilingItem(rScr, 'clg_ruspert_screw', 'Grey Phosphate / Ruspert Anti-Rust Screw', 'EXTERIOR CORROSION PROOF', 'Mandatory Grey Phosphate or Ruspert-coated screws in semi-external porch/eave areas to prevent rust staining (Pg 15, 42, 87).', 'clg_porch', 0xe2e8f0, 0.03, true);
+            }
+            // 10×20mm Shadowline Stopping Angle along House-to-Porch Wall Perimeter (Z = 3.74)
+            const shadowlineM = box(6.3, 0.045, 0.06, 0xf43f5e, 3.1, 2.31, 3.74, { emissive: 0xe11d48, emissiveIntensity: 0.45 });
+            g.add(shadowlineM);
+            registerCeilingItem(shadowlineM, 'clg_shadowline', 'Shadowline Stopping Angle (10×20mm) & Mastic', 'CRISP PERIMETER RECESS', 'Rondo / AGP T50A / Gyproc Shadowline stopping angle (10×20mm) flush-finished with 2 coats compound + mastic sealant.', 'clg_porch', 0xfda4af, 0.03);
+
+            registerCeilingSectionHitbox('clg_porch', 6.7, 1.05, 3.7, 3.1, 2.52, 5.5);
+
+            // ========================================================================
+            // SECTION D: EXPOSED 600×1200 TEE GRID, BUTTERFLY CLIPS & >1500mm DROP BRACING
+            // Location: Bedroom / Study Overhead Reference Bay X [-6.4 to -0.6], Z [-0.8 to +3.4]
+            // ========================================================================
+            // Higher cutaway soffit (Y = 3.32) on left half to showcase >1,500mm High-Drop Horizontal & Diagonal Bracing!
+            const highSoffitD = box(5.7, 0.10, 4.1, 0x475569, -3.5, 3.28, 1.3, { transparent: true, opacity: 0.28, noShadow: true });
+            g.add(highSoffitD);
+
+            // 1. Perimeter L / W Wall Angle (23×23mm or 20+7mm W-Angle)
+            const wAngle1 = box(5.7, 0.04, 0.05, 0xcbd5e1, -3.5, 2.32, -0.82);
+            const wAngle2 = box(0.05, 0.04, 4.1, 0xcbd5e1, -6.42, 2.32, 1.3);
+            g.add(wAngle1, wAngle2);
+            [wAngle1, wAngle2].forEach(wa => {
+                registerCeilingItem(wa, 'clg_w_angle', 'Perimeter L / W Wall Angle (0.42 BMT)', 'EXPOSED GRID PERIMETER', 'Perimeter L-angle or stepped W-angle fixed straight along walls to seat cross/main tee ends.', 'clg_grid', 0xe2e8f0, 0.025);
+            });
+
+            // 2. Exposed Main Tees (24×38mm @ 1200mm c/c along shorter Z span) + Interlocking Cross Tees (24×28mm @ 600mm c/c)
+            const mainTeeX = [-5.8, -4.6, -3.4, -2.2, -1.0];
+            mainTeeX.forEach((mx, mi) => {
+                const mTee = box(0.045, 0.055, 4.0, 0xe2e8f0, mx, 2.33, 1.3);
+                g.add(mTee);
+                registerCeilingItem(mTee, 'clg_main_tee', 'Exposed Main Tee (24×38mm @ 1200mm c/c)', 'ALONG SHORTER SPAN', 'Exposed GI Main Tee (USG Donn / GypAkustee / AGP) spaced at 1,200mm centres along shorter room direction.', 'clg_grid', 0xffffff, 0.022);
+
+                // Ø3mm GI / M4 Suspension Rods + M6×60mm Eye Anchor (≥35–50mm embed) + Adjustable Butterfly Clips!
+                [-0.5, 0.7, 1.9, 3.1].forEach((rz) => {
+                    const eyeAnc = box(0.06, 0.07, 0.06, 0xfacc15, mx, 3.21, rz);
+                    const giRod  = box(0.02, 0.88, 0.02, 0xcbd5e1, mx, 2.78, rz);
+                    const bClip  = box(0.065, 0.085, 0.045, 0x38bdf8, mx + 0.015, 2.52, rz, { emissive: 0x0284c7, emissiveIntensity: 0.45 });
+                    g.add(eyeAnc, giRod, bClip);
+                    registerCeilingItem(eyeAnc, 'clg_eye_anchor', 'M6 × 60mm Soffit Eye Anchor (AM6)', 'MIN 35–50mm EMBEDMENT', 'Drilled ~50mm into RC slab soffit (min 35mm embed) and pulled tight with claw hammer to lock expansion wedge (Pg 75–77).', 'clg_grid', 0xfef08a, 0.03);
+                    registerCeilingItem(giRod, 'clg_gi_rod', 'Ø3mm GI / M4 Continuous Suspension Rod', '1200×1200 C/C • ≤200mm WALL', 'Continuous Ø3mm galvanized iron or M4 rod spaced 1200×1200mm c/c (first hanger ≤200mm from wall).', 'clg_grid', 0xe2e8f0, 0.03);
+                    registerCeilingItem(bClip, 'clg_butterfly_clip', 'Adjustable Butterfly Suspension Clip', 'LEVEL ADJUSTMENT LOCK', 'Spring-steel butterfly clip locks onto suspension rod for accurate laser-level ceiling plane adjustment.', 'clg_grid', 0x7dd3fc, 0.03);
+                });
+            });
+
+            // Cross Tees @ 600mm c/c locked into Main Tees
+            for (let cz = -0.5; cz <= 3.15; cz += 0.60) {
+                const cTee = box(5.5, 0.042, 0.038, 0xcbd5e1, -3.5, 2.325, cz);
+                g.add(cTee);
+                registerCeilingItem(cTee, 'clg_cross_tee', 'Interlocking Cross Tee (24×28mm @ 600mm c/c)', 'CLICK-LOCK INTERLOCK', 'Cross tees click-locked into Main Tees every 600mm centres forming 600×1200mm grid modules.', 'clg_grid', 0xbae6fd, 0.02);
+            }
+
+            // 3. >1,500mm Drop Horizontal & Diagonal Mid-Height Bracing Showcase (Pg 20, 24, 98) + 66mm PVC Expansion Joint (Pg 78)
+            const horizBrace = box(3.8, 0.045, 0.045, 0xf97316, -3.9, 2.80, 0.7, { emissive: 0xea580c, emissiveIntensity: 0.45 });
+            const diagBrace1 = box(1.32, 0.038, 0.038, 0xfbbf24, -5.2, 2.78, 0.7);
+            diagBrace1.rotation.z = 0.58;
+            const diagBrace2 = box(1.32, 0.038, 0.038, 0xfbbf24, -2.8, 2.78, 1.9);
+            diagBrace2.rotation.z = -0.58;
+            g.add(horizBrace, diagBrace1, diagBrace2);
+            [horizBrace, diagBrace1, diagBrace2].forEach(br => {
+                registerCeilingItem(br, 'clg_drop_bracing', 'Horizontal & Diagonal Bracing (Drop > 1,500mm)', 'ANTI-SWAY • PG 20, 24 & 98', 'Mandatory mid-height horizontal & staggered diagonal bracing connecting ≥2 hangers whenever ceiling drop exceeds 1,500mm.', 'clg_grid', 0xfdba74, 0.03);
+            });
+
+            // 4. Lay-in 600×1200×9.5mm Press-Engraved Tiles (partially laid so grid & clips above remain clearly visible!) + 66mm Expansion Joint
+            [[-5.2, 0.1], [-5.2, 0.7], [-5.2, 1.3], [-4.0, 0.1], [-4.0, 0.7], [-2.8, 0.1]].forEach(([tx, tz]) => {
+                const gTile = box(1.14, 0.022, 0.56, 0xffffff, tx, 2.345, tz, { map: engravedTileTex });
+                ceilingBoardPeelGroup.add(gTile);
+                registerCeilingItem(gTile, 'clg_grid_tile', '600×1200×9.5mm Press-Engraved Ceiling Tile', 'UNITONE / CASOPRANO', 'Removable 600×1200mm press-engraved gypsum tile allowing instant M&E plenum maintenance in shop offices.', 'clg_grid', 0xffffff, 0.02, true);
+            });
+
+            // 66mm PVC Flexible Ceiling Expansion Joint Profile (Pg 78: every ≤9,000mm intervals)
+            const expJointM = box(0.09, 0.036, 3.8, 0xa855f7, -3.4, 2.32, 1.3, { emissive: 0x7e22ce, emissiveIntensity: 0.45 });
+            g.add(expJointM);
+            registerCeilingItem(expJointM, 'clg_expansion_joint', '66mm PVC Ceiling Expansion Joint (≤9.0m Span)', 'THERMAL MOVEMENT RELIEF', '66mm wide flexible PVC expansion control joint installed at max 9,000mm intervals across large ceiling runs (Pg 78).', 'clg_grid', 0xd8b4fe, 0.03);
+
+            registerCeilingSectionHitbox('clg_grid', 5.8, 1.15, 4.2, -3.5, 2.75, 1.3);
+
+            g.visible = false;
+            scene.add(g);
+        }
+
         function buildLivingDiningFurniture() {
             const g = new THREE.Group();
-            // L-Sofa (positioned neatly leaving expansive tiled floor exposed for hovering/clicking)
             g.add(box(2.3, 0.32, 0.88, 0x334155, 2.5, 0.26, 1.85));
             g.add(box(0.88, 0.32, 1.65, 0x334155, 1.79, 0.26, 1.15));
             g.add(box(2.3, 0.52, 0.20, 0x1e293b, 2.5, 0.62, 2.2));
             g.add(box(0.32, 0.28, 0.18, 0x2dd4bf, 3.2, 0.55, 1.98));
             g.add(box(0.32, 0.28, 0.18, 0xf59e0b, 2.1, 0.55, 1.98));
 
-            // Coffee Table
             g.add(box(1.15, 0.07, 0.65, 0x92400e, 2.8, 0.42, 0.65));
             g.add(box(0.08, 0.3, 0.55, 0x1e293b, 2.32, 0.25, 0.65));
             g.add(box(0.08, 0.3, 0.55, 0x1e293b, 3.28, 0.25, 0.65));
 
-            // Low TV Console & Pixel Screen against Right Wall
             g.add(box(0.48, 0.42, 1.9, 0x78350f, 6.15, 0.31, 1.0));
             const tvC = document.createElement('canvas');
             tvC.width = 48; tvC.height = 28;
@@ -2309,7 +2986,6 @@
             g.add(box(0.08, 0.88, 1.5, 0x0f172a, 6.20, 0.96, 1.0));
             g.add(box(0.02, 0.78, 1.38, 0xffffff, 6.15, 0.96, 1.0, { map: tvTex, basic: true }));
 
-            // 4-Seater Dining Table & Chairs (Back-Right)
             g.add(box(1.9, 0.09, 1.15, 0x854d0e, 3.3, 0.78, -3.25));
             [[-0.82, -0.46], [0.82, -0.46], [-0.82, 0.46], [0.82, 0.46]].forEach(([dx, dz]) => {
                 g.add(box(0.09, 0.68, 0.09, 0x422006, 3.3 + dx, 0.44, -3.25 + dz));
@@ -2327,7 +3003,6 @@
                 g.add(ch);
             });
 
-            // Potted Monstera Plant
             g.add(box(0.46, 0.46, 0.46, 0xc2410c, 5.95, 0.33, -4.45));
             g.add(box(0.68, 0.55, 0.68, 0x16a34a, 5.95, 0.92, -4.45));
             scene.add(g);
@@ -2335,38 +3010,33 @@
 
         function buildKitchenFurniture() {
             const g = new THREE.Group();
-            // Rear Base Cabinets + Quartz Top
             g.add(box(3.05, 0.80, 0.65, 0x334155, -2.1, 0.50, -4.74));
             g.add(box(3.10, 0.07, 0.70, 0xf8fafc, -2.1, 0.93, -4.74));
-            // Left Return L-Counter
             g.add(box(0.62, 0.80, 1.35, 0x334155, -3.35, 0.50, -3.75));
             g.add(box(0.66, 0.07, 1.40, 0xf8fafc, -3.35, 0.93, -3.75));
-            // Upper Cabinets + Hood (grouped so Brickwall mode hides them to keep the 3D Window & RC Lintel unobstructed)
+
+            // Floating Upper Cabinets & Hood grouped so Brickwall mode hides them to expose Section C Window & Lintel!
             kitchenUpperGroup = new THREE.Group();
             kitchenUpperGroup.add(box(1.8, 0.62, 0.38, 0x92400e, -2.65, 2.02, -4.88));
             kitchenUpperGroup.add(box(0.75, 0.14, 0.48, 0x94a3b8, -1.25, 1.82, -4.82));
             g.add(kitchenUpperGroup);
-            // Hob + Sink
+
             g.add(box(0.68, 0.03, 0.44, 0x0f172a, -1.25, 0.98, -4.74));
             g.add(box(0.58, 0.03, 0.42, 0x94a3b8, -2.55, 0.98, -4.74));
-            // Refrigerator
             g.add(box(0.72, 1.72, 0.70, 0xe2e8f0, -3.30, 0.96, -2.55));
             scene.add(g);
         }
 
         function buildBathroomFurniture() {
             const g = new THREE.Group();
-            // Glass Shower Screen + Rain Shower + Stainless Floor Trap Grate
             g.add(box(1.3, 1.75, 0.04, 0x7dd3fc, -5.82, 0.93, -3.65, { transparent: true, opacity: 0.30, noShadow: true }));
             g.add(box(0.05, 1.7, 0.05, 0xe2e8f0, -5.95, 1.12, -4.98));
             g.add(box(0.28, 0.05, 0.28, 0xcbd5e1, -5.95, 1.98, -4.78));
-            g.add(box(0.22, 0.02, 0.22, 0x94a3b8, -6.10, 0.06, -4.65)); // Floor trap!
+            g.add(box(0.22, 0.02, 0.22, 0x94a3b8, -6.10, 0.06, -4.65));
 
-            // WC Bowl & Cistern
             g.add(box(0.48, 0.38, 0.62, 0xf8fafc, -4.45, 0.24, -4.68));
             g.add(box(0.50, 0.48, 0.22, 0xffffff, -4.45, 0.66, -4.92));
 
-            // Vanity Basin & Mirror
             g.add(box(0.50, 0.62, 0.82, 0x475569, -4.18, 0.42, -2.35));
             g.add(box(0.54, 0.09, 0.86, 0xffffff, -4.18, 0.78, -2.35));
             g.add(box(0.04, 0.75, 0.70, 0xbae6fd, -3.91, 1.28, -2.35, { roughness: 0.15 }));
@@ -2375,7 +3045,6 @@
 
         function buildBedroomFurniture() {
             const g = new THREE.Group();
-            // Queen Bed
             g.add(box(2.1, 0.28, 2.3, 0x5c3a21, -5.1, 0.24, 1.9));
             g.add(box(2.1, 0.82, 0.15, 0x4a2c15, -5.1, 0.52, 3.0));
             g.add(box(1.94, 0.22, 2.12, 0xf8fafc, -5.1, 0.48, 1.88));
@@ -2383,11 +3052,9 @@
             g.add(box(0.72, 0.12, 0.42, 0xfef3c7, -5.55, 0.64, 2.65));
             g.add(box(0.72, 0.12, 0.42, 0xfef3c7, -4.65, 0.64, 2.65));
 
-            // Nightstand + Warm Glowing Lamp
             g.add(box(0.48, 0.42, 0.46, 0x5c3a21, -3.65, 0.31, 2.85));
             g.add(box(0.24, 0.28, 0.24, 0xfde68a, -3.65, 0.68, 2.85, { emissive: 0xf59e0b, emissiveIntensity: 0.9 }));
 
-            // Wardrobe + Compact Study Desk (tribute to original voxel office!)
             g.add(box(1.75, 1.20, 0.58, 0x78350f, -5.5, 0.70, -0.58));
             g.add(box(1.35, 0.07, 0.65, 0x92400e, -1.45, 0.75, 2.85));
             g.add(box(0.08, 0.65, 0.58, 0x1e293b, -2.05, 0.42, 2.85));
@@ -2399,23 +3066,19 @@
 
         function buildCarPorchAndCompactCar() {
             const g = new THREE.Group();
-            // Porch Pillars & Shoe Cabinet
             g.add(box(0.34, 2.15, 0.34, 0xe2e8f0, -0.18, 1.12, 7.15));
             g.add(box(0.34, 2.15, 0.34, 0xe2e8f0, 6.38, 1.12, 7.15));
             g.add(box(1.05, 0.68, 0.38, 0x78350f, 0.55, 0.40, 3.92));
 
-            // Sleek Voxel Compact Car parked on right side of Car Porch (leaving left/center porch tiles wide open to click!)
             const car = new THREE.Group();
             car.position.set(4.85, 0.06, 5.55);
-            car.add(box(1.62, 0.48, 3.05, 0x0284c7, 0, 0.42, 0, { roughness: 0.35 })); // Lower body
-            car.add(box(1.42, 0.44, 1.72, 0x38bdf8, 0, 0.86, -0.12, { roughness: 0.3 })); // Cabin
-            car.add(box(1.32, 0.34, 1.78, 0x0f172a, 0, 0.85, -0.12)); // Windows
-            // Headlights & Taillights
+            car.add(box(1.62, 0.48, 3.05, 0x0284c7, 0, 0.42, 0, { roughness: 0.35 }));
+            car.add(box(1.42, 0.44, 1.72, 0x38bdf8, 0, 0.86, -0.12, { roughness: 0.3 }));
+            car.add(box(1.32, 0.34, 1.78, 0x0f172a, 0, 0.85, -0.12));
             car.add(box(0.28, 0.14, 0.06, 0xfef08a, -0.54, 0.46, 1.52, { emissive: 0xfacc15, emissiveIntensity: 0.6 }));
             car.add(box(0.28, 0.14, 0.06, 0xfef08a, 0.54, 0.46, 1.52, { emissive: 0xfacc15, emissiveIntensity: 0.6 }));
             car.add(box(0.30, 0.12, 0.06, 0xf43f5e, -0.54, 0.48, -1.52));
             car.add(box(0.30, 0.12, 0.06, 0xf43f5e, 0.54, 0.48, -1.52));
-            // 4 Voxel Wheels
             [[-0.78, -0.95], [0.78, -0.95], [-0.78, 0.95], [0.78, 0.95]].forEach(([wx, wz]) => {
                 car.add(box(0.20, 0.44, 0.44, 0x0f172a, wx, 0.22, wz));
                 car.add(box(0.22, 0.22, 0.22, 0xcbd5e1, wx, 0.22, wz));
@@ -2423,7 +3086,6 @@
             g.add(car);
             scene.add(g);
 
-            // Toggleable Blue Striped Temporary Shade Tentage Canopy over Car Porch (Sec 5.4 Good Practice)
             tentGroup = new THREE.Group();
             [[-0.2, 3.85], [6.35, 3.85], [-0.2, 7.15], [6.35, 7.15]].forEach(([px, pz]) => {
                 tentGroup.add(box(0.07, 2.65, 0.07, 0x94a3b8, px, 1.38, pz));
@@ -2489,9 +3151,7 @@
 
             const grid = document.getElementById('room-bento-grid');
             grid.innerHTML = `
-                <!-- Top 2-Column Split: Tile/Surface vs Adhesive/Trowel -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <!-- Card A: Tile & Surface Spec -->
                     <div class="bento-card p-2.5 flex flex-col justify-between gap-1.5">
                         <div class="space-y-1.5">
                             <div class="flex items-center justify-between border-b border-slate-700 pb-1">
@@ -2513,7 +3173,6 @@
                         </div>
                     </div>
 
-                    <!-- Card B: Adhesive, Brands & Trowel -->
                     <div class="bento-card p-2.5 flex flex-col justify-between gap-1.5">
                         <div class="space-y-1.5">
                             <div class="flex items-center justify-between border-b border-slate-700 pb-1">
@@ -2536,7 +3195,6 @@
                     </div>
                 </div>
 
-                <!-- Bottom Card C: Floor Build-Up Stack, Grout/Joints & Inspection Red Flags -->
                 <div class="bento-card p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
                     <div class="space-y-1">
                         <div class="text-[9.5px] font-bold uppercase text-emerald-300">Floor Build-Up &amp; Grout/Joints</div>
@@ -2561,7 +3219,6 @@
             `;
         }
 
-        // Interactive 7 Tile Surfaces Renderer (Fixes stuck surface button bug)
         function renderSurfaceInspector(code) {
             const s = SURFACE_SPECS[code] || SURFACE_SPECS.POL;
             activeSurfaceCode = s.code;
@@ -2629,7 +3286,6 @@
             const container = document.getElementById('bw-section-bento');
             if (!container) return;
             container.innerHTML = `
-                <!-- Top Card: Active 3D Cross-Section Overview & Key PQU Rules -->
                 <div class="bento-card p-2.5 space-y-1.5">
                     <div class="flex items-center justify-between border-b border-slate-700 pb-1">
                         <span class="font-bold text-[11px] uppercase text-orange-300">${s.name}</span>
@@ -2646,7 +3302,6 @@
                     </div>
                 </div>
 
-                <!-- Bottom Split: Color-Coded 3D Cutaway Layer Legend + Site Red Flags -->
                 <div class="bento-card p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
                     <div class="space-y-1">
                         <div class="text-[9.5px] font-bold uppercase text-orange-300">3D Cross-Section Layer Stack (Top &rarr; Base)</div>
@@ -2727,7 +3382,154 @@
             }
         }
 
-        // Switch Active Structure / Trade Module (01 Tiling, 02 Brickwall, or 03..06 Preview)
+        // ============================================================================
+        // 4C. MODULE 05 CEILING BENTO & QC RENDERERS
+        // ============================================================================
+        function switchCeilingTab(tabId) {
+            document.querySelectorAll('.clg-pane').forEach(p => p.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.clg-tab').forEach(btn => {
+                const active = btn.dataset.clgTab === tabId;
+                btn.className = active
+                    ? 'clg-tab px-1.5 py-1.5 rounded bg-sky-600 text-white font-bold text-[11px] flex items-center justify-center gap-1 border border-sky-400 transition-colors truncate'
+                    : 'clg-tab px-1.5 py-1.5 rounded bg-[#162033] text-slate-300 hover:text-white font-semibold text-[11px] flex items-center justify-center gap-1 border border-slate-700 transition-colors truncate';
+            });
+        }
+
+        function renderCeilingSectionBento(secId) {
+            const s = CEILING_SECTIONS[secId] || CEILING_SECTIONS.clg_dry;
+            selectedCeilingSecId = s.id;
+
+            document.querySelectorAll('.clg-sec-btn').forEach(btn => {
+                const active = btn.dataset.clgSec === s.id;
+                btn.className = active
+                    ? 'clg-sec-btn px-2 py-1.5 rounded-lg border-2 border-sky-400 bg-[#14283c] text-left transition-colors'
+                    : 'clg-sec-btn px-2 py-1.5 rounded-lg border border-slate-700 bg-[#162033] hover:border-sky-400 text-left transition-colors';
+            });
+
+            document.querySelectorAll('.clg-nav-pill').forEach(pill => {
+                const active = pill.dataset.clgPill === s.id && activeStructure === 'ceiling';
+                pill.classList.toggle('bg-sky-950', active);
+                pill.classList.toggle('border-sky-400', active);
+                pill.classList.toggle('text-sky-200', active);
+            });
+
+            const container = document.getElementById('clg-section-bento');
+            if (!container) return;
+            container.innerHTML = `
+                <div class="bento-card p-2.5 space-y-1.5">
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                        <span class="font-bold text-[11px] uppercase text-sky-300">${s.name}</span>
+                        <span class="font-mono-code text-[9px] px-1.5 py-0.2 rounded bg-sky-950 text-sky-300 border border-sky-500/50">${s.badge}</span>
+                    </div>
+                    <div class="text-[10px] text-amber-200 font-semibold">${s.systemSpec}</div>
+                    <div class="space-y-1">
+                        ${s.keySpecs.map(k => `
+                            <div class="bento-sub p-1.5 text-[10px] text-slate-200 leading-snug flex items-start gap-1.5">
+                                <span class="text-sky-400 font-bold">&bull;</span>
+                                <span>${k}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="bento-card p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+                    <div class="space-y-1">
+                        <div class="text-[9.5px] font-bold uppercase text-sky-300">3D Overhead Layer Stack (Soffit &rarr; Finish)</div>
+                        <div class="space-y-0.5">
+                            ${s.layers.map(l => `
+                                <div class="px-2 py-0.5 rounded text-[9.5px] font-bold truncate" style="background:${l.color};color:${l.text}">
+                                    ${l.name}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="p-2 rounded-lg bg-rose-950/60 border border-rose-500/60 text-[10px] space-y-1">
+                        <div class="font-bold text-rose-200 text-[10px] uppercase">PQU Site Red Flags:</div>
+                        ${s.redFlags.map(f => `<div class="text-rose-100/95 leading-tight">&bull; ${f}</div>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCeilingQCBoard() {
+            const container = document.getElementById('clg-qc-bento-columns');
+            if (!container) return;
+            container.innerHTML = '';
+            let idCounter = 0;
+
+            CEILING_QC_ITEMS.forEach(group => {
+                const colCard = document.createElement('div');
+                colCard.className = 'bento-card p-2.5 flex flex-col justify-between gap-1.5';
+
+                const header = document.createElement('div');
+                header.className = 'font-bold text-[11px] uppercase tracking-wider text-sky-300 border-b border-slate-700 pb-1';
+                header.textContent = group.col;
+                colCard.appendChild(header);
+
+                const list = document.createElement('div');
+                list.className = 'flex-1 flex flex-col justify-between gap-1';
+
+                group.items.forEach(item => {
+                    const idx = idCounter++;
+                    const done = checkedCeilingQC.has(idx);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `w-full text-left p-1.5 rounded-lg border transition-colors flex items-start gap-2 ${
+                        done
+                            ? 'bg-emerald-950/60 border-emerald-500/70 text-emerald-100'
+                            : 'bg-[#0f172a] border-slate-700/90 hover:border-sky-400 text-slate-100'
+                    }`;
+                    btn.innerHTML = `
+                        <span class="mt-0.5 w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 border ${
+                            done ? 'bg-emerald-500 border-emerald-300 text-slate-950' : 'border-slate-500 bg-slate-900'
+                        }">
+                            ${done ? '<i class="ph-bold ph-check text-[10px]"></i>' : ''}
+                        </span>
+                        <div class="min-w-0">
+                            <div class="font-bold text-[10.5px] leading-tight ${done ? 'line-through text-emerald-300' : 'text-white'}">${item.title}</div>
+                            <div class="text-[9.5px] leading-tight mt-0.5 ${done ? 'text-emerald-200/75' : 'text-slate-400'}">${item.desc}</div>
+                        </div>
+                    `;
+                    btn.addEventListener('click', () => {
+                        if (checkedCeilingQC.has(idx)) checkedCeilingQC.delete(idx);
+                        else checkedCeilingQC.add(idx);
+                        renderCeilingQCBoard();
+                    });
+                    list.appendChild(btn);
+                });
+
+                colCard.appendChild(list);
+                container.appendChild(colCard);
+            });
+
+            const total = checkedCeilingQC.size;
+            document.getElementById('clg-tab-qc-count').textContent = `${total}/12`;
+            document.getElementById('clg-qc-status-text').textContent = `${total} / 12 Verified`;
+            document.getElementById('clg-qc-progress-bar').style.width = `${(total / 12) * 100}%`;
+            if (activeStructure === 'ceiling') {
+                document.getElementById('top-qc-badge').textContent = `${total}/12`;
+            }
+        }
+
+        function openCeilingCutawayGuide(secId) {
+            if (activeStructure !== 'ceiling') {
+                selectedCeilingSecId = secId;
+                switchStructureModule('ceiling');
+            } else {
+                renderCeilingSectionBento(secId);
+                flyToView(secId);
+            }
+            switchCeilingTab('clg-cutaways');
+            guideOpen = true;
+            document.getElementById('hover-tooltip').classList.add('hidden');
+            document.getElementById('field-guide-panel').classList.add('panel-open');
+            document.getElementById('btn-guide-label').textContent = 'HIDE FIELD GUIDE';
+        }
+
+        // Switch Active Structure / Trade Module (01 Tiling, 02 Brickwall, 05 Ceiling, or Future Preview)
         function switchStructureModule(modKey) {
             activeStructure = modKey;
 
@@ -2742,6 +3544,10 @@
                     btn.className = active
                         ? 'structure-tab px-2.5 py-1 rounded bg-orange-600 text-white border border-orange-300 font-bold text-[11px] flex items-center gap-1.5 transition-colors'
                         : 'structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-orange-950 text-orange-200 border border-orange-500/50 font-bold text-[11px] flex items-center gap-1.5 transition-colors';
+                } else if (key === 'ceiling') {
+                    btn.className = active
+                        ? 'structure-tab px-2.5 py-1 rounded bg-sky-600 text-white border border-sky-300 font-bold text-[11px] flex items-center gap-1.5 transition-colors'
+                        : 'structure-tab px-2.5 py-1 rounded bg-[#141d2e] hover:bg-sky-950 text-sky-200 border border-sky-500/50 font-bold text-[11px] flex items-center gap-1.5 transition-colors';
                 } else {
                     btn.className = active
                         ? 'structure-tab px-2.5 py-1 rounded bg-amber-500 text-slate-950 border border-amber-300 font-bold text-[11px] flex items-center gap-1 transition-colors'
@@ -2749,19 +3555,27 @@
                 }
             });
 
-            // Toggle 3D Wall Mode: Standard Dollhouse Walls vs 3D Brickwall Cross-Section Cutaways!
+            // Toggle 3D Mode: Standard Dollhouse vs 3D Brickwall Cutaways vs 3D Ceiling Overhead Cutaways!
             const isBrickMode = modKey === 'brickwall';
+            const isCeilingMode = modKey === 'ceiling';
             if (dollhouseWallsGroup) dollhouseWallsGroup.visible = !isBrickMode;
             if (brickwallShowcaseGroup) brickwallShowcaseGroup.visible = isBrickMode;
+            if (ceilingShowcaseGroup) ceilingShowcaseGroup.visible = isCeilingMode;
             if (kitchenUpperGroup) kitchenUpperGroup.visible = !isBrickMode;
+            if (controls) controls.maxPolarAngle = isCeilingMode ? Math.PI / 1.88 : Math.PI / 2.08;
 
             // Toggle Top Navigation Pills & Context Action Button
-            document.getElementById('tiling-nav-pills').classList.toggle('hidden', isBrickMode);
-            document.getElementById('tiling-nav-pills').classList.toggle('flex', !isBrickMode);
+            const showTilingPills = !isBrickMode && !isCeilingMode;
+            document.getElementById('tiling-nav-pills').classList.toggle('hidden', !showTilingPills);
+            document.getElementById('tiling-nav-pills').classList.toggle('flex', showTilingPills);
             document.getElementById('brick-nav-pills').classList.toggle('hidden', !isBrickMode);
             document.getElementById('brick-nav-pills').classList.toggle('flex', isBrickMode);
-            document.getElementById('btn-toggle-tent').classList.toggle('hidden', isBrickMode);
+            document.getElementById('ceiling-nav-pills').classList.toggle('hidden', !isCeilingMode);
+            document.getElementById('ceiling-nav-pills').classList.toggle('flex', isCeilingMode);
+
+            document.getElementById('btn-toggle-tent').classList.toggle('hidden', !showTilingPills);
             document.getElementById('btn-toggle-plaster-peel').classList.toggle('hidden', !isBrickMode);
+            document.getElementById('btn-toggle-ceiling-board').classList.toggle('hidden', !isCeilingMode);
 
             // Update Status Bar & Hint
             const statusDot = document.getElementById('status-dot');
@@ -2769,8 +3583,12 @@
             const subHint = document.getElementById('subbar-hint');
             if (isBrickMode) {
                 statusDot.className = 'w-2 h-2 rounded-full bg-orange-400';
-                statusText.textContent = 'Click any 3D brick cutaway wall to zoom into layers • Drag to orbit • Scroll to zoom';
+                statusText.textContent = 'Hover any brick component for bright highlight • Click cutaway to zoom into layers';
                 if (subHint) subHint.textContent = 'Click any 3D brick cross-section to zoom in & inspect';
+            } else if (isCeilingMode) {
+                statusDot.className = 'w-2 h-2 rounded-full bg-sky-400';
+                statusText.textContent = 'Hover any ceiling batten, hanger, tape or manhole for highlight • Click to zoom in';
+                if (subHint) subHint.textContent = 'Click any 3D ceiling cross-section to zoom in & inspect';
             } else {
                 statusDot.className = 'w-2 h-2 rounded-full bg-teal-400';
                 statusText.textContent = 'Click any floor to zoom in & inspect • Drag to orbit • Scroll to zoom';
@@ -2779,6 +3597,7 @@
 
             const tilingView = document.getElementById('tiling-module-view');
             const brickView = document.getElementById('brickwall-module-view');
+            const ceilingView = document.getElementById('ceiling-module-view');
             const futureView = document.getElementById('future-module-view');
             const headerBadge = document.getElementById('header-active-mod-badge');
             const panelTitle = document.getElementById('panel-header-title');
@@ -2789,6 +3608,7 @@
                 panelTitle.textContent = 'MODULE 01: TILING BASE SPEC (REV 1)';
                 panelTitle.className = 'font-bold text-xs text-teal-300 uppercase tracking-wider truncate';
                 brickView.classList.add('hidden');
+                ceilingView.classList.add('hidden');
                 futureView.classList.add('hidden');
                 tilingView.classList.remove('hidden');
                 document.getElementById('top-qc-badge').textContent = `${checkedQC.size}/12`;
@@ -2798,12 +3618,26 @@
                 panelTitle.textContent = 'MODULE 02: BRICKWORK BASE SPEC (REV 1)';
                 panelTitle.className = 'font-bold text-xs text-orange-300 uppercase tracking-wider truncate';
                 tilingView.classList.add('hidden');
+                ceilingView.classList.add('hidden');
                 futureView.classList.add('hidden');
                 brickView.classList.remove('hidden');
                 document.getElementById('top-qc-badge').textContent = `${checkedBrickQC.size}/12`;
                 renderBrickSectionBento(selectedBrickSecId);
                 openFieldGuide(null, null, false);
                 flyToView(selectedBrickSecId || 'brickwall');
+            } else if (modKey === 'ceiling') {
+                headerBadge.textContent = 'MOD 05: CEILING';
+                headerBadge.className = 'text-[10px] font-mono-code font-bold px-1.5 py-0.2 rounded bg-sky-950 text-sky-200 border border-sky-500/60';
+                panelTitle.textContent = 'MODULE 05: CEILING BASE SPEC (REV 3)';
+                panelTitle.className = 'font-bold text-xs text-sky-300 uppercase tracking-wider truncate';
+                tilingView.classList.add('hidden');
+                brickView.classList.add('hidden');
+                futureView.classList.add('hidden');
+                ceilingView.classList.remove('hidden');
+                document.getElementById('top-qc-badge').textContent = `${checkedCeilingQC.size}/12`;
+                renderCeilingSectionBento(selectedCeilingSecId);
+                openFieldGuide(null, null, false);
+                flyToView(selectedCeilingSecId || 'ceiling');
             } else {
                 const m = STRUCTURE_MODULES[modKey];
                 headerBadge.textContent = m.badge;
@@ -2812,6 +3646,7 @@
                 panelTitle.className = 'font-bold text-xs text-amber-300 uppercase tracking-wider truncate';
                 tilingView.classList.add('hidden');
                 brickView.classList.add('hidden');
+                ceilingView.classList.add('hidden');
                 futureView.classList.remove('hidden');
 
                 document.getElementById('future-module-content').innerHTML = `
@@ -2932,7 +3767,9 @@
             });
 
             const total = checkedQC.size;
-            document.getElementById('top-qc-badge').textContent = `${total}/12`;
+            if (activeStructure === 'tiling') {
+                document.getElementById('top-qc-badge').textContent = `${total}/12`;
+            }
             document.getElementById('tab-qc-count').textContent = `${total}/12`;
             document.getElementById('qc-status-text').textContent = `${total} / 12 Verified`;
             document.getElementById('qc-progress-bar').style.width = `${(total / 12) * 100}%`;
@@ -2971,7 +3808,10 @@
             guideOpen = false;
             document.getElementById('field-guide-panel').classList.remove('panel-open');
             document.getElementById('btn-guide-label').textContent = 'PQU FIELD GUIDE';
-            if (zoomOut) flyToView(activeStructure === 'brickwall' ? 'brickwall' : 'overview');
+            if (zoomOut) {
+                const overviewKey = activeStructure === 'brickwall' ? 'brickwall' : (activeStructure === 'ceiling' ? 'ceiling' : 'overview');
+                flyToView(overviewKey);
+            }
             renderRoomSpecBento(selectedRoomId);
         }
 
@@ -2991,7 +3831,7 @@
         }
 
         // ============================================================================
-        // 5. RAYCAST FLOOR / BRICKWALL CUTAWAY HOVER HIGHLIGHT & INTERACTION LOOP
+        // 5. RAYCAST FLOOR / BRICKWALL / CEILING CUTAWAY HOVER & INTERACTION LOOP
         // ============================================================================
         const raycaster = new THREE.Raycaster();
         const mouseNDC = new THREE.Vector2();
@@ -3009,6 +3849,13 @@
                 const secHits = raycaster.intersectObjects(brickHitMeshes.filter(m => !!m.userData.brickSecId), false);
                 return secHits.length > 0 ? secHits[0].object : null;
             }
+            if (activeStructure === 'ceiling') {
+                const activeClgItems = ceilingHitMeshes.filter(m => !!m.userData.ceilingItemKey && (!m.userData.isPeelableBoard || ceilingBoardSteppedVisible));
+                const itemHits = raycaster.intersectObjects(activeClgItems, false);
+                if (itemHits.length > 0) return itemHits[0].object;
+                const secHits = raycaster.intersectObjects(ceilingHitMeshes.filter(m => !!m.userData.ceilingSecId), false);
+                return secHits.length > 0 ? secHits[0].object : null;
+            }
             const hits = raycaster.intersectObjects(floorHitMeshes, false);
             return hits.length > 0 ? hits[0].object : null;
         }
@@ -3021,6 +3868,8 @@
                 hoveredRoomId = null;
                 hoveredBrickSecId = null;
                 hoveredBrickItem = null;
+                hoveredCeilingSecId = null;
+                hoveredCeilingItem = null;
                 canvas.style.cursor = 'grab';
                 tt.classList.add('hidden');
                 return;
@@ -3028,9 +3877,68 @@
 
             canvas.style.cursor = 'pointer';
 
+            // Ceiling Mode: Individual Ceiling Component Hover vs Section Cutaway Hover
+            if (activeStructure === 'ceiling') {
+                hoveredRoomId = null;
+                hoveredBrickSecId = null;
+                hoveredBrickItem = null;
+
+                if (hitObj.userData.ceilingItemKey) {
+                    const item = ceilingItemRegistry.find(it => it.key === hitObj.userData.ceilingItemKey);
+                    if (item) {
+                        hoveredCeilingItem = item.key;
+                        hoveredCeilingSecId = item.secId;
+
+                        tt.className = 'fixed z-30 pointer-events-none w-72 px-3 py-2.5 rounded-lg bg-[#0f172a] border-2 border-sky-300 text-slate-100 shadow-2xl';
+                        document.getElementById('tt-zone').textContent = item.name;
+                        document.getElementById('tt-zone').className = 'font-bold text-xs text-sky-300 uppercase tracking-wide';
+                        const badge = document.getElementById('tt-badge');
+                        badge.textContent = item.badge;
+                        badge.className = 'text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-sky-950 text-sky-200 border border-sky-400';
+
+                        document.getElementById('tt-specs').innerHTML = `
+                            <div class="text-slate-100 text-[11px] leading-snug">${item.detail}</div>
+                        `;
+                        document.getElementById('tt-cta-text').textContent = 'Click to zoom in & inspect ceiling section';
+
+                        tt.style.left = `${Math.min(window.innerWidth - 300, clientX + 16)}px`;
+                        tt.style.top = `${Math.max(92, clientY - 30)}px`;
+                        tt.classList.remove('hidden');
+                        return;
+                    }
+                }
+
+                if (hitObj.userData.ceilingSecId) {
+                    hoveredCeilingItem = null;
+                    const secId = hitObj.userData.ceilingSecId;
+                    const s = CEILING_SECTIONS[secId];
+                    hoveredCeilingSecId = secId;
+
+                    tt.className = 'fixed z-30 pointer-events-none w-68 px-3 py-2.5 rounded-lg bg-[#0f172a] border-2 border-sky-400 text-slate-100 shadow-2xl';
+                    document.getElementById('tt-zone').textContent = s.name.split(':')[0] + ' — ' + s.badge;
+                    document.getElementById('tt-zone').className = 'font-bold text-xs text-sky-300 uppercase tracking-wide';
+                    const badge = document.getElementById('tt-badge');
+                    badge.textContent = '3D CEILING';
+                    badge.className = 'text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-500';
+
+                    document.getElementById('tt-specs').innerHTML = `
+                        <div class="text-slate-200 font-semibold">${s.location}</div>
+                        <div class="text-sky-200/90 text-[11px] mt-0.5">${s.systemSpec}</div>
+                    `;
+                    document.getElementById('tt-cta-text').textContent = 'Click to zoom into 3D ceiling layers';
+
+                    tt.style.left = `${Math.min(window.innerWidth - 280, clientX + 16)}px`;
+                    tt.style.top = `${Math.max(92, clientY - 30)}px`;
+                    tt.classList.remove('hidden');
+                    return;
+                }
+            }
+
             // Brickwall Mode: Individual Item Hover vs Section Cutaway Hover
             if (activeStructure === 'brickwall') {
                 hoveredRoomId = null;
+                hoveredCeilingSecId = null;
+                hoveredCeilingItem = null;
 
                 if (hitObj.userData.brickItemKey) {
                     const item = brickItemRegistry.find(it => it.key === hitObj.userData.brickItemKey);
@@ -3086,6 +3994,8 @@
             // Tiling Room Floor Tooltip
             hoveredBrickSecId = null;
             hoveredBrickItem = null;
+            hoveredCeilingSecId = null;
+            hoveredCeilingItem = null;
             const rData = ROOM_DATA[hitObj.userData.roomId] || ROOM_DATA.living;
             hoveredRoomId = rData.id;
 
@@ -3130,6 +4040,9 @@
                 } else if (e.target !== canvas) {
                     hoveredRoomId = null;
                     hoveredBrickSecId = null;
+                    hoveredBrickItem = null;
+                    hoveredCeilingSecId = null;
+                    hoveredCeilingItem = null;
                     document.getElementById('hover-tooltip').classList.add('hidden');
                 }
             });
@@ -3149,6 +4062,17 @@
                             }
                             if (hit.userData.brickSecId) {
                                 openBrickCutawayGuide(hit.userData.brickSecId);
+                            }
+                        } else if (activeStructure === 'ceiling') {
+                            if (hit.userData.ceilingItemKey) {
+                                const item = ceilingItemRegistry.find(it => it.key === hit.userData.ceilingItemKey);
+                                if (item) {
+                                    openCeilingCutawayGuide(item.secId);
+                                    return;
+                                }
+                            }
+                            if (hit.userData.ceilingSecId) {
+                                openCeilingCutawayGuide(hit.userData.ceilingSecId);
                             }
                         } else if (hit.userData.roomId) {
                             openFieldGuide(hit.userData.roomId, 'tab-rooms', true);
@@ -3175,12 +4099,23 @@
                 pill.addEventListener('click', () => openBrickCutawayGuide(secId));
             });
 
+            // Top Header Quick 3D Ceiling Cutaway Pills (Ceiling Mode)
+            document.querySelectorAll('.clg-nav-pill').forEach(pill => {
+                const secId = pill.dataset.clgPill;
+                pill.addEventListener('mouseenter', () => { pillHoveredCeilingSecId = secId; });
+                pill.addEventListener('mouseleave', () => { pillHoveredCeilingSecId = null; });
+                pill.addEventListener('click', () => openCeilingCutawayGuide(secId));
+            });
+
             // Reset View & Panel Zoom Out Buttons
-            const zoomOutHandler = () => flyToView(activeStructure === 'brickwall' ? 'brickwall' : 'overview');
+            const zoomOutHandler = () => {
+                const key = activeStructure === 'brickwall' ? 'brickwall' : (activeStructure === 'ceiling' ? 'ceiling' : 'overview');
+                flyToView(key);
+            };
             document.getElementById('btn-reset-view').addEventListener('click', zoomOutHandler);
             document.getElementById('btn-panel-zoom-out').addEventListener('click', zoomOutHandler);
 
-            // Structure / Trade Module Switcher Tabs (01 Tiling, 02 Brickwall .. 06 Roof Truss)
+            // Structure / Trade Module Switcher Tabs (01 Tiling, 02 Brickwall, 05 Ceiling, etc.)
             document.querySelectorAll('.structure-tab').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const mod = btn.dataset.structure;
@@ -3212,6 +4147,16 @@
                     : 'Plaster Skin: Stripped';
             });
 
+            // Ceiling Board Skin Peel Toggle (Ceiling Mode — strips back stepped boards to inspect 100% overhead framing & hangers!)
+            const btnClgPeel = document.getElementById('btn-toggle-ceiling-board');
+            btnClgPeel.addEventListener('click', () => {
+                ceilingBoardSteppedVisible = !ceilingBoardSteppedVisible;
+                if (ceilingBoardPeelGroup) ceilingBoardPeelGroup.visible = ceilingBoardSteppedVisible;
+                document.getElementById('lbl-ceiling-peel').textContent = ceilingBoardSteppedVisible
+                    ? 'Board Skin: Cutaway'
+                    : 'Board Skin: Grid Only';
+            });
+
             // Open / Close Right Side Panel + ESC shortcut
             document.getElementById('btn-open-guide').addEventListener('click', () => {
                 if (guideOpen) closeFieldGuide();
@@ -3232,7 +4177,7 @@
                 tab.addEventListener('click', () => switchBrickTab(tab.dataset.bwTab));
             });
 
-            // Brickwall Tab 1 Section Cutaway Selector Buttons (Zooms camera right into that 3D wall cutaway!)
+            // Brickwall Tab 1 Section Cutaway Selector Buttons
             document.querySelectorAll('.bw-sec-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const secId = btn.dataset.bwSec;
@@ -3247,6 +4192,26 @@
                 renderBrickQCBoard();
             });
 
+            // Ceiling Field Guide 5 Tabs
+            document.querySelectorAll('.clg-tab').forEach(tab => {
+                tab.addEventListener('click', () => switchCeilingTab(tab.dataset.clgTab));
+            });
+
+            // Ceiling Tab 1 Section Cutaway Selector Buttons
+            document.querySelectorAll('.clg-sec-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const secId = btn.dataset.clgSec;
+                    renderCeilingSectionBento(secId);
+                    flyToView(secId);
+                });
+            });
+
+            // Ceiling Tab 5 Reset QC
+            document.getElementById('btn-reset-clg-qc').addEventListener('click', () => {
+                checkedCeilingQC.clear();
+                renderCeilingQCBoard();
+            });
+
             // Tab 1 Room Selector Buttons (Also zooms camera smoothly to selected room!)
             document.querySelectorAll('.zone-select-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -3256,7 +4221,7 @@
                 });
             });
 
-            // Tab 2: 7 Tile Surfaces Selector (Event Delegation + Individual Button Support)
+            // Tab 2: 7 Tile Surfaces Selector
             const surfaceGroup = document.getElementById('surface-btn-group');
             if (surfaceGroup) {
                 surfaceGroup.addEventListener('click', (e) => {
@@ -3286,10 +4251,8 @@
             requestAnimationFrame(animateLoop);
             const t = clock.getElapsedTime();
 
-            // Smooth Viewport Projection Shift when Right Side Panel Opens/Closes
             applySidePanelViewOffset(false);
 
-            // Smooth Camera Lerp to Clicked Room or Overview
             if (camAnimActive) {
                 camera.position.lerp(camGoalPos, 0.11);
                 controls.target.lerp(camGoalTarget, 0.11);
@@ -3301,7 +4264,7 @@
             }
             controls.update();
 
-            // Faint Translucent Floor Highlight (~0.18 fill + crisp glowing perimeter line) — Active in Tiling Mode
+            // Faint Translucent Floor Highlight — Active in Tiling Mode
             const activeHover = (activeStructure === 'tiling') ? (pillHoveredRoomId || hoveredRoomId) : null;
             Object.keys(highlightOverlays).forEach(id => {
                 const ov = highlightOverlays[id];
@@ -3325,7 +4288,7 @@
                 ov.edgeMat.opacity += (targetEdge - ov.edgeMat.opacity) * 0.22;
             });
 
-            // Bright Component Highlight when hovering individual brickwall items (Exmet, Bonding Ties, DPC, etc.)
+            // Bright Component Highlight when hovering individual brickwall items
             const activeItemKey = (activeStructure === 'brickwall') ? hoveredBrickItem : null;
             for (let i = 0; i < brickItemRegistry.length; i++) {
                 const entry = brickItemRegistry[i];
@@ -3367,6 +4330,8 @@
             renderQCBoard();
             renderBrickSectionBento('dpc_ties');
             renderBrickQCBoard();
+            renderCeilingSectionBento('clg_dry');
+            renderCeilingQCBoard();
             bindUIEvents();
             animateLoop();
         };
