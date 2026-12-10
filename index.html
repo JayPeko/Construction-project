@@ -1356,6 +1356,7 @@
         let dollhouseWallsGroup = null;
         let brickwallShowcaseGroup = null;
         let plasterPeelGroup = null;
+        let kitchenUpperGroup = null;
         let plasterSteppedVisible = true;
         let hoveredRoomId = null;
         let pillHoveredRoomId = null;
@@ -2012,10 +2013,10 @@
             registerBrickSectionHitbox('wet_kerb', 3.1, 2.0, 4.3, -5.2, 1.05, -3.1);
 
             // ========================================================================
-            // SECTION C: WINDOW / DOOR RC LINTEL (≥150mm BEARING), STIFFENER & SOLDIER COURSE
+            // SECTION C: ACTUAL 2-PANEL CASEMENT WINDOW, RC LINTEL (≥150mm BEARING), STIFFENER & SOLDIER COURSE
             // Location: Rear Kitchen Opening Wall X [-3.8 to +0.35], Z = -5.2
             // ========================================================================
-            // 1. Vertical Cast-in-Situ RC Stiffener Column at X = -3.78, Z = -5.2 (Span > 3m / Junction stiffener with 4th-course dowels!)
+            // 1. Vertical Cast-in-Situ RC Stiffener Column at X = -3.75, Z = -5.2 (Span > 3m / Junction stiffener with 4th-course dowels!)
             const stiffenerM = box(0.24, 2.35, 0.24, 0x10b981, -3.75, 1.22, -5.2);
             g.add(stiffenerM);
             registerBrickItem(stiffenerM, 'stiffener_dowels', 'Stiffener & Dowels', 'SPAN >3m • 4th COURSE', 'Vertical stiffener for spans >3.0m (≤3m c/c perimeter), corners & jambs with dowels every 4th course.', 'lintel_stiff', 0x34d399, 0.025);
@@ -2025,7 +2026,7 @@
                 registerBrickItem(dowelM, 'stiffener_dowels', 'Stiffener & Dowels', 'SPAN >3m • 4th COURSE', 'Dowel bar at every 4th course bonds brick wall cleanly to vertical stiffener.', 'lintel_stiff', 0x34d399, 0.03);
             });
 
-            // 2. Left & Right Brick Jamb Piers + Sill Brickwork under Window Opening (Window clear span X [-2.75 to -1.15])
+            // 2. Left & Right Brick Jamb Piers + Outer Courses Beside Lintel + Sill Brickwork (Window clear structural opening X [-2.76 to -1.15])
             addIndividualBrickCourses(g, {
                 startX: -3.62, startZ: -5.2, axis: 'x', length: 0.86, courses: 16,
                 baseY: 0.19, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
@@ -2052,7 +2053,34 @@
                     glowHex: 0xfdba74
                 }
             });
-            // Brickwork below window sill (9 courses)
+            // Flanking brick courses flush alongside left & right ends of the RC lintel (Y = 1.69 to 1.91)
+            addIndividualBrickCourses(g, {
+                startX: -3.62, startZ: -5.2, axis: 'x', length: 0.52, courses: 2,
+                baseY: 1.694, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
+                palette: [0xc2410c, 0xb45309],
+                itemInfo: {
+                    key: 'jamb_brick_l',
+                    name: 'Brickwork Flanking Lintel',
+                    badge: 'BONDED TO LINTEL',
+                    detail: 'Masonry courses built flush against the RC lintel ends with filled vertical mortar joints.',
+                    secId: 'lintel_stiff',
+                    glowHex: 0xfdba74
+                }
+            });
+            addIndividualBrickCourses(g, {
+                startX: -0.80, startZ: -5.2, axis: 'x', length: 1.17, courses: 2,
+                baseY: 1.694, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
+                palette: [0xc2410c, 0xb45309],
+                itemInfo: {
+                    key: 'jamb_brick_r',
+                    name: 'Brickwork Flanking Lintel',
+                    badge: 'BONDED TO LINTEL',
+                    detail: 'Masonry courses built flush against the RC lintel ends with filled vertical mortar joints.',
+                    secId: 'lintel_stiff',
+                    glowHex: 0xfdba74
+                }
+            });
+            // Brickwork below window sill (9 courses, top at Y = 1.022)
             addIndividualBrickCourses(g, {
                 startX: -2.75, startZ: -5.2, axis: 'x', length: 1.60, courses: 9,
                 baseY: 0.19, brickL: 0.24, brickH: 0.08, brickB: 0.15, joint: 0.014,
@@ -2061,21 +2089,102 @@
                     key: 'sill_brick',
                     name: 'Window Sill Masonry',
                     badge: 'FULL MORTAR BED',
-                    detail: 'Full 10mm mortar joints below window frame to prevent cracking & moisture entry.',
+                    detail: 'Full 10mm mortar joints below window sill to prevent cracking & moisture entry.',
                     secId: 'lintel_stiff',
                     glowHex: 0xfdba74
                 }
             });
 
-            // 3. Window Subframe + Highlighted ≥12mm Mortar-Packed Subframe Gap (Cyan/Sky border!)
-            const winGapMortar = box(1.60, 0.035, 0.17, 0x38bdf8, -1.95, 1.05, -5.2, { emissive: 0x0284c7, emissiveIntensity: 0.45 });
-            const winFrame = box(1.54, 0.66, 0.08, 0x1e293b, -1.95, 1.40, -5.2);
-            g.add(winGapMortar, winFrame);
-            g.add(box(1.42, 0.56, 0.03, 0x7dd3fc, -1.95, 1.40, -5.2, { transparent: true, opacity: 0.35, noShadow: true }));
-            registerBrickItem(winGapMortar, 'win_subframe_gap', 'Window Subframe Gap (≥12mm)', 'MORTAR PACKED', 'Minimum 12mm gap between brickwork & window subframe packed full with cement mortar.', 'lintel_stiff', 0x7dd3fc, 0.03);
-            registerBrickItem(winFrame, 'win_frame', 'Window Opening & Frame', 'OPENING DETAIL', 'Window frame set with ≥12mm mortar-filled perimeter gap and ≥150mm chase clearance.', 'lintel_stiff', 0x94a3b8, 0.02);
+            // 3. Actual Open-Frame 2-Panel Casement Window + Precast Sill + 4-Sided ≥12mm Mortar-Packed Subframe Gap!
+            // 3a. Sloped Precast Concrete Window Sill (Pg 35 Section Detail)
+            const winSillM = box(1.70, 0.045, 0.22, 0xcbd5e1, -1.955, 1.045, -5.20);
+            g.add(winSillM);
+            registerBrickItem(winSillM, 'win_sill', 'Precast Concrete Window Sill', 'WEATHERING DRIP SILL', 'Sloped sill bedded on full mortar at base of window opening to shed rainwater away from brickwork.', 'lintel_stiff', 0xe2e8f0, 0.025);
 
-            // 4. RC Lintel Beam over Window with Glowing Green ≥150mm End-Bearing Pads on Both Brick Jambs!
+            // 3b. 4-Sided Highlighted ≥12mm Mortar-Packed Subframe Gap (Pg 44: min 12mm gap around window subframe packed with mortar)
+            const gapBot = box(1.61, 0.024, 0.14, 0x38bdf8, -1.955, 1.08, -5.20, { emissive: 0x0284c7, emissiveIntensity: 0.48 });
+            const gapTop = box(1.61, 0.024, 0.14, 0x38bdf8, -1.955, 1.718, -5.20, { emissive: 0x0284c7, emissiveIntensity: 0.48 });
+            const gapL   = box(0.026, 0.614, 0.14, 0x38bdf8, -2.747, 1.399, -5.20, { emissive: 0x0284c7, emissiveIntensity: 0.48 });
+            const gapR   = box(0.026, 0.614, 0.14, 0x38bdf8, -1.163, 1.399, -5.20, { emissive: 0x0284c7, emissiveIntensity: 0.48 });
+            g.add(gapBot, gapTop, gapL, gapR);
+            [gapBot, gapTop, gapL, gapR].forEach(gm => {
+                registerBrickItem(gm, 'win_subframe_gap', 'Window Subframe Gap (≥12mm)', 'MORTAR PACKED (PG 44)', 'Maintain ≥12mm perimeter gap between brickwork/lintel & window subframe so it is packed solid with cement mortar.', 'lintel_stiff', 0x7dd3fc, 0.025);
+            });
+
+            // 3c. Hollow 4-Bar Aluminium Outer Subframe + Central Vertical Mullion (carries ZERO structural load — lintel carries all load above!)
+            const wfHead    = box(1.558, 0.038, 0.095, 0x1e293b, -1.955, 1.687, -5.20);
+            const wfSill    = box(1.558, 0.038, 0.095, 0x1e293b, -1.955, 1.111, -5.20);
+            const wfJambL   = box(0.038, 0.538, 0.095, 0x1e293b, -2.715, 1.399, -5.20);
+            const wfJambR   = box(0.038, 0.538, 0.095, 0x1e293b, -1.195, 1.399, -5.20);
+            const wfMullion = box(0.036, 0.538, 0.088, 0x334155, -1.955, 1.399, -5.20);
+            g.add(wfHead, wfSill, wfJambL, wfJambR, wfMullion);
+            [wfHead, wfSill, wfJambL, wfJambR, wfMullion].forEach(fm => {
+                registerBrickItem(fm, 'win_frame', 'Hollow Aluminium Window Subframe', 'NON-LOAD-BEARING', 'Window frame sits inside opening without taking brick weight — the RC lintel above bridges the entire masonry load.', 'lintel_stiff', 0x94a3b8, 0.02);
+            });
+
+            // Pixel Glass Texture with Crisp Diagonal Specular Highlights
+            const winGlassTex = makePixelCanvasTex(16, 16, (ctx, w, h) => {
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillRect(0, 0, w, h);
+                ctx.fillStyle = '#e0f2fe';
+                ctx.fillRect(2, 2, 3, 2);
+                ctx.fillRect(4, 4, 3, 2);
+                ctx.fillRect(6, 6, 2, 2);
+                ctx.fillRect(10, 10, 3, 2);
+            }, 1, 1);
+
+            // 3d. Left Casement Window Sash (Closed inside left bay X [-2.696 to -1.973])
+            const sashLTop  = box(0.71, 0.028, 0.052, 0x475569, -2.335, 1.652, -5.20);
+            const sashLBot  = box(0.71, 0.028, 0.052, 0x475569, -2.335, 1.146, -5.20);
+            const sashLStL  = box(0.028, 0.478, 0.052, 0x475569, -2.676, 1.399, -5.20);
+            const sashLStR  = box(0.028, 0.478, 0.052, 0x475569, -1.994, 1.399, -5.20);
+            const glassLPane = box(0.654, 0.478, 0.016, 0xffffff, -2.335, 1.399, -5.20, {
+                map: winGlassTex,
+                transparent: true,
+                opacity: 0.38,
+                noShadow: true
+            });
+            const handleL = box(0.018, 0.075, 0.035, 0xe2e8f0, -2.01, 1.39, -5.165);
+            g.add(sashLTop, sashLBot, sashLStL, sashLStR, glassLPane, handleL);
+            [sashLTop, sashLBot, sashLStL, sashLStR, glassLPane, handleL].forEach(sm => {
+                registerBrickItem(sm, 'win_frame', 'Casement Window Sash (Closed)', 'GLAZED CASEMENT', 'Left glazed casement leaf seated cleanly within the aluminium window frame beneath the RC lintel.', 'lintel_stiff', 0xbae6fd, 0.02);
+            });
+
+            // 3e. Right Casement Window Sash (Hinged at right jamb & swung open outward ~26° so you see straight through the opening!)
+            const cosA = Math.cos(0.45);
+            const sinA = Math.sin(0.45);
+            const leafW = 0.71;
+            const halfLeaf = leafW / 2;
+            const hingeX = -1.215;
+            const hingeZ = -5.22;
+            const openCx = hingeX - halfLeaf * cosA;
+            const openCz = hingeZ - halfLeaf * sinA;
+
+            const sashRTop = box(leafW, 0.028, 0.052, 0x475569, openCx, 1.652, openCz);
+            const sashRBot = box(leafW, 0.028, 0.052, 0x475569, openCx, 1.146, openCz);
+            const sashRGlass = box(0.654, 0.478, 0.016, 0xffffff, openCx, 1.399, openCz, {
+                map: winGlassTex,
+                transparent: true,
+                opacity: 0.38,
+                noShadow: true
+            });
+            const sashRStHinge = box(0.028, 0.478, 0.052, 0x475569, hingeX - 0.015 * cosA, 1.399, hingeZ - 0.015 * sinA);
+            const sashRStLead  = box(0.028, 0.478, 0.052, 0x475569, hingeX - (leafW - 0.015) * cosA, 1.399, hingeZ - (leafW - 0.015) * sinA);
+            const handleR = box(0.018, 0.075, 0.035, 0xe2e8f0, hingeX - (leafW - 0.03) * cosA, 1.39, hingeZ - (leafW - 0.03) * sinA + 0.03);
+            [sashRTop, sashRBot, sashRGlass, sashRStHinge, sashRStLead, handleR].forEach(m => {
+                m.rotation.y = -0.45;
+                g.add(m);
+                registerBrickItem(m, 'win_frame', 'Open Casement Sash (Through-View)', 'CLEAR OPENING SPAN', 'Swung open so you can clearly see the hollow window opening, soffit clearance & RC lintel end bearings.', 'lintel_stiff', 0xbae6fd, 0.02);
+            });
+
+            // 4. Full Mortar Bedding Pads + RC Lintel Beam over Window with Glowing Green ≥150mm End-Bearing Pads on Both Brick Jambs!
+            const lintelBedL = box(0.34, 0.036, 0.17, 0xe2e8f0, -2.92, 1.712, -5.20);
+            const lintelBedR = box(0.34, 0.036, 0.17, 0xe2e8f0, -0.985, 1.712, -5.20);
+            g.add(lintelBedL, lintelBedR);
+            [lintelBedL, lintelBedR].forEach(mb => {
+                registerBrickItem(mb, 'lintel_mortar_bed', 'Full Mortar Bedding Under Lintel', 'SOLID JAMB BEDDING', 'Full, even bricklaying mortar bedding under both lintel ends (Pg 35 & 37) to distribute masonry loads evenly.', 'lintel_stiff', 0xfef08a, 0.025);
+            });
+
             const lintelBeamM = box(2.26, 0.18, 0.19, 0x94a3b8, -1.95, 1.82, -5.2);
             g.add(lintelBeamM);
             registerBrickItem(lintelBeamM, 'rc_lintel_bearing', 'RC Lintel & Bearing', 'MIN 150mm • ~24h CURE', 'RC lintel with ≥150mm end bearing on each brick jamb over full mortar bed; cure ~24h before loading.', 'lintel_stiff', 0x34d399, 0.025);
@@ -2232,9 +2341,12 @@
             // Left Return L-Counter
             g.add(box(0.62, 0.80, 1.35, 0x334155, -3.35, 0.50, -3.75));
             g.add(box(0.66, 0.07, 1.40, 0xf8fafc, -3.35, 0.93, -3.75));
-            // Upper Cabinets + Hood + Hob + Sink
-            g.add(box(1.8, 0.62, 0.38, 0x92400e, -2.65, 2.02, -4.88));
-            g.add(box(0.75, 0.14, 0.48, 0x94a3b8, -1.25, 1.82, -4.82));
+            // Upper Cabinets + Hood (grouped so Brickwall mode hides them to keep the 3D Window & RC Lintel unobstructed)
+            kitchenUpperGroup = new THREE.Group();
+            kitchenUpperGroup.add(box(1.8, 0.62, 0.38, 0x92400e, -2.65, 2.02, -4.88));
+            kitchenUpperGroup.add(box(0.75, 0.14, 0.48, 0x94a3b8, -1.25, 1.82, -4.82));
+            g.add(kitchenUpperGroup);
+            // Hob + Sink
             g.add(box(0.68, 0.03, 0.44, 0x0f172a, -1.25, 0.98, -4.74));
             g.add(box(0.58, 0.03, 0.42, 0x94a3b8, -2.55, 0.98, -4.74));
             // Refrigerator
@@ -2641,6 +2753,7 @@
             const isBrickMode = modKey === 'brickwall';
             if (dollhouseWallsGroup) dollhouseWallsGroup.visible = !isBrickMode;
             if (brickwallShowcaseGroup) brickwallShowcaseGroup.visible = isBrickMode;
+            if (kitchenUpperGroup) kitchenUpperGroup.visible = !isBrickMode;
 
             // Toggle Top Navigation Pills & Context Action Button
             document.getElementById('tiling-nav-pills').classList.toggle('hidden', isBrickMode);
